@@ -10,7 +10,7 @@ from .compress import compress_python, is_compressible
 from .errors import LLMScribeError
 from .file_ops import TRUNCATION_MARKER, load_text
 from .limits import CHARS_PER_TOKEN, MAX_CONTENT_CHARS, MAX_MAP_ENTRIES
-from .source import Entry, LocalRepository, RepositorySource
+from .source import Entry, LocalRepository
 from .tree_builder import render_tree
 
 MAX_SKIPPED_REPORTED = 100
@@ -107,7 +107,7 @@ def _check_depth(max_depth: int | None) -> None:
 
 
 def map_source(
-    source: RepositorySource,
+    source: LocalRepository,
     max_depth: int | None = None,
     include_sizes: bool = False,
 ) -> ProjectMapResult:
@@ -147,7 +147,7 @@ def map_source(
 
 
 def overview_source(
-    source: RepositorySource,
+    source: LocalRepository,
     max_content_chars: int = MAX_CONTENT_CHARS,
     max_depth: int | None = None,
     include_sizes: bool = False,
@@ -213,7 +213,7 @@ def overview_source(
     return result
 
 
-def list_source_files(source: RepositorySource, extension: str | None = None) -> list[str]:
+def list_source_files(source: LocalRepository, extension: str | None = None) -> list[str]:
     """Supported text files of ``source``, optionally filtered by extension."""
     wanted = None
     if extension and extension.strip():

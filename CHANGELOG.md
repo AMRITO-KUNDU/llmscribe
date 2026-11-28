@@ -7,6 +7,18 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- **Removed an abstraction with one implementation.** `RepositorySource` was an abstract
+  base class with exactly one subclass, left over from when there was a second kind of
+  source. `LocalRepository` is now a plain class. Fewer concepts to learn, same behaviour.
+- **`service.execute()` no longer repeats the full parameter list** of `_execute_tool`.
+  It takes `**options` and pops `redact`. Adding a tool parameter used to mean editing two
+  identical 25-line signatures; now it is one.
+- Added `ARCHITECTURE.md`: the folder layout, the path of one request from the command line
+  to the file on disk, a five-step checklist for adding a tool, and a glossary. Written for
+  someone with a little Python and no knowledge of this project.
+
 ### Added
 
 - **`--read-only` mode** for the MCP server (`LLMSCRIBE_READ_ONLY=1` also works). The seven

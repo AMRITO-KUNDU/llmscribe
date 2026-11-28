@@ -870,6 +870,12 @@ Apache License 2.0.
 
 ## Architecture
 
+How the code is laid out, what happens when you run a command, and where to add a new
+tool: see **[ARCHITECTURE.md](ARCHITECTURE.md)**. It assumes a little Python and no
+knowledge of this project.
+
+## Design notes
+
 All interfaces share one core engine, so behavior is consistent everywhere.
 
 ```text

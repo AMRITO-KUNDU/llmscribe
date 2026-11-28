@@ -21,7 +21,7 @@ from typing import Any, Callable
 
 from .errors import LLMScribeError
 from .file_ops import load_text
-from .source import LocalRepository, RepositorySource, normalize_rel_path
+from .source import LocalRepository, normalize_rel_path
 
 PY_EXT = {".py"}
 JS_EXT = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
@@ -116,7 +116,7 @@ _Raw = tuple[str, str, int, Any]
 class _Context:
     """Per-analysis lookup tables derived from the repository file list."""
 
-    def __init__(self, source: RepositorySource) -> None:
+    def __init__(self, source: LocalRepository) -> None:
         self.source = source
         self.files = [e.path for e in source.text_files()]
         self.file_set = set(self.files)
@@ -546,7 +546,7 @@ def _uses(dep: Dependency, target: str) -> bool:
     return path == target
 
 
-def analyze_source_dependencies(source: RepositorySource, file_path: str) -> DependencyResult:
+def analyze_source_dependencies(source: LocalRepository, file_path: str) -> DependencyResult:
     """Analyze ``file_path`` in ``source``; parses each supported file once.
 
     Raises ``LLMScribeError``: ``file_not_found``/``invalid_path`` for bad paths and

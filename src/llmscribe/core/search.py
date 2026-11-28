@@ -9,7 +9,7 @@ from typing import Any
 from .errors import LLMScribeError
 from .file_reader import decode_text
 from .limits import MAX_FILE_SIZE, MAX_LINE_CHARS, MAX_SEARCH_RESULTS
-from .source import LocalRepository, RepositorySource
+from .source import LocalRepository
 
 
 @dataclass
@@ -59,7 +59,7 @@ class SearchResult:
 
 
 def search_source(
-    source: RepositorySource, query: str, max_results: int = MAX_SEARCH_RESULTS
+    source: LocalRepository, query: str, max_results: int = MAX_SEARCH_RESULTS
 ) -> SearchResult:
     """Case-insensitive substring search over file paths and text content.
 

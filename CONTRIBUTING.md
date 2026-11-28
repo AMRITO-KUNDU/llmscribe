@@ -42,6 +42,11 @@ makes output change between runs. VISION.md explains why for each.
   changes immediately, without reinstalling. The `dev` extra pulls in `[server]`, because
   the MCP surface is part of the test suite; the GUI needs `[gui]` as well.
 
+## Understand the code first
+
+Read [ARCHITECTURE.md](ARCHITECTURE.md) — it walks through one request end to end and
+lists the files to touch when adding a tool.
+
 ## Run
 
 - CLI: `llmscribe --help`

@@ -1,6 +1,6 @@
 """Core LLMScribe functionality: repository data.
 
-Everything here works on a ``RepositorySource`` (a local directory or an
+Everything here works on a ``LocalRepository``, a directory on disk.
 in-memory snapshot) and returns plain dataclasses with ``to_dict()``.
 """
 
@@ -34,7 +34,7 @@ from .project import (
 )
 from .redact import redact_text, redact_value
 from .search import SearchMatch, SearchResult, search_project, search_project_simple, search_source
-from .source import Entry, LocalRepository, RepositorySource, Scan, normalize_rel_path
+from .source import Entry, LocalRepository, Scan, normalize_rel_path
 from .tree_builder import DEFAULT_IGNORE, IgnoreMatcher, IgnoreRules, generate_tree, load_gitignore, should_ignore
 from .write_ops import (
     WriteResult,
@@ -65,7 +65,6 @@ __all__ = [
     "ProjectMapResult",
     "ProjectOverviewResult",
     "ReadManyResult",
-    "RepositorySource",
     "Scan",
     "SearchMatch",
     "SearchResult",

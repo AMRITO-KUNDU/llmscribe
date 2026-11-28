@@ -14,7 +14,7 @@ from .compress import compress_python, is_compressible
 from .errors import LLMScribeError
 from .file_reader import decode_text, is_text_file
 from .limits import MAX_CONTENT_CHARS, MAX_FILE_SIZE, MAX_READ_MANY_FILES
-from .source import LocalRepository, RepositorySource, normalize_rel_path
+from .source import LocalRepository, normalize_rel_path
 
 TRUNCATION_MARKER = "\n[Content truncated]"
 
@@ -121,7 +121,7 @@ def _failure(file_path: str, error: LLMScribeError) -> FileReadResult:
     return FileReadResult(file_path="" if file_path is None else str(file_path), ok=False, error_code=error.code, error_message=error.message)
 
 
-def load_text(source: RepositorySource, raw_path: str) -> tuple[str, str, str]:
+def load_text(source: LocalRepository, raw_path: str) -> tuple[str, str, str]:
     """Validate, read and decode one file. Returns ``(rel_path, text, encoding)``.
 
     Raises ``LLMScribeError`` with a stable code for every failure mode.
@@ -150,7 +150,7 @@ def _iso_utc(epoch: float) -> str:
 
 
 def read_from_source(
-    source: RepositorySource,
+    source: LocalRepository,
     file_path: str,
     max_content_chars: int = MAX_CONTENT_CHARS,
     binary: bool = False,
@@ -235,7 +235,7 @@ def read_from_source(
     )
 
 
-def _read_binary(source: RepositorySource, raw_path: str, max_content_chars: int) -> FileReadResult:
+def _read_binary(source: LocalRepository, raw_path: str, max_content_chars: int) -> FileReadResult:
     """Read any regular file as base64, regardless of extension."""
     try:
         rel = normalize_rel_path(raw_path)
@@ -264,7 +264,7 @@ def _read_binary(source: RepositorySource, raw_path: str, max_content_chars: int
 
 
 def read_many_from_source(
-    source: RepositorySource,
+    source: LocalRepository,
     file_paths: list[str],
     max_files: int = MAX_READ_MANY_FILES,
     max_content_chars: int = MAX_CONTENT_CHARS,

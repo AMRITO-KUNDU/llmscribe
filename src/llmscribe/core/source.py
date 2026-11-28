@@ -1,7 +1,7 @@
 """Repository sources: one interface over a local project directory.
 
 Every read-only operation (map, overview, search, read, dependencies) is
-written once against ``RepositorySource``. ``LocalRepository`` walks a
+written once against ``LocalRepository``, which walks a
 directory on disk; a new provider only has to implement ``scan``, ``info`` and
 ``read_bytes``.
 """
@@ -11,7 +11,6 @@ from __future__ import annotations
 import os
 import re
 import stat
-from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable
@@ -70,34 +69,15 @@ def normalize_rel_path(raw: str) -> str:
     return "/".join(parts)
 
 
-class RepositorySource(ABC):
-    """Read-only view of a repository."""
+class LocalRepository:
+    """A project directory on disk. Symlinks are never followed or listed.
+
+    There used to be an abstract base class here for other kinds of source. The project
+    is local-only now, so the abstraction had exactly one implementation and only made the
+    code harder to follow. If a second source ever appears, reintroduce it then.
+    """
 
     kind = "local"
-    name: str
-    logical_path: str  # identifies the repository in output envelopes
-
-    @abstractmethod
-    def scan(self) -> Scan:
-        """Return every non-ignored file and directory, sorted by path."""
-
-    @abstractmethod
-    def info(self, rel: str) -> Entry:
-        """Return the entry for a normalized path or raise file_not_found/invalid_path."""
-
-    @abstractmethod
-    def read_bytes(self, rel: str) -> bytes:
-        """Return the content of a regular file of at most ``MAX_FILE_SIZE`` bytes."""
-
-    def text_files(self) -> list[Entry]:
-        """Non-ignored files with a supported text extension, sorted by path."""
-        from .file_reader import is_text_file
-
-        return [e for e in self.scan().files if is_text_file(e.path)]
-
-
-class LocalRepository(RepositorySource):
-    """A directory on disk. Symlinks are never followed or listed."""
 
     kind = "local"
 
@@ -183,6 +163,12 @@ class LocalRepository(RepositorySource):
         except (ValueError, OSError) as exc:
             raise LLMScribeError("invalid_path", f"Path escapes the repository root: '{rel}'.") from exc
         return current
+
+    def text_files(self) -> list[Entry]:
+        """Non-ignored files with a supported text extension, sorted by path."""
+        from .file_reader import is_text_file
+
+        return [e for e in self.scan().files if is_text_file(e.path)]
 
     def info(self, rel: str) -> Entry:
         target = self._checked_path(rel)

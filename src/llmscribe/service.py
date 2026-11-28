@@ -17,7 +17,6 @@ from typing import Any, Sequence
 from llmscribe.core import (
     LLMScribeError,
     LocalRepository,
-    RepositorySource,
     analyze_source_dependencies,
     append_file,
     copy_file,
@@ -89,8 +88,8 @@ class ToolResponse:
 def open_source(
     path: str | None = None,
     allowed_roots: Sequence[Path] | None = None,
-) -> RepositorySource:
-    """Resolve ``path`` to a local ``RepositorySource``.
+) -> LocalRepository:
+    """Resolve ``path`` to a local ``LocalRepository``.
 
     ``allowed_roots`` restricts local access (``None`` = unrestricted, empty =
     local access disabled), which deployments use to limit which directories the
@@ -112,63 +111,15 @@ def _open_local(path: str | None, allowed_roots: Sequence[Path] | None) -> Local
 
 # --------------------------------------------------------------------------- execute
 
-def execute(
-    tool: str,
-    *,
-    path: str | None = None,
-    allowed_roots: Sequence[Path] | None = None,
-    query: str | None = None,
-    file_path: str | None = None,
-    file_paths: list[str] | None = None,
-    staged: bool = False,
-    commit: str | None = None,
-    max_depth: int | None = None,
-    include_sizes: bool = False,
-    binary: bool = False,
-    max_tokens: int | None = None,
-    compress: bool = False,
-    start_line: int | None = None,
-    end_line: int | None = None,
-    content: str | None = None,
-    old_text: str | None = None,
-    new_text: str | None = None,
-    replace_all: bool = False,
-    overwrite: bool = True,
-    directory_path: str | None = None,
-    source_path: str | None = None,
-    destination_path: str | None = None,
-    encoding: str | None = None,
-    expect_revision: str | None = None,
-    redact: bool = True,
-) -> ToolResponse:
-    """Run ``tool`` and return its result, masking secrets unless ``redact=False``."""
-    response = _execute_tool(
-        tool,
-        path=path,
-        allowed_roots=allowed_roots,
-        query=query,
-        file_path=file_path,
-        file_paths=file_paths,
-        staged=staged,
-        commit=commit,
-        max_depth=max_depth,
-        include_sizes=include_sizes,
-        binary=binary,
-        max_tokens=max_tokens,
-        compress=compress,
-        start_line=start_line,
-        end_line=end_line,
-        content=content,
-        old_text=old_text,
-        new_text=new_text,
-        replace_all=replace_all,
-        overwrite=overwrite,
-        directory_path=directory_path,
-        source_path=source_path,
-        destination_path=destination_path,
-        encoding=encoding,
-        expect_revision=expect_revision,
-    )
+def execute(tool: str, **options: Any) -> ToolResponse:
+    """Run a tool and return its result.
+
+    Every option is a keyword, because each tool uses a different subset. The full list
+    is the signature of ``_execute_tool`` below. Secrets are masked on the way out unless
+    you pass ``redact=False``.
+    """
+    redact = options.pop("redact", True)
+    response = _execute_tool(tool, **options)
     return _apply_redaction(response) if redact else response
 
 
