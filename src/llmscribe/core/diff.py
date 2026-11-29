@@ -151,14 +151,11 @@ def get_git_diff(
     commit: str | None = None,
     max_diff_chars: int = MAX_DIFF_CHARS,
 ) -> DiffResult:
-    """Return git status and a unified diff for the repository containing ``root``.
+    """Git status plus a unified diff for the repo containing root.
 
-    ``commit`` compares the working tree to that revision; otherwise ``staged``
-    selects staged changes only; otherwise the diff is against ``HEAD`` (or the
-    index and working tree when the repository has no commits yet).
-
-    Raises ``LLMScribeError`` with code ``invalid_path``, ``invalid_argument``,
-    ``git_unavailable`` or ``not_a_repository``.
+    commit compares the working tree to that revision. Otherwise staged selects staged
+    changes only. Otherwise the diff is against HEAD, or against the index when there
+    are no commits yet.
     """
     base = Path(root) if root is not None else Path.cwd()
     try:

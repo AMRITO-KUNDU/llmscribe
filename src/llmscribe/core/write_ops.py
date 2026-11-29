@@ -190,14 +190,10 @@ def _require_writable(target: Path, rel: str) -> None:
 
 
 def _atomic_write(target: Path, data: bytes, rel: str = "") -> None:
-    """Write via a temporary file in the same directory, then replace.
+    """Write to a temp file in the same directory, then replace.
 
-    A crash mid-write leaves the original intact rather than a half-written file, which
-    matters when an agent is rewriting source it cannot easily recover.
-
-    The temporary file is created with ``mkstemp`` so two concurrent writers cannot pick
-    the same name, and it lives in the target's own directory so the final ``os.replace``
-    is a rename within one filesystem rather than a cross-device copy.
+    mkstemp so two writers cannot collide. Same directory so os.replace is a rename
+    rather than a cross-filesystem copy. A crash leaves the original file intact.
     """
     label = rel or target.name
     _require_writable(target, label)

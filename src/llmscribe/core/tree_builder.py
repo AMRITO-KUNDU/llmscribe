@@ -39,13 +39,12 @@ def load_gitignore(root: Path) -> list[str]:
 
 
 class IgnoreRules:
-    """Git-compatible ignore evaluation with nested ``.gitignore`` support.
+    """Gitignore matching with nested .gitignore files.
 
-    Layers, lowest to highest precedence: the default ignores, the root
-    ``.gitignore``, each nested ``.gitignore`` (patterns relative to its own
-    directory), then caller-supplied extra patterns. A path is ignored when it,
-    or any parent directory, is ignored; a file cannot be re-included once a
-    parent directory is excluded (as in Git).
+    Precedence, lowest first: built-in defaults, root .gitignore, each nested
+    .gitignore, then any extra patterns the caller passed. A path is ignored if it or a
+    parent directory is ignored, and a file cannot be re-included once its parent
+    directory is excluded - same rule as git.
     """
 
     def __init__(

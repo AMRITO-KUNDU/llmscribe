@@ -158,17 +158,11 @@ def read_from_source(
     start_line: int | None = None,
     end_line: int | None = None,
 ) -> FileReadResult:
-    """Read one file from any source. Never raises for per-file problems.
+    """Read one file. Per-file problems come back as a failed result, never an exception.
 
-    ``binary=True`` skips decoding: ``content`` is base64 and ``media_type`` carries
-    the guessed MIME type. That exists for an explicit request to look at an image or
-    a PDF - binaries stay excluded from overview and read_many, which is where context
-    would otherwise be wasted.
-
-    ``start_line`` and ``end_line`` are 1-based and inclusive. Asking for lines 200-250
-    of a 5,000-line file returns 51 lines, not 5,000 - the cheapest way to keep a large
-    file out of a context window. ``line_count`` always reports the whole file, so the
-    caller can tell there is more.
+    binary=True skips decoding and returns base64 plus media_type.
+    start_line/end_line are 1-based and inclusive; line_count always covers the whole
+    file, so a caller can tell when a range left something out.
     """
     if binary:
         return _read_binary(source, file_path, max_content_chars)

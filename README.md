@@ -588,10 +588,10 @@ Any cut is reported through `truncated`, `truncation_note` and `omitted_files`, 
 
 ---
 
-## The tool definitions cost about 3,300 tokens
+## The tool definitions cost about 3,200 tokens
 
 A client pays for your tool schemas on every request, whether it uses them or not.
-LLMScribe's fourteen definitions total roughly **3,346 tokens** in OpenAI format,
+LLMScribe's fourteen definitions total roughly **3,285 tokens** in OpenAI format,
 and a little less in Anthropic and MCP shape. A 14-tool filesystem server was measured
 at ~7,000 tokens in a recent independent survey, so this is roughly half.
 

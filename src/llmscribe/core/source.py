@@ -70,12 +70,7 @@ def normalize_rel_path(raw: str) -> str:
 
 
 class LocalRepository:
-    """A project directory on disk. Symlinks are never followed or listed.
-
-    There used to be an abstract base class here for other kinds of source. The project
-    is local-only now, so the abstraction had exactly one implementation and only made the
-    code harder to follow. If a second source ever appears, reintroduce it then.
-    """
+    """A project directory on disk. Symlinks are never followed or listed."""
 
     kind = "local"
 

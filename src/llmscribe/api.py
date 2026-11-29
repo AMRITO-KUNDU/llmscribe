@@ -184,16 +184,10 @@ class Repository:
         return copy_file(str(source_path), str(destination_path), self._root, overwrite=overwrite)
 
     def handlers(self) -> dict[str, Callable[..., dict[str, Any]]]:
-        """Map every tool name to a callable that accepts that tool's schema arguments.
+        """Tool name -> callable taking that tool's schema arguments.
 
-        Frameworks dispatch by name, so this is the other half of ``tool_schemas()``:
-
-            from llmscribe import Repository, tool_schemas
-            tools, run = tool_schemas("openai"), Repository(".").handlers()
-
-        Each callable returns a plain dict and **never raises** — a tool failure comes
-        back as ``{"ok": False, "error": {...}}`` so an agent loop is not broken by a
-        missing file. Redaction, budgets and depth apply exactly as on the CLI.
+        The other half of tool_schemas(). Each callable returns a dict and never raises;
+        failures come back as {"ok": False, "error": {...}}.
         """
         root = str(self._root)
 

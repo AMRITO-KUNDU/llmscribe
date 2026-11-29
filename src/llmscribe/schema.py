@@ -67,16 +67,14 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "project_map",
         "description": (
-            "Directory tree of a local project, with file contents excluded. Respects "
-            ".gitignore. The cheapest first step when exploring an unfamiliar repository."
+            "Directory tree, no file contents. Respects .gitignore. Start here on an unfamiliar project."
         ),
         "properties": {"path": _PATH, "format": _FORMAT, "depth": _DEPTH, "sizes": _SIZES},
     },
     {
         "name": "project_overview",
         "description": (
-            "Directory tree plus the contents of every supported text file. Secrets are "
-            "masked. Bounded by a character or token budget, and every cut is reported."
+            "Tree plus the contents of every text file. Secrets masked. Bounded by a character or token budget; anything cut is reported."
         ),
         "properties": {
             "path": _PATH,
@@ -90,8 +88,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "search",
         "description": (
-            "Literal text search across the project, by filename and by file contents. "
-            "Reports 'no matches' explicitly rather than returning silence."
+            "Literal search of file names and contents. Says so when nothing matches."
         ),
         "properties": {"query": _STRING, "path": _PATH, "format": _FORMAT},
         "required": ["query"],
@@ -99,9 +96,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "read",
         "description": (
-            "Read one file, with path-traversal protection. Reports byte size, line count "
-            "and modified time for the whole file, even when the body is clipped. Secrets "
-            "are masked."
+            "Read one file. Paths cannot leave the project. Reports byte size, line count and modified time for the whole file. Secrets masked."
         ),
         "properties": {
             "file_path": _FILE_PATH,
@@ -199,8 +194,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "edit_file",
         "description": (
-            "Replace an exact substring in a file. Fails loudly when the text is not found "
-            "or appears more than once, rather than rewriting the wrong place."
+            "Replace an exact substring. Fails if the text is absent or appears more than once."
         ),
         "properties": {
             "file_path": _FILE_PATH,
