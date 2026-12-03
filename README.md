@@ -43,7 +43,6 @@ Works with any MCP client — Claude Code, Cursor, VS Code, Zed and the rest —
 - [Recommended agent workflow](#recommended-agent-workflow)
 - [Tool details](#tool-details)
 - [CLI reference](#cli-reference)
-- [Token budgets and compression](#token-budgets-and-compression)
 - [Secret redaction](#secret-redaction)
 - [Python library and framework adapters](#python-library-and-framework-adapters)
 - [Configuration](#configuration)
@@ -86,7 +85,7 @@ It reads **and** writes, so an agent can fix the bug it just found instead of sw
 - **Batch reads**: `read_many` supports partial success, so one bad path does not fail the request.
 - **Dependency graph**: imports and reverse dependencies (`used_by`) for Python, JavaScript/TypeScript, Java, Go, Rust and C/C++.
 - **Git status and diff**: staged, unstaged and per-commit unified diffs.
-- **Context-window control**: `--depth`, `--max-tokens` and `--compress` fit large repositories into small contexts.
+- **Context-window control**: `--depth` limits the tree, `--lines` reads part of a file, and the character cap is reported when it cuts.
 - **Secret redaction**: API keys, tokens, private keys and connection-string credentials are masked by default.
 - **Real `.gitignore` semantics**: nested files, wildcards, directory rules and `!` negation.
 - **Deterministic output**: same input, same bytes, on every run and every OS.
@@ -151,9 +150,9 @@ Fourteen tools, identical across the MCP server, CLI and Python library.
 | MCP tool | CLI command | What it does |
 | --- | --- | --- |
 | `project_map` | `llmscribe map` (alias `ls`) | Directory tree without file contents. Supports `--depth` and `--sizes`. |
-| `project_overview` | `llmscribe overview` (alias `tree`) | Tree plus supported file contents. Supports `--depth`, `--compress` and `--max-tokens`. |
+| `project_overview` | `llmscribe overview` (alias `tree`) | Tree plus supported file contents. Supports `--depth` and `--sizes`. |
 | `search` | `llmscribe search` (aliases `grep`, `find`) | Literal search across file paths, names, contents and lines. |
-| `read` | `llmscribe read` (alias `cat`) | One file with `byte_size`, `line_count` and `modified`. `--binary` returns base64; `--lines START:END` reads part of it. |
+| `read` | `llmscribe read` (alias `cat`) | One file with `byte_size`, `line_count`, `modified` and `revision`. `--lines START:END` reads part of it. |
 | `read_many` | `llmscribe read-many` (alias `cat-many`) | Up to 50 files in one call, with per-file errors. `--lines START:END` applies to every file. |
 | `project_dependencies` | `llmscribe dependencies` (alias `deps`) | What a file imports and what imports it. |
 | `project_diff` | `llmscribe diff` | Git status and unified diffs. |
@@ -368,7 +367,6 @@ Retrieves a file. Paths are validated, and traversal outside the project is reje
 
 ```bash
 llmscribe read src/auth/service.py
-llmscribe read logo.png --binary    # base64 content plus media type
 ```
 
 Every read reports `byte_size`, `line_count` and `modified` (ISO 8601, UTC) for the **whole file**, even when the returned body was clipped. That is the `stat`, `wc -l` and `file` information in one consistent shape on every OS.
@@ -376,8 +374,6 @@ Every read reports `byte_size`, `line_count` and `modified` (ISO 8601, UTC) for 
 ```json
 { "file_path": "src/main.py", "byte_size": 2841, "line_count": 96, "modified": "2026-11-21T04:13:16+00:00", "truncated": false }
 ```
-
-`--binary` is the only way to retrieve a non-text file. `content` becomes base64 and `media_type` carries the guessed MIME type. Binaries are still excluded from `overview` and `read_many`, so they cannot quietly fill a context window.
 
 **Read part of a file.** `start_line` and `end_line` are 1-based and inclusive, so asking for lines 200–250 of a 5,000-line file returns 51 lines rather than 5,000:
 
@@ -390,7 +386,7 @@ llmscribe read src/big.py --lines 498:      # from line 498 to the end
 repo.read("src/big.py", start_line=200, end_line=250)
 ```
 
-`line_count` still reports the whole file and `returned_lines` reports the slice, so an agent can always tell there is more. A range cannot be combined with `--compress`: compression rewrites the file, so line numbers would stop referring to what you asked for.
+`line_count` still reports the whole file and `returned_lines` reports the slice, so an agent can always tell there is more.
 
 ### Read many
 
@@ -451,7 +447,6 @@ Produces a project snapshot: directory structure, supported text file contents a
 ```bash
 llmscribe overview
 llmscribe overview --depth 3
-llmscribe overview --compress --max-tokens 20000
 ```
 
 ---
@@ -470,7 +465,6 @@ llmscribe dependencies src/auth/service.py
 llmscribe diff
 
 llmscribe map --depth 2                  # first two levels
-llmscribe overview --max-tokens 20000    # fit a context budget
 llmscribe search "auth" --json           # machine-readable output
 llmscribe -V                             # print the version
 ```
@@ -560,48 +554,29 @@ LLMSCRIBE_READ_ONLY=1 llmscribe-mcp
 
 Seven tools remain: map, overview, search, read, read_many, dependencies and diff.
 
-## Token budgets and compression
+## Fitting a large repository
 
-Large repositories do not fit in a context window. LLMScribe gives you three predictable controls.
+Two controls, both of which only ever remove whole files or whole lines — never content
+chosen by relevance.
 
 | Control | Effect |
 | --- | --- |
 | `--depth N` | Limits the tree and file list to the first *N* path levels. Excluded files are never read. |
-| `--max-tokens N` | Stops once content reaches roughly *N* tokens, taking files in **path order**. |
-| `--compress` | Reduces Python files to imports, signatures, docstrings and class shape. |
+| `--lines START:END` | Reads part of one file. 51 lines of a 5,000-line file costs 51 lines. |
 
-```bash
-llmscribe overview --compress
-llmscribe read src/service.py --compress
-llmscribe overview --compress --max-tokens 20000
-```
+Content is still capped at 400,000 characters by default, and any cut is reported through
+`truncated`, `truncation_note` and `omitted_files`, so truncation is never hidden.
 
-### Compression is a syntactic transform, not a summary
-
-`--compress` uses the standard library parser to read a Python file and re-serialise its API surface without function bodies. On a typical module that is roughly half the characters. Nothing is inferred or ranked, and the same file always produces the same bytes.
-
-- **Python only.** Supporting more languages would mean a compiled dependency in a pure-Python package.
-- **Formatting is normalised.** `"` may become `'` and blank lines collapse, so compressed output is for reading, not diffing.
-- **Files that do not parse are left exactly as they are.**
-
-### Budgets spend in a fixed order
-
-`--max-tokens` takes files in path order until the budget is gone. Choosing files by relevance would be ranking, which this project avoids on purpose. A predictable cut beats an unpredictable one: you can always raise the budget or read a specific file. Token counts are estimated at four characters each, because an exact count would depend on which model's vocabulary you meant.
-
-Any cut is reported through `truncated`, `truncation_note` and `omitted_files`, so truncation is never hidden.
-
----
-
-## The tool definitions cost about 3,200 tokens
+## The tool definitions cost about 3,100 tokens
 
 A client pays for your tool schemas on every request, whether it uses them or not.
-LLMScribe's fourteen definitions total roughly **3,285 tokens** in OpenAI format,
-and a little less in Anthropic and MCP shape. A 14-tool filesystem server was measured
-at ~7,000 tokens in a recent independent survey, so this is roughly half.
+LLMScribe's fourteen definitions total roughly **3,114 tokens** in OpenAI format, and
+a little less in Anthropic and MCP shape. A 14-tool filesystem server was measured at
+~7,000 tokens in a recent independent survey, so this is roughly half.
 
-That follows from keeping the surface small, the descriptions specific, and the path
-constraint in a `pattern` rather than a paragraph. If you pay per token, measure your
-own.
+That follows from keeping the surface small and the descriptions specific — and from
+putting the path constraint in a `pattern` rather than a paragraph. If you pay per token,
+measure your own.
 
 ## Secret redaction
 
@@ -789,7 +764,7 @@ Shell output is made for eyes (columns, colour, locale-dependent sort order, war
 | | server-filesystem | LLMScribe |
 | --- | --- | --- |
 | Read / write / move / create | Yes | Yes |
-| Binary and media reads | Yes | Opt-in (`read --binary`) |
+| Binary and media reads | Yes | No |
 | File size and mtime | `get_file_info` | On every read, plus `map --sizes` |
 | `.gitignore`-aware | No | Yes, real pathspec semantics |
 | Dependency graph (imports **and** `used_by`) | No | Yes |
@@ -832,7 +807,7 @@ Any MCP client, including Claude Code, Claude Desktop, Cursor, OpenAI Codex CLI,
 
 ### Does LLMScribe use AI or embeddings?
 
-No. There are no models, no embeddings and no semantic ranking. Search is literal, and compression is a fixed syntactic transform. The same input always produces the same bytes.
+No. There are no models, no embeddings and no semantic ranking. Search is literal, and the same input always produces the same bytes.
 
 ### Does LLMScribe send my code anywhere?
 
@@ -844,7 +819,7 @@ Yes, through five explicit write tools: `write_file`, `edit_file`, `create_direc
 
 ### How do I fit a large repository into a context window?
 
-Start with `llmscribe map --depth 2`, then use `search` and `read --lines 200:250` to pull in only the part that matters. For overviews, combine `--depth`, `--compress` and `--max-tokens`. Anything omitted is reported in `omitted_files`.
+Start with `llmscribe map --depth 2`, then use `search` and `read --lines 200:250` to pull in only the part that matters. For an overview, add `--depth` to keep the tree short. Anything omitted is reported in `omitted_files`.
 
 ### Are secrets and API keys exposed to the model?
 
@@ -852,7 +827,7 @@ High-confidence secret shapes (cloud keys, tokens, JWTs, private keys, connectio
 
 ### Which languages does dependency analysis support?
 
-Python, JavaScript/TypeScript, Java, Go, Rust and C/C++. Compression (`--compress`) supports Python only.
+Python, JavaScript/TypeScript, Java, Go, Rust and C/C++.
 
 ### Does LLMScribe work on Windows?
 

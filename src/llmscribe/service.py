@@ -155,9 +155,6 @@ def _execute_tool(
     commit: str | None = None,
     max_depth: int | None = None,
     include_sizes: bool = False,
-    binary: bool = False,
-    max_tokens: int | None = None,
-    compress: bool = False,
     start_line: int | None = None,
     end_line: int | None = None,
     content: str | None = None,
@@ -195,8 +192,6 @@ def _execute_tool(
             source,
             max_depth=max_depth,
             include_sizes=include_sizes,
-            max_tokens=max_tokens,
-            compress=compress,
         )
         meta = {"file_count": ov.file_count, "character_count": ov.character_count, "truncated": ov.truncated}
         if ov.truncated:
@@ -216,7 +211,7 @@ def _execute_tool(
 
     if tool == "read":
         fr = read_from_source(
-            source, file_path or "", binary=binary, compress=compress, start_line=start_line, end_line=end_line
+            source, file_path or "", start_line=start_line, end_line=end_line
         )
         if not fr.ok:
             raise LLMScribeError(fr.error_code, fr.error_message)
@@ -228,8 +223,6 @@ def _execute_tool(
             "encoding": fr.encoding,
             "modified": fr.modified,
         }
-        if fr.compressed:
-            meta["compressed"] = True
         if fr.replaced_bytes:
             meta["lossy"] = True
             meta["replaced_bytes"] = fr.replaced_bytes
@@ -237,11 +230,7 @@ def _execute_tool(
             meta["line_start"] = fr.line_start
             meta["line_end"] = fr.line_end
             meta["returned_lines"] = fr.returned_lines
-        if fr.media_type:
-            meta["media_type"] = fr.media_type
-        if fr.media_type:
-            header = f"--- {fr.file_path} ({fr.media_type}, {fr.byte_size:,} bytes, base64) ---"
-        elif fr.line_start:
+        if fr.line_start:
             header = (
                 f"--- {fr.file_path} (lines {fr.line_start}-{fr.line_end} "
                 f"of {fr.line_count:,}) ---"

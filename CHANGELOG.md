@@ -7,6 +7,27 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed
+
+Three features that did not earn their place. All were added by me, all measured badly,
+and all were removed before the public announcement rather than defended afterwards.
+
+- **`read --binary`** returned a file as base64 in the content field. A 51 KB PNG became
+  68,628 characters — about 17,000 tokens — of text a model cannot decode. MCP has a
+  proper image content block; base64 in a text field is the wrong shape and delivers
+  nothing. Binaries are still refused with `unsupported_file_type`, as they always were.
+- **`--max-tokens`** spent a budget in alphabetical path order, so a tight budget bought
+  `.github/`, `CHANGELOG.md` and `README.md` and never reached `src/`. Measured: a
+  60-token budget on three files kept one, and it was `aaa.py`. A deterministic answer
+  that is systematically wrong is still wrong. `--depth` and `--lines` cover the real
+  need without guessing.
+- **`--compress`** reduced Python to its signatures, but the output was not the file: an
+  agent that read compressed and then edited got `no_match`, because the text it saw never
+  existed. It also only worked on Python. `read --lines` gives the same economy honestly.
+
+With them go `core/compress.py`, `CHARS_PER_TOKEN`, the `compressed`/`media_type` result
+fields, and 24 tests. The tool schema dropped from 3,285 to 3,114 tokens as a side effect.
+
 ### Added
 
 - **MCP tool annotations and titles.** Every tool now carries `readOnlyHint`,

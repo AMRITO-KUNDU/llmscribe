@@ -81,21 +81,12 @@ def project_overview(
     format: FormatArg = "markdown",
     depth: int | None = None,
     sizes: bool = False,
-    max_tokens: Annotated[
-        int | None,
-        Field(description="Stop after roughly this many tokens (~4 characters each), taking files in path order."),
-    ] = None,
-    compress: Annotated[
-        bool,
-        Field(description="Reduce Python files to signatures and docstrings, dropping bodies. Default false."),
-    ] = False,
 ) -> str:
     """Show the directory tree plus the contents of supported text files.
 
     Output is capped at 400,000 characters of file content; when capped, the
     result says so and lists the omitted files. Set ``depth`` to include only
-    files within the first N levels, like ``tree -L N``. Set ``max_tokens`` to stop at
-    a context budget instead; files are taken in path order, never by relevance.
+    files within the first N levels, like ``tree -L N``.
     """
     return _run(
         "project_overview",
@@ -103,8 +94,6 @@ def project_overview(
         path=path,
         max_depth=depth,
         include_sizes=sizes,
-        max_tokens=max_tokens,
-        compress=compress,
     )
 
 
@@ -125,14 +114,6 @@ def read(
     file_path: Annotated[str, Field(description="Path of the file relative to the project root.")],
     path: PathArg = None,
     format: FormatArg = "markdown",
-    binary: Annotated[
-        bool,
-        Field(description="Read any file as base64 with its media type (images, PDFs). Default false."),
-    ] = False,
-    compress: Annotated[
-        bool,
-        Field(description="For .py files, return signatures and docstrings only. Default false."),
-    ] = False,
     start_line: Annotated[
         int | None,
         Field(description="First line to return, 1-based. Use with end_line to read part of a large file."),
@@ -144,17 +125,14 @@ def read(
 ) -> str:
     """Read one file. Paths cannot leave the root; oversized files are rejected.
 
-    By default only recognised text files are read. Set ``binary`` to fetch any file
-    as base64 with its guessed media type - use it when you specifically need to look
-    at an image or a PDF, not to pull binaries into context.
+    Only recognised text files are read. Set start_line and end_line to take part of a
+    large file.
     """
     return _run(
         "read",
         format,
         path=path,
         file_path=file_path,
-        binary=binary,
-        compress=compress,
         start_line=start_line,
         end_line=end_line,
     )

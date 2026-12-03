@@ -128,9 +128,3 @@ def test_sdk_redacts_and_can_opt_out(secret_project):
     assert AWS_KEY not in repo.search("AWS").matches[0].line_content
     assert OPENAI_KEY not in repo.overview().files[0]["content"]
 
-
-def test_binary_payloads_are_not_rewritten(secret_project):
-    """base64 is not text; masking inside it would corrupt the bytes."""
-    result = Repository(secret_project).read("pixel.png", binary=True)
-    assert result.ok and result.media_type == "image/png"
-    assert "[REDACTED" not in result.content

@@ -226,8 +226,6 @@ class Repository:
         max_content_chars: int = limits.MAX_CONTENT_CHARS,
         max_depth: int | None = None,
         include_sizes: bool = False,
-        max_tokens: int | None = None,
-        compress: bool = False,
         redact: bool = True,
     ) -> ProjectOverviewResult:
         """The directory tree plus file contents.
@@ -240,8 +238,6 @@ class Repository:
             max_content_chars,
             max_depth,
             include_sizes,
-            max_tokens,
-            compress,
         )
         if redact:
             for entry in overview.files:
@@ -274,8 +270,6 @@ class Repository:
         file_path: str | Path,
         *,
         max_content_chars: int = limits.MAX_CONTENT_CHARS,
-        binary: bool = False,
-        compress: bool = False,
         start_line: int | None = None,
         end_line: int | None = None,
         redact: bool = True,
@@ -286,9 +280,9 @@ class Repository:
         ``ok`` before using ``content``.
         """
         result = read_file(
-            str(file_path), self._root, max_content_chars, binary, compress, start_line, end_line
+            str(file_path), self._root, max_content_chars, start_line, end_line
         )
-        if redact and not result.media_type:
+        if redact:
             _mask(result, "content")
         return result
 

@@ -2,15 +2,12 @@
 
 from __future__ import annotations
 
-import base64
 import hashlib
-import mimetypes
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from .compress import compress_python, is_compressible
 from .errors import LLMScribeError
 from .file_reader import decode_text, is_text_file
 from .limits import MAX_CONTENT_CHARS, MAX_FILE_SIZE, MAX_READ_MANY_FILES
@@ -34,8 +31,6 @@ class FileReadResult:
     byte_size: int = 0
     line_count: int = 0
     modified: str = ""
-    media_type: str = ""
-    compressed: bool = False
     line_start: int = 0
     line_end: int = 0
     returned_lines: int = 0
@@ -52,8 +47,6 @@ class FileReadResult:
             result["modified"] = self.modified
             if self.revision:
                 result["revision"] = self.revision
-            if self.compressed:
-                result["compressed"] = True
             if self.replaced_bytes:
                 # the file has bytes its encoding does not define; they were shown as U+FFFD
                 result["lossy"] = True
@@ -63,10 +56,6 @@ class FileReadResult:
                 result["line_start"] = self.line_start
                 result["line_end"] = self.line_end
                 result["returned_lines"] = self.returned_lines
-            if self.media_type:
-                # binary payload: content is base64, not text
-                result["media_type"] = self.media_type
-                result["base64"] = True
             else:
                 result["encoding"] = self.encoding
             result["truncated"] = self.truncated
@@ -153,34 +142,23 @@ def read_from_source(
     source: LocalRepository,
     file_path: str,
     max_content_chars: int = MAX_CONTENT_CHARS,
-    binary: bool = False,
-    compress: bool = False,
     start_line: int | None = None,
     end_line: int | None = None,
 ) -> FileReadResult:
     """Read one file. Per-file problems come back as a failed result, never an exception.
 
-    binary=True skips decoding and returns base64 plus media_type.
     start_line/end_line are 1-based and inclusive; line_count always covers the whole
     file, so a caller can tell when a range left something out.
     """
-    if binary:
-        return _read_binary(source, file_path, max_content_chars)
     try:
         rel, text, encoding = load_text(source, file_path)
     except LLMScribeError as exc:
         return _failure(file_path, exc)
-    # Whole-file line count, before any range, compression or clipping, so it always
+    # Whole-file line count, before any range or clipping, so it always
     # answers the question `wc -l` answers.
     line_count = text.count("\n") + (1 if text and not text.endswith("\n") else 0)
 
     ranged = start_line is not None or end_line is not None
-    if ranged and compress:
-        raise LLMScribeError(
-            "invalid_argument",
-            "start_line/end_line cannot be combined with compress: compression rewrites "
-            "the file, so line numbers would no longer refer to what you asked for.",
-        )
 
     line_start = line_end = returned_lines = 0
     if ranged:
@@ -195,11 +173,6 @@ def read_from_source(
         text = "".join(selected)
         line_start, line_end, returned_lines = first, last, len(selected)
 
-    was_compressed = False
-    if compress and is_compressible(rel):
-        squeezed = compress_python(text)
-        if squeezed is not None:
-            text, was_compressed = squeezed, True
 
     content, truncated = _clip(text, max_content_chars)
     entry = source.info(rel)
@@ -222,38 +195,9 @@ def read_from_source(
         byte_size=entry.size,
         line_count=line_count,
         modified=_iso_utc(entry.mtime),
-        compressed=was_compressed,
         line_start=line_start,
         line_end=line_end,
         returned_lines=returned_lines,
-    )
-
-
-def _read_binary(source: LocalRepository, raw_path: str, max_content_chars: int) -> FileReadResult:
-    """Read any regular file as base64, regardless of extension."""
-    try:
-        rel = normalize_rel_path(raw_path)
-        entry = source.info(rel)
-    except LLMScribeError as exc:
-        return _failure(raw_path, exc)
-    if entry.size > MAX_FILE_SIZE:
-        return _failure(rel, LLMScribeError("file_too_large", f"File exceeds {MAX_FILE_SIZE:,} bytes: '{rel}'."))
-    try:
-        raw = source.read_bytes(rel)
-    except LLMScribeError as exc:
-        return _failure(rel, exc)
-    encoded = base64.b64encode(raw).decode("ascii")
-    clipped = encoded[:max_content_chars]
-    return FileReadResult(
-        rel,
-        clipped,
-        len(clipped),
-        True,
-        truncated=len(clipped) < len(encoded),
-        byte_size=entry.size,
-        line_count=0,
-        modified=_iso_utc(entry.mtime),
-        media_type=mimetypes.guess_type(rel)[0] or "application/octet-stream",
     )
 
 
@@ -315,8 +259,6 @@ def read_file(
     file_path: str,
     root: Path | None = None,
     max_content_chars: int = MAX_CONTENT_CHARS,
-    binary: bool = False,
-    compress: bool = False,
     start_line: int | None = None,
     end_line: int | None = None,
 ) -> FileReadResult:
@@ -326,7 +268,7 @@ def read_file(
     except LLMScribeError as exc:
         return _failure(file_path, exc)
     return read_from_source(
-        source, file_path, max_content_chars, binary, compress, start_line, end_line
+        source, file_path, max_content_chars, start_line, end_line
     )
 
 

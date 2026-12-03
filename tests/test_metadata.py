@@ -58,19 +58,6 @@ def test_line_count_is_the_whole_file_not_the_clipped_body(project):
 
 
 # ---------------------------------------------------------------- binary reads
-def test_binary_read_returns_base64_and_media_type(project):
-    result = Repository(project).read("pixel.png", binary=True)
-    assert result.ok
-    assert result.media_type == "image/png"
-    assert base64.b64decode(result.content) == PNG
-    assert result.byte_size == len(PNG)
-    assert result.line_count == 0
-
-    payload = result.to_dict()
-    assert payload["base64"] is True and payload["media_type"] == "image/png"
-    assert "encoding" not in payload, "a binary payload has no text encoding"
-
-
 def test_text_read_still_refuses_binaries_by_default(project):
     """The read-only, text-only default must not have loosened."""
     result = Repository(project).read("pixel.png")
@@ -87,9 +74,6 @@ def test_binaries_stay_out_of_overview_and_read_many(project):
 
 
 # ---------------------------------------------------------------- surfaces
-def test_mcp_exposes_sizes_and_binary(project):
+def test_mcp_exposes_sizes(project):
     sized = json.loads(tools.project_map(path=str(project), format="json", sizes=True))
     assert sized["data"]["sizes"]["src/main.py"] == (project / "src" / "main.py").stat().st_size
-
-    media = json.loads(tools.read(file_path="pixel.png", path=str(project), format="json", binary=True))
-    assert media["data"]["media_type"] == "image/png"

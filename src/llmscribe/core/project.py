@@ -6,10 +6,9 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
 
-from .compress import compress_python, is_compressible
 from .errors import LLMScribeError
 from .file_ops import TRUNCATION_MARKER, load_text
-from .limits import CHARS_PER_TOKEN, MAX_CONTENT_CHARS, MAX_MAP_ENTRIES
+from .limits import MAX_CONTENT_CHARS, MAX_MAP_ENTRIES
 from .source import Entry, LocalRepository
 from .tree_builder import render_tree
 
@@ -64,7 +63,6 @@ class ProjectOverviewResult:
     skipped_files: list[dict[str, str]] = field(default_factory=list)
     skipped_count: int = 0
     warnings: list[str] = field(default_factory=list)
-    compressed_files: list[str] = field(default_factory=list)
     lossy_files: list[str] = field(default_factory=list)
 
     def to_dict(self) -> dict[str, Any]:
@@ -82,8 +80,6 @@ class ProjectOverviewResult:
             "skipped_count": self.skipped_count,
             "warnings": self.warnings,
         }
-        if self.compressed_files:
-            payload["compressed_files"] = self.compressed_files
         if self.lossy_files:
             payload["lossy_files"] = self.lossy_files
         return payload
@@ -151,16 +147,8 @@ def overview_source(
     max_content_chars: int = MAX_CONTENT_CHARS,
     max_depth: int | None = None,
     include_sizes: bool = False,
-    max_tokens: int | None = None,
-    compress: bool = False,
 ) -> ProjectOverviewResult:
     """Tree plus file contents. Files that cannot be read are listed in ``skipped_files``."""
-    if max_tokens is not None:
-        if max_tokens < 1:
-            raise LLMScribeError("invalid_argument", "max_tokens must be 1 or greater.")
-        # Budget in tokens, spend in characters. Files are consumed in path order,
-        # which is fixed, so the same budget always yields the same set of files.
-        max_content_chars = max_tokens * CHARS_PER_TOKEN
 
     project = map_source(source, max_depth, include_sizes)
     result = ProjectOverviewResult(
@@ -188,11 +176,6 @@ def overview_source(
             if len(result.skipped_files) < MAX_SKIPPED_REPORTED:
                 result.skipped_files.append({"path": path, "error_code": exc.code})
             continue
-        if compress and is_compressible(rel):
-            squeezed = compress_python(text)
-            if squeezed is not None:
-                text = squeezed
-                result.compressed_files.append(rel)
         if _encoding == "cp1252" and "\ufffd" in text:
             lossy_files.append(path)
         if len(text) > remaining:
@@ -244,8 +227,6 @@ def project_overview(
     max_content_chars: int = MAX_CONTENT_CHARS,
     max_depth: int | None = None,
     include_sizes: bool = False,
-    max_tokens: int | None = None,
-    compress: bool = False,
 ) -> ProjectOverviewResult:
     """Generate the tree plus contents of a local project."""
     return overview_source(
@@ -253,8 +234,6 @@ def project_overview(
         max_content_chars,
         max_depth,
         include_sizes,
-        max_tokens,
-        compress,
     )
 
 

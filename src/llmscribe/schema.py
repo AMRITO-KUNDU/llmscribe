@@ -47,21 +47,6 @@ _DEPTH = {
     "description": "Only include entries within the first N path levels, like `tree -L N`.",
 }
 _SIZES = {"type": "boolean", "description": "Include each file's size in bytes."}
-_MAX_TOKENS = {
-    "type": "integer",
-    "minimum": 1,
-    "description": (
-        "Stop once the content reaches roughly this many tokens (estimated at 4 "
-        "characters each). Files are taken in path order, never by relevance."
-    ),
-}
-_COMPRESS = {
-    "type": "boolean",
-    "description": (
-        "Reduce Python files to imports, signatures and docstrings, dropping bodies. "
-        "A fixed syntactic transform; files that do not parse are left untouched."
-    ),
-}
 
 TOOLS: list[dict[str, Any]] = [
     {
@@ -81,8 +66,6 @@ TOOLS: list[dict[str, Any]] = [
             "format": _FORMAT,
             "depth": _DEPTH,
             "sizes": _SIZES,
-            "max_tokens": _MAX_TOKENS,
-            "compress": _COMPRESS,
         },
     },
     {
@@ -102,11 +85,6 @@ TOOLS: list[dict[str, Any]] = [
             "file_path": _FILE_PATH,
             "path": _PATH,
             "format": _FORMAT,
-            "binary": {
-                "type": "boolean",
-                "description": "Return any file as base64 with its media type (images, PDFs).",
-            },
-            "compress": _COMPRESS,
             "start_line": {
                 "type": "integer",
                 "minimum": 1,

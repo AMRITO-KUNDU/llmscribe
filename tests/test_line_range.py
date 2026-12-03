@@ -72,12 +72,6 @@ def test_invalid_ranges_are_rejected(big, kwargs):
     assert excinfo.value.code == "invalid_argument"
 
 
-def test_range_and_compress_are_mutually_exclusive(big):
-    """Compression rewrites the file, so line numbers would stop meaning what was asked."""
-    with pytest.raises(LLMScribeError) as excinfo:
-        Repository(big).read("big.py", start_line=1, end_line=10, compress=True)
-    assert excinfo.value.code == "invalid_argument"
-
 
 def test_range_is_clipped_by_the_character_budget(big):
     result = core.read_file("big.py", big, max_content_chars=20, start_line=1, end_line=100)

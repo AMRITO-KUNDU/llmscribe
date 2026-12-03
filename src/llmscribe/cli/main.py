@@ -47,23 +47,6 @@ def _path_option(parser: argparse.ArgumentParser) -> None:
     )
 
 
-def _compress_option(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument(
-        "--compress",
-        action="store_true",
-        help="Reduce Python files to signatures and docstrings, dropping bodies",
-    )
-
-
-def _tokens_option(parser: argparse.ArgumentParser) -> None:
-    parser.add_argument(
-        "--max-tokens",
-        type=int,
-        metavar="N",
-        help="Stop after roughly N tokens (~4 characters each), taking files in path order",
-    )
-
-
 _ALIASES = {
     "ls": "map",
     "tree": "overview",
@@ -122,8 +105,6 @@ def create_parser() -> argparse.ArgumentParser:
         _path_option(p)
         _depth_option(p)
         _sizes_option(p)
-        _tokens_option(p)
-        _compress_option(p)
 
     p = sub.add_parser("search", help="Search file names and contents", aliases=["grep", "find"])
     p.add_argument("query")
@@ -131,16 +112,6 @@ def create_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("read", help="Read one file", aliases=["cat"])
     p.add_argument("file_path")
-    p.add_argument(
-        "--binary",
-        action="store_true",
-        help="Read any file as base64 with its media type (images, PDFs)",
-    )
-    p.add_argument(
-        "--compress",
-        action="store_true",
-        help="For .py files, return signatures and docstrings only",
-    )
     p.add_argument(
         "--lines",
         metavar="START:END",
@@ -266,11 +237,7 @@ def _main(argv: list[str] | None = None) -> None:
     if args.command in ("map", "overview"):
         common["max_depth"] = args.depth
         common["include_sizes"] = args.sizes
-        common["max_tokens"] = args.max_tokens
-        common["compress"] = args.compress
     if args.command == "read":
-        common["binary"] = args.binary
-        common["compress"] = args.compress
         start_line, end_line = _parse_lines(args.lines)
         common["start_line"] = start_line
         common["end_line"] = end_line
