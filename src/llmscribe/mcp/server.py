@@ -21,6 +21,7 @@ from typing import Any
 from llmscribe import __version__
 from llmscribe.mcp.tools import (
     TOOL_FUNCTIONS,
+    TOOL_META,
     local_roots_from_env,
     project_dependencies,
     project_diff,
@@ -69,6 +70,20 @@ def _env_flag(name: str) -> bool:
     return os.environ.get(name, "").strip().lower() in {"1", "true", "yes", "on"}
 
 
+def _annotations(read_only: bool, destructive: bool, idempotent: bool) -> Any:
+    """Build the MCP annotation block, tolerating SDKs that do not have it yet."""
+    try:
+        from mcp.types import ToolAnnotations
+    except ImportError:
+        return None
+    return ToolAnnotations(
+        readOnlyHint=read_only,
+        destructiveHint=destructive,
+        idempotentHint=idempotent,
+        openWorldHint=False,
+    )
+
+
 def _register(server: Any, *, read_only: bool) -> None:
     """Expose the tools this session is allowed to use.
 
@@ -78,7 +93,11 @@ def _register(server: Any, *, read_only: bool) -> None:
     """
     names = READ_ONLY_TOOLS if read_only else TOOLS
     for name in names:
-        server.tool()(TOOL_FUNCTIONS[name])
+        title, read_only_hint, destructive, idempotent = TOOL_META[name]
+        server.tool(
+            title=title,
+            annotations=_annotations(read_only_hint, destructive, idempotent),
+        )(TOOL_FUNCTIONS[name])
 
 
 READ_ONLY = _env_flag("LLMSCRIBE_READ_ONLY")

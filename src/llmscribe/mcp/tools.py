@@ -68,7 +68,7 @@ def project_map(
     depth: int | None = None,
     sizes: bool = False,
 ) -> str:
-    """Directory tree and the list of supported text files, without file contents.
+    """List the directory tree and supported text files, without their contents.
 
     Respects default ignores and .gitignore files. Symlinks are not followed.
     Set ``depth`` to list only the first N levels, like ``tree -L N``.
@@ -90,7 +90,7 @@ def project_overview(
         Field(description="Reduce Python files to signatures and docstrings, dropping bodies. Default false."),
     ] = False,
 ) -> str:
-    """Directory tree plus the contents of supported text files.
+    """Show the directory tree plus the contents of supported text files.
 
     Output is capped at 400,000 characters of file content; when capped, the
     result says so and lists the omitted files. Set ``depth`` to include only
@@ -113,7 +113,7 @@ def search(
     path: PathArg = None,
     format: FormatArg = "markdown",
 ) -> str:
-    """Substring search over file names and file contents.
+    """Search file names and file contents for a substring.
 
     Results are ordered by path then line number and limited to 1,000 matches.
     Binary and oversized files are skipped. This is plain text matching, not semantic search.
@@ -192,7 +192,7 @@ def project_dependencies(
     path: PathArg = None,
     format: FormatArg = "markdown",
 ) -> str:
-    """Imports of one file (local, standard-library, external, unresolved) and the files that import it.
+    """Find a file's imports and the files that import it.
 
     Supports Python, JavaScript/TypeScript, Java, Go, Rust and C/C++.
     """
@@ -205,7 +205,7 @@ def project_diff(
     commit: Annotated[Optional[str], Field(description="Revision to compare the working tree against.")] = None,
     format: FormatArg = "markdown",
 ) -> str:
-    """Git status and unified diff of the working tree (vs HEAD, vs 'commit', or staged only)."""
+    """Show git status and a unified diff of the working tree."""
     return _run("project_diff", format, path=path, staged=staged, commit=commit)
 
 
@@ -360,6 +360,32 @@ def copy_file(
         overwrite=overwrite,
     )
 
+
+# What each tool does to the outside world, in the MCP vocabulary clients already read.
+# A client uses read_only_hint to auto-approve safe calls and destructive_hint to warn
+# before an irreversible one. The official filesystem server ships these; without them a
+# client has to guess, and guesses conservatively.
+#
+#   title        what a human sees in a client's tool list
+#   read_only    does not change anything on disk
+#   destructive  can destroy existing content (only meaningful when read_only is false)
+#   idempotent   calling it twice with the same arguments ends in the same state
+TOOL_META: dict[str, tuple[str, bool, bool, bool]] = {
+    "project_map":          ("Map the project tree",        True,  False, True),
+    "project_overview":     ("Show tree and file contents", True,  False, True),
+    "search":               ("Search names and contents",   True,  False, True),
+    "read":                 ("Read a file",                 True,  False, True),
+    "read_many":            ("Read several files",          True,  False, True),
+    "project_dependencies": ("Find file dependencies",      True,  False, True),
+    "project_diff":         ("Show git diff",               True,  False, True),
+    "write_file":           ("Write a file",                False, True,  True),
+    "edit_file":            ("Edit part of a file",         False, True,  True),
+    "append_file":          ("Append to a file",            False, False, False),
+    "copy_file":            ("Copy a file",                 False, False, True),
+    "move_file":            ("Move or rename a file",       False, True,  False),
+    "create_directory":     ("Create a directory",          False, False, True),
+    "delete_file":          ("Delete a file",               False, True,  False),
+}
 
 TOOL_FUNCTIONS = {
     "project_map": project_map,

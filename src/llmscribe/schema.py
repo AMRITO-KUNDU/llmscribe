@@ -67,14 +67,14 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "project_map",
         "description": (
-            "Directory tree, no file contents. Respects .gitignore. Start here on an unfamiliar project."
+            "List the directory tree, without file contents. Respects .gitignore. Start here on an unfamiliar project."
         ),
         "properties": {"path": _PATH, "format": _FORMAT, "depth": _DEPTH, "sizes": _SIZES},
     },
     {
         "name": "project_overview",
         "description": (
-            "Tree plus the contents of every text file. Secrets masked. Bounded by a character or token budget; anything cut is reported."
+            "Show the tree plus the contents of every text file. Secrets masked. Bounded by a character or token budget; anything cut is reported."
         ),
         "properties": {
             "path": _PATH,
@@ -88,7 +88,7 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "search",
         "description": (
-            "Literal search of file names and contents. Says so when nothing matches."
+            "Search file names and contents literally. Says so when nothing matches."
         ),
         "properties": {"query": _STRING, "path": _PATH, "format": _FORMAT},
         "required": ["query"],
@@ -147,14 +147,13 @@ TOOLS: list[dict[str, Any]] = [
     {
         "name": "project_dependencies",
         "description": (
-            "Imports of a file, split into local, standard library and external, plus "
-            "which files import it back (used_by)."
+            "Find a file's imports, split into local, standard library and external, plus which files import it back (used_by)."
         ),
         "properties": {"file_path": _FILE_PATH, "path": _PATH, "format": _FORMAT},
     },
     {
         "name": "project_diff",
-        "description": "Git diff for the working tree, staged changes, or one commit.",
+        "description": "Show the git diff for the working tree, staged changes, or one commit.",
         "properties": {
             "path": _PATH,
             "staged": _BOOL,

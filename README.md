@@ -175,6 +175,10 @@ LLMScribe is a standard MCP server that runs locally over stdio. Install the ser
 pip install 'llmscribe[server]'
 ```
 
+Every tool carries MCP annotations — `readOnlyHint`, `destructiveHint`, `idempotentHint` —
+and a human-readable title, so a client can auto-approve the seven read tools and warn
+before `delete_file` or `move_file` without hard-coding names.
+
 ### Standard `mcpServers` configuration
 
 Most clients accept this block:

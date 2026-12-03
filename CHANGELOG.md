@@ -7,6 +7,23 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **MCP tool annotations and titles.** Every tool now carries `readOnlyHint`,
+  `destructiveHint`, `idempotentHint` and `openWorldHint`, plus a title a client can show.
+  A client can auto-approve the seven read tools and warn before `delete_file`, `write_file`
+  or `move_file` without hard-coding names. The official filesystem server ships these;
+  without them a client has to guess, and guesses conservatively.
+- `append_file` is deliberately marked **not** idempotent — appending twice doubles the
+  content, so a client must not retry it blindly.
+
+### Changed
+
+- Every tool description now opens with a verb. Nine of the fourteen started with a noun,
+  and a model matches intent to a verb: `project_map` described as "Directory tree…" gave it
+  nothing to act on. This applies to the MCP docstrings too, since those are the description
+  a client actually receives.
+
 ### Changed
 
 - **Removed an abstraction with one implementation.** `RepositorySource` was an abstract
