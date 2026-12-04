@@ -706,7 +706,7 @@ Anything cut is reported through `truncated`, `truncation_note` and `omitted_fil
 
 Every failure has a stable, machine-readable code:
 
-`invalid_argument` · `invalid_path` · `file_not_found` · `unsupported_file_type` · `binary_file` · `file_too_large` · `read_error` · `not_a_repository` · `git_unavailable` · `unsupported_operation` · `internal_error`
+`invalid_argument` · `invalid_path` · `file_not_found` · `file_exists` · `unsupported_file_type` · `binary_file` · `file_too_large` · `read_error` · `write_error` · `encoding_error` · `permission_denied` · `no_space` · `path_too_long` · `no_match` · `ambiguous_match` · `conflict` · `not_a_repository` · `git_unavailable` · `unsupported_operation` · `internal_error`
 
 ```json
 {"ok": false, "tool": "...", "error": {"code": "...", "message": "..."}}

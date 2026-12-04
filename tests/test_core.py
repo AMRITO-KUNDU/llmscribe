@@ -273,3 +273,17 @@ def test_diff_truncation_and_weird_branch(tmp_path):
 def test_local_repository_isolated_scan_cached(repo):
     source = LocalRepository(repo)
     assert source.scan() is source.scan()
+
+
+def test_every_raised_error_code_is_declared():
+    """ERROR_CODES is the public contract; anything raised must appear in it."""
+    import pathlib
+    import re
+
+    from llmscribe.core.errors import ERROR_CODES
+
+    root = pathlib.Path(__file__).resolve().parent.parent / "src" / "llmscribe"
+    raised = set()
+    for path in root.rglob("*.py"):
+        raised.update(re.findall(r'LLMScribeError\(\s*"([a-z_]+)"', path.read_text(encoding="utf-8")))
+    assert raised - set(ERROR_CODES) == set()
