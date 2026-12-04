@@ -7,6 +7,17 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- **Stale documentation.** `llms.txt` still advertised the removed `binary=true`, and
+  claimed `mcp` and `pydantic` were runtime dependencies — untrue since the dependency
+  split in 2.0. The website's feature cards still said "7 composable tools" and "13 closed
+  error codes" (it is 14 and 20), and never mentioned secret masking at all.
+
+  Found by checking each surface against the code rather than trusting that earlier edits
+  had covered them. `llms.txt` also gained a Safety section covering path confinement,
+  atomic writes, `expect_revision`, encoding preservation and `redact_extra`.
+
 ### Added
 
 - **`redact_extra`** on `Repository`: your own secret patterns, as `(name, regex)` pairs.

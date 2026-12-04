@@ -13,7 +13,8 @@
 - Official MCP Registry name: io.github.AMRITO-KUNDU/llmscribe
 - License: Apache-2.0
 - Latest version: 3.0.1
-- Requires: Python 3.10+ (runtime dependencies: mcp, pydantic, pathspec; GUI extras: customtkinter, Pillow)
+- Requires: Python 3.10+. One runtime dependency: pathspec. The MCP server needs the
+  `server` extra (mcp, pydantic); the desktop app needs the `gui` extra.
 
 ## What it is
 
@@ -37,7 +38,8 @@ pip install llmscribe
 - `project_map` — directory tree without file contents (`depth=N` limits it to the first N levels, `sizes=true` adds per-file byte sizes)
 - `project_overview` — full structure plus supported file contents (`depth=N` likewise)
 - `search` — literal search across paths, names, contents and lines
-- `read` — retrieve one file, with path-traversal protection (`start_line`/`end_line` read part of a large file) (returns byte_size, line_count and modified for the whole file; binary=true returns base64 plus media_type; start_line/end_line read part of a large file)
+- `read` — retrieve one file, with path-traversal protection. Returns byte_size,
+  line_count, modified and a `revision` fingerprint for the whole file; `start_line`/`end_line` read part of a large file. Binary files are refused.
 - `read_many` — retrieve multiple files in one call, with per-file errors
 - `project_dependencies` — local, stdlib, external and unresolved dependencies, plus reverse dependencies
 - `project_diff` — Git status and unified diffs
@@ -50,6 +52,20 @@ pip install llmscribe
 - `copy_file` — copy a file byte for byte
 - `llmscribe-mcp --read-only` serves only the seven read tools; the write tools are
   not registered at all in that mode.
+- Every tool carries MCP annotations (`readOnlyHint`, `destructiveHint`, `idempotentHint`)
+  and a title, so a client can auto-approve reads and warn before `delete_file`.
+
+## Safety
+
+- Paths are confined to the project root: no absolute paths, no `..`, no symlinks, no NUL
+  bytes. The rule is in the tool schema as a `pattern` as well as enforced at runtime.
+- Writes are atomic (temp file, then rename) and never overwrite a read-only file.
+- `read` returns a `revision`; pass it back as `expect_revision` and a file that changed
+  in between is refused with `conflict` instead of overwriting someone else's work.
+- Secrets are masked on the way out: AWS, GitHub, Slack, Stripe, Google and OpenAI keys,
+  JWTs, bearer headers, connection strings, private keys and `password = "..."`. Add your
+  own with `Repository(".", redact_extra=[("acme_key", r"acme_live_[A-Za-z0-9]{24}")])`.
+- Encodings are preserved on write: cp1252, UTF-8, UTF-8 with BOM and UTF-16 round-trip.
 
 ## Use with an MCP client
 

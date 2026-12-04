@@ -5,12 +5,12 @@ const FEATURES = [
   {
     icon: Bot,
     title: "MCP Server for AI Agents",
-    body: "Built-in Model Context Protocol server featuring 7 composable tools (overview, map, search, batch file read, and git diff) with structured JSON envelopes.",
+    body: "Built-in Model Context Protocol server with 14 tools for reading and changing a project. Every tool carries MCP annotations, so a client can auto-approve reads and warn before a delete.",
   },
   {
     icon: GitBranch,
     title: "Git Status & Diff",
-    body: "Inspect modified files and unified diffs directly via project_diff tool, supporting staged, unstaged, and specific commit comparisons.",
+    body: "Inspect modified files and unified diffs via the project_diff tool, supporting staged, unstaged and specific commit comparisons.",
   },
   {
     icon: AppWindow,
@@ -25,12 +25,17 @@ const FEATURES = [
   {
     icon: ShieldCheck,
     title: "Predictable Size Guards",
-    body: "Enforces 50-file batch caps, 400k character content limits, 200k diff character caps, and 13 closed, standardized error codes.",
+    body: "Enforces 50-file batch caps, 400k character content limits, 200k diff character caps, and 20 closed, documented error codes.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Secrets Masked Before They Leave",
+    body: "AWS, GitHub, Slack, Stripe, Google and OpenAI keys, JWTs, bearer headers, connection strings and private keys become [REDACTED:kind] before a model sees them. Add your own token shapes with redact_extra.",
   },
   {
     icon: FileCode2,
     title: "Embeddable Python Core",
-    body: "from llmscribe import Repository — one object with map, search, read, dependencies and diff, returning the same dataclasses the CLI and MCP server use.",
+    body: "from llmscribe import Repository — one object for map, search, read, dependencies, diff and every write, returning the same dataclasses the CLI and MCP server use.",
   },
 ];
 
