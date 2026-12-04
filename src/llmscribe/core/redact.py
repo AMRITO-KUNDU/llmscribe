@@ -14,6 +14,9 @@ reader can tell "no secrets here" from "we took them out".
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
+
+from .errors import LLMScribeError
 
 # (kind, pattern, replacement). Specific token shapes run first so the broader
 # "assigned value" rule cannot relabel something already masked; that rule also
@@ -70,32 +73,61 @@ _RULES: list[tuple[str, re.Pattern[str], str]] = [
 ]
 
 
-def redact_text(text: str) -> tuple[str, list[str]]:
+Rules = list[tuple[str, re.Pattern[str], str]]
+
+
+def compile_extra_rules(extra: Iterable[tuple[str, str]] | None) -> Rules:
+    """Turn caller-supplied ``(kind, regex)`` pairs into usable rules.
+
+    Every company has its own token shape. Without this you would have to fork to mask
+    ``acme_live_...``, which is a silly reason to fork.
+    """
+    if not extra:
+        return []
+    compiled: Rules = []
+    for kind, pattern in extra:
+        if not isinstance(kind, str) or not kind.replace("_", "").isalnum():
+            raise LLMScribeError(
+                "invalid_argument",
+                "A redaction rule needs a name of letters, digits and underscores; "
+                f"got {kind!r}.",
+            )
+        try:
+            compiled.append((kind, re.compile(pattern), f"[REDACTED:{kind}]"))
+        except re.error as exc:
+            raise LLMScribeError(
+                "invalid_argument", f"Redaction rule {kind!r} is not a valid regex: {exc}."
+            ) from None
+    return compiled
+
+
+def redact_text(text: str, extra: Rules | None = None) -> tuple[str, list[str]]:
     """Return ``(masked_text, kinds)``.
 
     ``kinds`` is sorted and de-duplicated, so two runs over the same input report the
-    same thing.
+    same thing. ``extra`` holds rules from ``compile_extra_rules``; they run after the
+    built-in ones.
     """
     if not text:
         return text, []
 
     found: set[str] = set()
-    for kind, pattern, replacement in _RULES:
+    for kind, pattern, replacement in [*_RULES, *(extra or [])]:
         text, hits = pattern.subn(replacement, text)
         if hits:
             found.add(kind)
     return text, sorted(found)
 
 
-def redact_value(value: object) -> tuple[object, list[str]]:
+def redact_value(value: object, extra: Rules | None = None) -> tuple[object, list[str]]:
     """Recursively mask every string inside ``value`` (dicts and lists included)."""
     if isinstance(value, str):
-        return redact_text(value)
+        return redact_text(value, extra)
     if isinstance(value, list):
         items: list[object] = []
         kinds: set[str] = set()
         for item in value:
-            masked, found = redact_value(item)
+            masked, found = redact_value(item, extra)
             items.append(masked)
             kinds.update(found)
         return items, sorted(kinds)
@@ -103,7 +135,7 @@ def redact_value(value: object) -> tuple[object, list[str]]:
         mapping: dict[str, object] = {}
         kinds = set()
         for key, item in value.items():
-            masked, found = redact_value(item)
+            masked, found = redact_value(item, extra)
             mapping[key] = masked
             kinds.update(found)
         return mapping, sorted(kinds)

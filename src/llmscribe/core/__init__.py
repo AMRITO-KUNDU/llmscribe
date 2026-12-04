@@ -32,7 +32,7 @@ from .project import (
     project_map,
     project_overview,
 )
-from .redact import redact_text, redact_value
+from .redact import compile_extra_rules, redact_text, redact_value
 from .search import SearchMatch, SearchResult, search_project, search_project_simple, search_source
 from .source import Entry, LocalRepository, Scan, normalize_rel_path
 from .tree_builder import DEFAULT_IGNORE, IgnoreMatcher, IgnoreRules, generate_tree, load_gitignore, should_ignore
@@ -95,6 +95,7 @@ __all__ = [
     "edit_file",
     "move_file",
     "write_file",
+    "compile_extra_rules",
     "redact_text",
     "redact_value",
     "search_project",

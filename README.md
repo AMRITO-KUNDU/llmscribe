@@ -592,6 +592,18 @@ Matching is conservative: high-confidence token shapes with fixed replacements, 
 
 Redaction is **on by default everywhere**, including the MCP server. Use `--no-redact` (CLI) or `redact=False` (Python) when you need raw text. An agent cannot turn it off.
 
+### Your own token shapes
+
+Every company has internal tokens the built-in list cannot know about. Add them as
+`(name, regex)` pairs and they mask with `[REDACTED:<name>]`, after the built-in rules:
+
+```python
+repo = Repository(".", redact_extra=[("acme_key", r"acme_live_[A-Za-z0-9]{24}")])
+```
+
+A bad regex or a name that is not letters, digits and underscores is rejected with
+`invalid_argument` when the `Repository` is built, not silently ignored.
+
 ---
 
 ## Python library and framework adapters

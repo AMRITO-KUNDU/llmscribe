@@ -13,7 +13,7 @@ import json
 
 import pytest
 
-from llmscribe import Repository, service
+from llmscribe import LLMScribeError, Repository, service
 from llmscribe.core.redact import redact_text
 from llmscribe.mcp import tools
 
@@ -128,3 +128,52 @@ def test_sdk_redacts_and_can_opt_out(secret_project):
     assert AWS_KEY not in repo.search("AWS").matches[0].line_content
     assert OPENAI_KEY not in repo.overview().files[0]["content"]
 
+
+
+# ---------------------------------------------------------------- custom rules
+CUSTOM = [("acme_key", r"acme_live_[A-Za-z0-9]{24}")]
+
+
+def test_a_custom_rule_masks_your_own_token_shape(tmp_path):
+    (tmp_path / "a.py").write_text('K = "acme_live_abcdefghijklmnopqrstuvwx"\n', encoding="utf-8")
+    result = Repository(tmp_path, redact_extra=CUSTOM).read("a.py")
+    assert "acme_live_" not in result.content
+    assert "[REDACTED:acme_key]" in result.content
+
+
+def test_builtin_rules_still_apply_alongside_custom_ones(tmp_path):
+    (tmp_path / "a.py").write_text(
+        'A = "acme_live_abcdefghijklmnopqrstuvwx"\nB = "AKIAIOSFODNN7EXAMPLE"\n', encoding="utf-8"
+    )
+    content = Repository(tmp_path, redact_extra=CUSTOM).read("a.py").content
+    assert "[REDACTED:acme_key]" in content and "[REDACTED:aws_access_key]" in content
+
+
+def test_custom_rules_apply_on_every_read_path(tmp_path):
+    (tmp_path / "a.py").write_text('K = "acme_live_abcdefghijklmnopqrstuvwx"\n', encoding="utf-8")
+    repo = Repository(tmp_path, redact_extra=CUSTOM)
+    assert "acme_live_" not in repo.read_many(["a.py"]).results[0].content
+    assert "acme_live_" not in repo.search("acme").matches[0].line_content
+    assert "acme_live_" not in repo.overview().files[0]["content"]
+
+
+def test_without_the_custom_rule_the_token_is_not_masked(tmp_path):
+    (tmp_path / "a.py").write_text('K = "acme_live_abcdefghijklmnopqrstuvwx"\n', encoding="utf-8")
+    assert "acme_live_" in Repository(tmp_path).read("a.py").content
+
+
+def test_a_bad_regex_is_rejected_at_construction(tmp_path):
+    with pytest.raises(LLMScribeError) as excinfo:
+        Repository(tmp_path, redact_extra=[("acme", "(")])
+    assert excinfo.value.code == "invalid_argument"
+
+
+def test_a_bad_rule_name_is_rejected(tmp_path):
+    with pytest.raises(LLMScribeError) as excinfo:
+        Repository(tmp_path, redact_extra=[("not a name!", "x")])
+    assert excinfo.value.code == "invalid_argument"
+
+
+def test_no_extra_rules_is_the_default(tmp_path):
+    (tmp_path / "a.py").write_text('B = "AKIAIOSFODNN7EXAMPLE"\n', encoding="utf-8")
+    assert "[REDACTED:aws_access_key]" in Repository(tmp_path, redact_extra=None).read("a.py").content

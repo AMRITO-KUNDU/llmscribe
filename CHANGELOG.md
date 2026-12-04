@@ -7,6 +7,21 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **`redact_extra`** on `Repository`: your own secret patterns, as `(name, regex)` pairs.
+  Built-in detection covers public token shapes; nobody can know your internal ones. A
+  company with `acme_live_...` tokens would previously have had to fork to mask them.
+
+  ```python
+  Repository(".", redact_extra=[("acme_key", r"acme_live_[A-Za-z0-9]{24}")])
+  ```
+
+  Custom rules run after the built-in ones and apply on every read path — `read`,
+  `read_many`, `search`, `overview` and `diff`. An invalid regex or a name that is not
+  letters, digits and underscores raises `invalid_argument` when the object is built,
+  rather than failing silently at mask time.
+
 ### Removed
 
 Three features that did not earn their place. All were added by me, all measured badly,

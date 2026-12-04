@@ -40,6 +40,7 @@ from .core import (
     WriteResult,
     analyze_dependencies,
     append_file,
+    compile_extra_rules,
     copy_file,
     create_directory,
     delete_file,
@@ -62,7 +63,7 @@ from .service import execute as _execute
 __all__ = ["Repository"]
 
 
-def _mask(obj: object, field_name: str) -> list[str]:
+def _mask(obj: object, field_name: str, extra: object = None) -> list[str]:
     """Mask one string field in place and return the kinds found.
 
     Handles both dataclass results and the plain dicts that overview returns.
@@ -71,7 +72,7 @@ def _mask(obj: object, field_name: str) -> list[str]:
         value = obj.get(field_name)
         if not isinstance(value, str) or not value:
             return []
-        masked, kinds = redact_text(value)
+        masked, kinds = redact_text(value, extra)
         if kinds:
             obj[field_name] = masked
         return kinds
@@ -79,7 +80,7 @@ def _mask(obj: object, field_name: str) -> list[str]:
     value = getattr(obj, field_name, None)
     if not isinstance(value, str) or not value:
         return []
-    masked, kinds = redact_text(value)
+    masked, kinds = redact_text(value, extra)
     if kinds:
         setattr(obj, field_name, masked)
     return kinds
@@ -95,16 +96,28 @@ class Repository:
     ``Repository`` is always cheap and side-effect free.
     """
 
-    __slots__ = ("_ignore_patterns", "_root")
+    __slots__ = ("_ignore_patterns", "_redact_extra", "_root")
 
-    def __init__(self, path: str | Path | None = None, *, ignore_patterns: list[str] | None = None) -> None:
+    def __init__(
+        self,
+        path: str | Path | None = None,
+        *,
+        ignore_patterns: list[str] | None = None,
+        redact_extra: list[tuple[str, str]] | None = None,
+    ) -> None:
         """Bind to ``path`` (default: the current directory).
 
         ``ignore_patterns`` are extra glob patterns applied on top of the usual
         ``.gitignore`` handling, exactly as ``project_map`` accepts them.
+
+        ``redact_extra`` adds your own secret patterns, as ``(name, regex)`` pairs.
+        They run after the built-in ones and mask with ``[REDACTED:<name>]``:
+
+            Repository(".", redact_extra=[("acme_key", r"acme_live_[A-Za-z0-9]{{24}}")])
         """
         self._root = Path(path) if path is not None else Path.cwd()
         self._ignore_patterns = list(ignore_patterns) if ignore_patterns else None
+        self._redact_extra = compile_extra_rules(redact_extra)
 
     def __repr__(self) -> str:
         return f"Repository({str(self._root)!r})"
@@ -242,7 +255,7 @@ class Repository:
         if redact:
             for entry in overview.files:
                 if isinstance(entry, dict):
-                    _mask(entry, "content")
+                    _mask(entry, "content", self._redact_extra)
         return overview
 
     def search(
@@ -261,8 +274,8 @@ class Repository:
         found = search_project(query, self._root, max_results, self._ignore_patterns)
         if redact:
             for match in found.matches:
-                _mask(match, "line_content")
-                _mask(match, "matched_text")
+                _mask(match, "line_content", self._redact_extra)
+                _mask(match, "matched_text", self._redact_extra)
         return found
 
     def read(
@@ -283,7 +296,7 @@ class Repository:
             str(file_path), self._root, max_content_chars, start_line, end_line
         )
         if redact:
-            _mask(result, "content")
+            _mask(result, "content", self._redact_extra)
         return result
 
     def read_many(
@@ -311,7 +324,7 @@ class Repository:
         )
         if redact:
             for item in batch.results:
-                _mask(item, "content")
+                _mask(item, "content", self._redact_extra)
         return batch
 
     def dependencies(self, file_path: str | Path) -> DependencyResult:
@@ -337,5 +350,5 @@ class Repository:
         """
         result = get_git_diff(self._root, staged, commit, max_diff_chars)
         if redact:
-            _mask(result, "diff")
+            _mask(result, "diff", self._redact_extra)
         return result
