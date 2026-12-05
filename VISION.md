@@ -24,6 +24,10 @@ handling again. No `ls` on one platform and `dir` on another, no locale-dependen
 order, no re-parsing text to find out what a directory contains. One dependency, one
 interface, every platform.
 
+A note on adapters: five exist because five frameworks were asked for. No more will be
+added without someone asking for one. `tool_schemas()` and `handlers()` are the general
+answer, and they are ten lines of code for anyone who needs a sixth.
+
 The same input always produces the same bytes. That is the whole point — an agent can
 rely on it, and a human can audit it.
 
@@ -52,6 +56,13 @@ These come up often. They are not "not yet" — they are decisions:
 - **Being a general Git client.** `project_diff` reports status and diffs; it is not
   a replacement for `git`.
 - **Multi-repository or monorepo-wide orchestration.** One project directory per call.
+- **Shell or command execution.** No `run`, no `exec`, no terminal. A layer that can also
+  run `rm -rf` is a different product with a different risk profile, and every rival that
+  has one had to build an allowlist to make it survivable.
+- **Being an IDE or an editor.** No LSP, no diagnostics, no symbol graph beyond static
+  import parsing. `project_dependencies` reads imports; it does not understand types.
+- **Being an agent.** LLMScribe does not decide what to write. It executes what it is
+  asked and reports what happened.
 
 ## Writing is part of the layer
 

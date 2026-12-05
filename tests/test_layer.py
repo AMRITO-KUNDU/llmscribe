@@ -178,18 +178,34 @@ def test_alias_matches_the_canonical_command(project, alias, canonical_args):
     assert alias_out.stdout == canonical_out.stdout
 
 
-def test_cat_and_grep_aliases(project):
+def test_aliases_that_mean_the_same_thing_still_work(project):
+    """ls, tree, cat and the file verbs behave the way a shell user expects."""
     cat = subprocess.run(
         [sys.executable, "-m", "llmscribe", "cat", "a.py", "--path", str(project)],
         capture_output=True, text=True,
     )
     assert cat.returncode == 0 and "x = 1" in cat.stdout
 
-    grep = subprocess.run(
-        [sys.executable, "-m", "llmscribe", "grep", "x", "--path", str(project)],
+    ls = subprocess.run(
+        [sys.executable, "-m", "llmscribe", "ls", "--path", str(project)],
         capture_output=True, text=True,
     )
-    assert grep.returncode == 0 and "a.py" in grep.stdout
+    assert ls.returncode == 0 and "a.py" in ls.stdout
+
+
+def test_aliases_that_would_lie_are_gone(project):
+    """grep, find, sed and tee promise syntax this CLI does not have.
+
+    grep has no -r, regex or -i; find has no -name or -type; sed has no s///; tee does
+    not duplicate to stdout. An alias that quietly behaves differently is worse than no
+    alias, because the user only finds out after it has done the wrong thing.
+    """
+    for gone in ("grep", "find", "sed", "tee"):
+        result = subprocess.run(
+            [sys.executable, "-m", "llmscribe", gone, "x", "--path", str(project)],
+            capture_output=True, text=True,
+        )
+        assert result.returncode != 0, f"{gone} still resolves; it should have been removed"
 
 
 # ---------------------------------------------------------------- llamaindex

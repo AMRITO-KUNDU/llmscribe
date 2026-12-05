@@ -151,7 +151,7 @@ Fourteen tools, identical across the MCP server, CLI and Python library.
 | --- | --- | --- |
 | `project_map` | `llmscribe map` (alias `ls`) | Directory tree without file contents. Supports `--depth` and `--sizes`. |
 | `project_overview` | `llmscribe overview` (alias `tree`) | Tree plus supported file contents. Supports `--depth` and `--sizes`. |
-| `search` | `llmscribe search` (aliases `grep`, `find`) | Literal search across file paths, names, contents and lines. |
+| `search` | `llmscribe search` | Literal search across file paths, names, contents and lines. |
 | `read` | `llmscribe read` (alias `cat`) | One file with `byte_size`, `line_count`, `modified` and `revision`. `--lines START:END` reads part of it. |
 | `read_many` | `llmscribe read-many` (alias `cat-many`) | Up to 50 files in one call, with per-file errors. `--lines START:END` applies to every file. |
 | `project_dependencies` | `llmscribe dependencies` (alias `deps`) | What a file imports and what imports it. |
@@ -484,9 +484,16 @@ llmscribe search "auth" ./src     # search inside a directory
 | --- | --- |
 | `ls` | `map` |
 | `tree` | `overview` |
-| `grep`, `find` | `search` |
 | `cat` | `read` |
+| `cat-many` | `read-many` |
 | `deps` | `dependencies` |
+| `add` | `append` |
+| `mkdir`, `cp`, `mv`, `rm` | the same operations |
+
+There is no `grep`, `find`, `sed` or `tee`. Each of those promises syntax this CLI does not
+have — `grep` has no `-r` or regex, `find` has no `-name`, `sed` has no `s///`, `tee` does
+not duplicate to stdout. An alias that quietly behaves differently is worse than no alias,
+because you only find out after it has done the wrong thing.
 
 `read` accepts several files and switches to a batch read automatically: `llmscribe cat src/main.py src/util.py`.
 
@@ -700,7 +707,7 @@ Known source, config and documentation extensions, plus names such as `Dockerfil
 
 ### Limits
 
-Defined in one place, `llmscribe.core.limits`:
+All of them are fixed constants, not configuration:
 
 | Limit | Value |
 | --- | --- |
@@ -748,7 +755,7 @@ The fixture is written as bytes, not text, so the files are byte-identical on ev
 - Legacy tool names (`project_get_file`, `project_get_files`, `project_search`, `project_list_files`) were replaced by `read`, `read_many` and `search`.
 - Error code `path_traversal` is now `invalid_path`. `not_text_file` is now `unsupported_file_type`.
 - In `project_dependencies` results, `all_local_files`, `all_external_deps` and `all_unresolved` were replaced by `used_by` and per-category lists. `stdlib_dependencies` was added.
-- `llmscribe.core` functions raise `LLMScribeError`, not `FileNotFoundError`, for a bad root.
+- A bad root raises `LLMScribeError`, not `FileNotFoundError`, so callers have one exception to catch.
 - **1.3.0:** online GitHub sources were removed, and LLMScribe is now local-only. The `repo` and `ref` arguments, the in-memory snapshot cache, the `llmscribe.github` package and the hosted HTTP transport are gone. Point the tools at a local `path`.
 
 See the [changelog](https://github.com/AMRITO-KUNDU/llmscribe/blob/main/CHANGELOG.md) for full release notes.

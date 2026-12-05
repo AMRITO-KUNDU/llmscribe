@@ -7,6 +7,30 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Removed
+
+- **The `grep`, `find`, `sed` and `tee` CLI aliases.** Each promised syntax this CLI does
+  not have: `grep` has no `-r`, `-i` or regex, `find` has no `-name` or `-type`, `sed` has
+  no `s///`, and `tee` does not duplicate to stdout. Someone typing `llmscribe grep -r foo`
+  got a confusing argument error instead of an answer. The aliases that do mean the same
+  thing stay: `ls`, `tree`, `cat`, `cat-many`, `deps`, `add`, `mkdir`, `cp`, `mv`, `rm`.
+
+### Fixed
+
+- **`llmscribe read a.py b.py` now works.** The README had claimed since 3.0.0 that `read`
+  accepts several files and switches to a batch read, and `cat` is only an honest alias if
+  that is true. It was not — a second path was an "unrecognized argument".
+- **Internal module paths removed from user-facing docs.** The README pointed at
+  `llmscribe.core.limits` and `llmscribe.core` functions; `llms.txt` described the Python
+  API as `llmscribe.core`, which is not where `Repository` lives.
+
+### Changed
+
+- `VISION.md` now writes down three boundaries that were only implicit: no shell or command
+  execution, not an IDE, not an agent. It also states the adapter policy — five exist
+  because five were asked for, and `tool_schemas()` plus `handlers()` is the general answer
+  for a sixth.
+
 ## [4.0.0] — 2026-12-05
 
 **Three flags are gone.** `read --binary`, `--max-tokens` and `--compress` have been

@@ -47,17 +47,17 @@ def _path_option(parser: argparse.ArgumentParser) -> None:
     )
 
 
+# Aliases that mean the same thing here as in a shell. Deliberately NOT included: grep,
+# find, sed and tee. Each promises syntax this CLI does not have - grep has no -r or
+# regex, find has no -name or -type, sed has no s/// and tee does not duplicate to stdout.
+# An alias that quietly behaves differently is worse than no alias.
 _ALIASES = {
     "ls": "map",
     "tree": "overview",
-    "grep": "search",
-    "find": "search",
     "cat": "read",
     "cat-many": "read-many",
     "deps": "dependencies",
-    "tee": "write",
     "add": "append",
-    "sed": "edit",
 }
 
 
@@ -106,12 +106,12 @@ def create_parser() -> argparse.ArgumentParser:
         _depth_option(p)
         _sizes_option(p)
 
-    p = sub.add_parser("search", help="Search file names and contents", aliases=["grep", "find"])
+    p = sub.add_parser("search", help="Search file names and contents")
     p.add_argument("query")
     _path_option(p)
 
-    p = sub.add_parser("read", help="Read one file", aliases=["cat"])
-    p.add_argument("file_path")
+    p = sub.add_parser("read", help="Read one file, or several", aliases=["cat"])
+    p.add_argument("file_path", nargs="+", help="One file, or several to read as a batch")
     p.add_argument(
         "--lines",
         metavar="START:END",
@@ -137,7 +137,7 @@ def create_parser() -> argparse.ArgumentParser:
     p.add_argument("--commit", help="Compare the working tree with this revision")
     _path_option(p)
 
-    p = sub.add_parser("write", help="Create or replace a file", aliases=["tee"])
+    p = sub.add_parser("write", help="Create or replace a file")
     p.add_argument("file_path")
     p.add_argument("--content", help="File contents. Use '-' or omit to read stdin.")
     p.add_argument("--no-overwrite", action="store_true", help="Refuse to replace an existing file")
@@ -145,7 +145,7 @@ def create_parser() -> argparse.ArgumentParser:
     p.add_argument("--expect", metavar="REVISION", help="Refuse if the file changed since this revision")
     _path_option(p)
 
-    p = sub.add_parser("edit", help="Replace an exact substring in a file", aliases=["sed"])
+    p = sub.add_parser("edit", help="Replace an exact substring in a file")
     p.add_argument("file_path")
     p.add_argument("--old", required=True, help="Exact text to replace")
     p.add_argument("--new", required=True, help="Replacement text (may be empty)")
@@ -249,7 +249,11 @@ def _main(argv: list[str] | None = None) -> None:
     elif args.command == "search":
         code = _emit("search", "search", as_json, query=args.query, **common)
     elif args.command == "read":
-        code = _emit("read", "read", as_json, file_path=args.file_path, **common)
+        if len(args.file_path) > 1:
+            # `llmscribe cat a.py b.py` should work like cat does.
+            code = _emit("read_many", "read-many", as_json, file_paths=args.file_path, **common)
+        else:
+            code = _emit("read", "read", as_json, file_path=args.file_path[0], **common)
     elif args.command == "read-many":
         start_line, end_line = _parse_lines(args.lines)
         code = _emit(

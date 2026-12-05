@@ -25,7 +25,7 @@ A project extractor and structured code-access tool. It reads a local project di
 - `llmscribe` — scriptable CLI (all commands accept `--json`)
 - `llmscribe-mcp` — MCP server over stdio
 - `llmscribe-gui` — Tkinter desktop application
-- `llmscribe.core` — importable Python API
+- `from llmscribe import Repository` — the Python API; same results as the CLI
 
 ## Install
 
