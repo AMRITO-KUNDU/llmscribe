@@ -10,7 +10,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-__version__ = "3.0.1"
+__version__ = "4.0.0"
 
 __all__ = [
     "LLMScribeError",

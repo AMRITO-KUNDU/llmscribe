@@ -12,7 +12,7 @@
 - PyPI: https://pypi.org/project/llmscribe/
 - Official MCP Registry name: io.github.AMRITO-KUNDU/llmscribe
 - License: Apache-2.0
-- Latest version: 3.0.1
+- Latest version: 4.0.0
 - Requires: Python 3.10+. One runtime dependency: pathspec. The MCP server needs the
   `server` extra (mcp, pydantic); the desktop app needs the `gui` extra.
 

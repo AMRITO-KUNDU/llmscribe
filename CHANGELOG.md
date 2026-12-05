@@ -7,116 +7,62 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
-### Fixed
+## [4.0.0] — 2026-12-05
 
-- **Stale documentation.** `llms.txt` still advertised the removed `binary=true`, and
-  claimed `mcp` and `pydantic` were runtime dependencies — untrue since the dependency
-  split in 2.0. The website's feature cards still said "7 composable tools" and "13 closed
-  error codes" (it is 14 and 20), and never mentioned secret masking at all.
+**Three flags are gone.** `read --binary`, `--max-tokens` and `--compress` have been
+removed. If you scripted against any of them, pin `llmscribe<4`. Everything else is
+additive.
 
-  Found by checking each surface against the code rather than trusting that earlier edits
-  had covered them. `llms.txt` also gained a Safety section covering path confinement,
-  atomic writes, `expect_revision`, encoding preservation and `redact_extra`.
+Each was measured before it was cut, and each was mine:
 
-### Added
-
-- **`redact_extra`** on `Repository`: your own secret patterns, as `(name, regex)` pairs.
-  Built-in detection covers public token shapes; nobody can know your internal ones. A
-  company with `acme_live_...` tokens would previously have had to fork to mask them.
-
-  ```python
-  Repository(".", redact_extra=[("acme_key", r"acme_live_[A-Za-z0-9]{24}")])
-  ```
-
-  Custom rules run after the built-in ones and apply on every read path — `read`,
-  `read_many`, `search`, `overview` and `diff`. An invalid regex or a name that is not
-  letters, digits and underscores raises `invalid_argument` when the object is built,
-  rather than failing silently at mask time.
-
-### Removed
-
-Three features that did not earn their place. All were added by me, all measured badly,
-and all were removed before the public announcement rather than defended afterwards.
-
-- **`read --binary`** returned a file as base64 in the content field. A 51 KB PNG became
-  68,628 characters — about 17,000 tokens — of text a model cannot decode. MCP has a
-  proper image content block; base64 in a text field is the wrong shape and delivers
-  nothing. Binaries are still refused with `unsupported_file_type`, as they always were.
+- **`--binary`** returned a file as base64 in the content field. A 51 KB PNG became 68,628
+  characters — about 17,000 tokens — of text a model cannot decode. MCP has a proper image
+  content block; base64 in a text field is the wrong shape. Binaries are still refused with
+  `unsupported_file_type`, as before.
 - **`--max-tokens`** spent a budget in alphabetical path order, so a tight budget bought
-  `.github/`, `CHANGELOG.md` and `README.md` and never reached `src/`. Measured: a
-  60-token budget on three files kept one, and it was `aaa.py`. A deterministic answer
-  that is systematically wrong is still wrong. `--depth` and `--lines` cover the real
-  need without guessing.
-- **`--compress`** reduced Python to its signatures, but the output was not the file: an
-  agent that read compressed and then edited got `no_match`, because the text it saw never
-  existed. It also only worked on Python. `read --lines` gives the same economy honestly.
-
-With them go `core/compress.py`, `CHARS_PER_TOKEN`, the `compressed`/`media_type` result
-fields, and 24 tests. The tool schema dropped from 3,285 to 3,114 tokens as a side effect.
+  `.github/`, `CHANGELOG.md` and `README.md` and never reached `src/`. Measured: 60 tokens
+  on three files kept one, and it was `aaa.py`. `--depth` and `--lines` cover the real need
+  without guessing.
+- **`--compress`** reduced Python to its signatures, but the output was not the file: read
+  compressed, then edit, and you get `no_match` because the text you saw never existed.
 
 ### Added
 
-- **MCP tool annotations and titles.** Every tool now carries `readOnlyHint`,
-  `destructiveHint`, `idempotentHint` and `openWorldHint`, plus a title a client can show.
-  A client can auto-approve the seven read tools and warn before `delete_file`, `write_file`
-  or `move_file` without hard-coding names. The official filesystem server ships these;
-  without them a client has to guess, and guesses conservatively.
-- `append_file` is deliberately marked **not** idempotent — appending twice doubles the
-  content, so a client must not retry it blindly.
-
-### Changed
-
-- Every tool description now opens with a verb. Nine of the fourteen started with a noun,
-  and a model matches intent to a verb: `project_map` described as "Directory tree…" gave it
-  nothing to act on. This applies to the MCP docstrings too, since those are the description
-  a client actually receives.
-
-### Changed
-
-- **Removed an abstraction with one implementation.** `RepositorySource` was an abstract
-  base class with exactly one subclass, left over from when there was a second kind of
-  source. `LocalRepository` is now a plain class. Fewer concepts to learn, same behaviour.
-- **`service.execute()` no longer repeats the full parameter list** of `_execute_tool`.
-  It takes `**options` and pops `redact`. Adding a tool parameter used to mean editing two
-  identical 25-line signatures; now it is one.
-- Added `ARCHITECTURE.md`: the folder layout, the path of one request from the command line
-  to the file on disk, a five-step checklist for adding a tool, and a glossary. Written for
-  someone with a little Python and no knowledge of this project.
-
-### Added
-
-- **`--read-only` mode** for the MCP server (`LLMSCRIBE_READ_ONLY=1` also works). The seven
-  write tools are never registered, so a client does not list them and a call fails as an
-  unknown tool — stronger than refusing at call time, because a model cannot ask for what
-  it cannot see.
+- **`--read-only` mode** (`LLMSCRIBE_READ_ONLY=1` also works). The seven write tools are
+  never registered, so a client does not list them and a call fails as an unknown tool.
 - **`append_file`** and **`copy_file`**, bringing the surface to fourteen tools. Append is
-  atomic and keeps the file's encoding; copy is byte-for-byte and binary-safe. Both are
-  hidden in read-only mode.
-- Every path parameter now carries a `pattern` in the tool schema, so the boundary is
-  visible to the model rather than discovered by failing. It mirrors the runtime check: no
-  absolute paths, no `..` segments, no backslashes, no NUL bytes.
+  atomic and keeps the file's encoding; copy is byte-for-byte and binary-safe.
+- **MCP tool annotations and titles.** Every tool carries `readOnlyHint`, `destructiveHint`,
+  `idempotentHint` and `openWorldHint`, so a client can auto-approve reads and warn before
+  `delete_file`. `append_file` is deliberately not marked idempotent.
+- **`redact_extra`** on `Repository`: your own secret patterns as `(name, regex)` pairs,
+  applied on every read path. Built-in detection covers public token shapes; nobody can
+  know your internal ones.
+- Every path parameter now carries a `pattern` in the tool schema, mirroring the runtime
+  check — no absolute paths, no `..`, no backslashes, no NUL bytes.
 
-### Added
+### Changed
 
-- `read` returns a `revision` — a short fingerprint of the file's bytes — and `edit_file`
-  and `write_file` accept `expect_revision`. If the file changed since it was read, the
-  write is refused with `conflict` instead of overwriting someone else's change. This is
-  the lost-update case: an agent reads a file, a human edits it, the agent writes, and the
-  human's work disappears.
+- Every tool description opens with a verb. Nine of fourteen started with a noun, and a
+  model matches intent to a verb: `project_map` described as "Directory tree…" gave it
+  nothing to act on. Applies to the MCP docstrings too, which are the description a client
+  receives.
+- **Removed an abstraction with one implementation.** `RepositorySource` was an abstract
+  base class with a single subclass; `LocalRepository` is now a plain class.
+- `service.execute()` no longer repeats the full parameter list of `_execute_tool`.
+- The longest docstrings were rewritten to state the fact and stop. The tool definitions
+  dropped from 3,346 to 3,114 tokens as a side effect.
+- Added `ARCHITECTURE.md`: folder layout, one request end to end, and a five-step checklist
+  for adding a tool.
 
 ### Fixed
 
-- The atomic write now uses `mkstemp` for its temporary file, so two concurrent writers
-  cannot pick the same name, and it calls `fsync` before the replace.
-- **Read-only files are no longer overwritten.** On POSIX, replacing a file depends on
-  write permission on the directory, not the file, so an atomic replace would happily
-  clobber a `chmod 444` file. Both the file and its directory are now checked, and the
-  result is `permission_denied`.
-- Filesystem failures now map to codes a caller can act on: `no_space` (and the message
-  says the original is untouched), `path_too_long` (naming the 260-character Windows
-  limit), `permission_denied`, and `invalid_path` for a directory target. Windows
-  `winerror` values are mapped alongside POSIX errno.
-- No temporary file survives a failed write.
+- **Nine error codes were raised but not declared.** `ERROR_CODES` had eleven entries and
+  the code raised twenty, so a client switching on the documented codes fell through on
+  every write failure. A test now keeps the two in step.
+- **Stale documentation.** `llms.txt` still advertised the removed `binary=true` and listed
+  `mcp` and `pydantic` as runtime dependencies, untrue since 2.0. The website still said
+  "7 composable tools" and "13 error codes".
 
 ## [3.0.1] — 2026-11-27
 
