@@ -287,3 +287,18 @@ def test_every_raised_error_code_is_declared():
     for path in root.rglob("*.py"):
         raised.update(re.findall(r'LLMScribeError\(\s*"([a-z_]+)"', path.read_text(encoding="utf-8")))
     assert raised - set(ERROR_CODES) == set()
+
+
+def test_dotfiles_in_the_extension_list_are_recognised():
+    """".env" has no suffix, so matching on the extension alone never found it.
+
+    That made the one file most likely to hold a credential unreadable - the worst
+    possible place for this bug.
+    """
+    from llmscribe.core.file_reader import is_text_file
+
+    assert is_text_file(".env")
+    assert is_text_file("config/.env")
+    assert is_text_file(".gitignore")
+    assert not is_text_file("image.png")
+    assert not is_text_file(".not-in-the-list")

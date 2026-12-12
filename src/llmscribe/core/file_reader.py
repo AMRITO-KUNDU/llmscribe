@@ -47,6 +47,11 @@ def is_text_file(path: Path | PurePosixPath | str) -> bool:
     lowered = name.lower()
     if lowered in TEXT_FILE_NAMES:
         return True
+    if lowered in TEXT_FILE_EXTENSIONS:
+        # A dotfile like ".env" has no suffix - PurePosixPath(".env").suffix is "" - so
+        # matching on the extension alone would never recognise it. These are exactly the
+        # files most likely to hold a credential, which made it the worst possible gap.
+        return True
     return PurePosixPath(lowered).suffix in TEXT_FILE_EXTENSIONS
 
 
