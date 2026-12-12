@@ -181,8 +181,27 @@ class LocalRepository:
             raise LLMScribeError("invalid_path", f"Path is not a regular file: '{rel}'.")
         return Entry(rel, st.st_size, False, st.st_mtime)
 
-    def read_bytes(self, rel: str) -> bytes:
-        target = self._checked_path(rel)
+    def _read_scanned(self, rel: str) -> bytes:
+        """Read a file whose path came from ``scan()``, without re-checking it.
+
+        Private on purpose. It skips the symlink walk that ``read_bytes`` performs, so it
+        is only safe for paths ``scan()`` produced - and ``scan()`` never yields a symlink.
+        Call it with anything a user supplied and the symlink guarantee is gone.
+
+        ``read_bytes`` re-validates every path it is given, which costs several ``lstat``
+        calls per file. That is correct and necessary when the path came from a caller -
+        an agent asking for ``../../etc/passwd`` must be refused. But ``scan()`` only ever
+        produces paths it has already walked: relative, inside the root, and never through
+        a symlink. Re-checking them on every read was the single largest cost in a search.
+
+        The cheap guard below is kept anyway. It cannot fail for a path from ``scan()``,
+        and it means a bug in a caller cannot become a path escape.
+        """
+        if not rel or rel.startswith("/") or "\x00" in rel or ".." in rel.split("/"):
+            raise LLMScribeError("invalid_path", f"Not a path from this repository: '{rel}'.")
+        return self._read_file(self.root / rel, rel)
+
+    def _read_file(self, target: Path, rel: str) -> bytes:
         try:
             with open(target, "rb") as handle:
                 data = handle.read(MAX_FILE_SIZE + 1)
@@ -193,3 +212,6 @@ class LocalRepository:
         if len(data) > MAX_FILE_SIZE:
             raise LLMScribeError("file_too_large", f"File exceeds {MAX_FILE_SIZE:,} bytes: '{rel}'.")
         return data
+
+    def read_bytes(self, rel: str) -> bytes:
+        return self._read_file(self._checked_path(rel), rel)

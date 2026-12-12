@@ -505,7 +505,7 @@ def _analyze_file(ctx: _Context, rel: str) -> FileDependencies:
     parse, resolve = _LANGUAGES[suffix]
     result = FileDependencies(file_path=rel)
     try:
-        _, text, _enc = load_text(ctx.source, rel)
+        _, text, _enc = load_text(ctx.source, rel, scanned=True)
     except LLMScribeError:
         return result
     seen: set[tuple[str, int, str | None]] = set()

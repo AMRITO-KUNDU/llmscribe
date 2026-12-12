@@ -108,6 +108,13 @@ def create_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("search", help="Search file names and contents")
     p.add_argument("query")
+    p.add_argument(
+        "--offset",
+        type=int,
+        default=0,
+        metavar="N",
+        help="Skip the first N matches, for paging through a large result set",
+    )
     _path_option(p)
 
     p = sub.add_parser("read", help="Read one file, or several", aliases=["cat"])
@@ -247,7 +254,7 @@ def _main(argv: list[str] | None = None) -> None:
     elif args.command == "overview":
         code = _emit("project_overview", "overview", as_json, **common)
     elif args.command == "search":
-        code = _emit("search", "search", as_json, query=args.query, **common)
+        code = _emit("search", "search", as_json, query=args.query, offset=args.offset, **common)
     elif args.command == "read":
         if len(args.file_path) > 1:
             # `llmscribe cat a.py b.py` should work like cat does.

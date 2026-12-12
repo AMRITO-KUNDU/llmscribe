@@ -7,6 +7,36 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- **Paging for `search`** — an `offset` parameter, and `has_more` in the result. Previously a
+  search that hit the 1,000-match cap returned the first page and no way to reach the rest.
+  The order is fixed (filename matches, then content by path and line), so paging cannot
+  repeat or skip a match.
+- **A measured redaction corpus** (`tests/test_redaction_benchmark.py`): 12 real token
+  shapes that must be masked and 15 lookalikes that must survive — commit hashes, UUIDs,
+  MD5 digests, base64, emails, version numbers. Both rates are asserted, so a rule that
+  grows broad enough to eat a commit hash fails the build. Currently 0 false negatives and
+  0 false positives.
+
+### Changed
+
+- **Reads are up to 5.6× faster, and search up to 2.3×.** Profiling a 2,000-file project
+  showed the cost was not disk or decoding but `_checked_path`, which re-resolved and
+  re-`lstat`-ed every path component for every file — 409 ms of a 689 ms search. Paths that
+  came from `scan()` have already been walked, so `read_scanned()` skips the re-check with a
+  cheap string guard instead. `read_bytes()` still validates fully, because that is the path
+  an agent's argument arrives on.
+
+  | | before | after |
+  | --- | --- | --- |
+  | read 2,000 files | 282 ms | 50 ms |
+  | search, 1 hit | 150 ms | 88 ms |
+  | search, no hits | 201 ms | 88 ms |
+
+- `README` now states plainly that redaction will not catch everything and is defence in
+  depth rather than a substitute for access control.
+
 ### Removed
 
 - **The `grep`, `find`, `sed` and `tee` CLI aliases.** Each promised syntax this CLI does

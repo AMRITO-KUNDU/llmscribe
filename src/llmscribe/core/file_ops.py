@@ -110,7 +110,9 @@ def _failure(file_path: str, error: LLMScribeError) -> FileReadResult:
     return FileReadResult(file_path="" if file_path is None else str(file_path), ok=False, error_code=error.code, error_message=error.message)
 
 
-def load_text(source: LocalRepository, raw_path: str) -> tuple[str, str, str]:
+def load_text(
+    source: LocalRepository, raw_path: str, *, scanned: bool = False
+) -> tuple[str, str, str]:
     """Validate, read and decode one file. Returns ``(rel_path, text, encoding)``.
 
     Raises ``LLMScribeError`` with a stable code for every failure mode.
@@ -121,7 +123,8 @@ def load_text(source: LocalRepository, raw_path: str) -> tuple[str, str, str]:
         raise LLMScribeError("unsupported_file_type", f"'{rel}' is not a recognized text file type.")
     if entry.size > MAX_FILE_SIZE:
         raise LLMScribeError("file_too_large", f"File exceeds {MAX_FILE_SIZE:,} bytes: '{rel}'.")
-    text, encoding = decode_text(source.read_bytes(rel), rel)
+    data = source._read_scanned(rel) if scanned else source.read_bytes(rel)
+    text, encoding = decode_text(data, rel)
     return rel, text, encoding
 
 

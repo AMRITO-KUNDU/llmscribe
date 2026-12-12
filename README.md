@@ -561,6 +561,27 @@ LLMSCRIBE_READ_ONLY=1 llmscribe-mcp
 
 Seven tools remain: map, overview, search, read, read_many, dependencies and diff.
 
+## Paging through results
+
+`search` stops at 1,000 matches by default. When more exist, the result says so:
+
+```json
+{ "match_count": 1000, "truncated": true, "has_more": true, "offset": 0 }
+```
+
+Ask for the next page with `offset`:
+
+```bash
+llmscribe search "TODO" --offset 1000
+```
+
+```python
+repo.search("TODO", offset=1000)
+```
+
+The order is fixed — filename matches first, then content matches by path and line — so
+paging never repeats or skips a match.
+
 ## Fitting a large repository
 
 Two controls, both of which only ever remove whole files or whole lines — never content
@@ -598,6 +619,17 @@ Detected shapes include AWS keys, GitHub and Slack tokens, Stripe and Google key
 Matching is conservative: high-confidence token shapes with fixed replacements, so ordinary code is left alone and output stays repeatable.
 
 Redaction is **on by default everywhere**, including the MCP server. Use `--no-redact` (CLI) or `redact=False` (Python) when you need raw text. An agent cannot turn it off.
+
+**It will not catch everything, and it does not claim to.** It matches known token shapes;
+a secret in an unusual format, split across lines, or assembled at runtime will get
+through. Treat it as defence in depth, not as a substitute for access control — the real
+protection is that the agent can only read the directory you gave it.
+
+The rules are measured against a labelled corpus in `tests/test_redaction_benchmark.py`:
+12 real token shapes that must be caught, and 15 lookalikes that must survive (commit
+hashes, UUIDs, MD5 digests, base64, emails, version numbers). Both rates are asserted, so
+a rule that grows broad enough to eat a commit hash fails the build. Current: **0 false
+negatives, 0 false positives** on that corpus.
 
 ### Your own token shapes
 

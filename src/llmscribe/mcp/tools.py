@@ -101,13 +101,14 @@ def search(
     query: Annotated[str, Field(description="Text to find (case-insensitive substring) in file paths and file contents.")],
     path: PathArg = None,
     format: FormatArg = "markdown",
+    offset: Annotated[int, Field(description="Skip this many matches, for paging.")] = 0,
 ) -> str:
     """Search file names and file contents for a substring.
 
     Results are ordered by path then line number and limited to 1,000 matches.
     Binary and oversized files are skipped. This is plain text matching, not semantic search.
     """
-    return _run("search", format, path=path, query=query)
+    return _run("search", format, path=path, query=query, offset=offset)
 
 
 def read(

@@ -170,7 +170,7 @@ def overview_source(
             result.omitted_files.append(path)
             continue
         try:
-            rel, text, _encoding = load_text(source, path)
+            rel, text, _encoding = load_text(source, path, scanned=True)
         except LLMScribeError as exc:
             result.skipped_count += 1
             if len(result.skipped_files) < MAX_SKIPPED_REPORTED:

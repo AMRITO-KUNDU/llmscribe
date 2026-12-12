@@ -149,6 +149,7 @@ def _execute_tool(
     path: str | None = None,
     allowed_roots: Sequence[Path] | None = None,
     query: str | None = None,
+    offset: int | None = None,
     file_path: str | None = None,
     file_paths: list[str] | None = None,
     staged: bool = False,
@@ -199,7 +200,7 @@ def _execute_tool(
         return ToolResponse(tool, logical, kind, ov.to_dict(), meta, _md_overview(ov))
 
     if tool == "search":
-        sr = search_source(source, query or "", MAX_SEARCH_RESULTS)
+        sr = search_source(source, query or "", MAX_SEARCH_RESULTS, offset or 0)
         meta = {
             "query": sr.query,
             "file_count": sr.file_count,

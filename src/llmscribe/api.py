@@ -263,6 +263,7 @@ class Repository:
         query: str,
         *,
         max_results: int = limits.MAX_SEARCH_RESULTS,
+        offset: int = 0,
         redact: bool = True,
     ) -> SearchResult:
         """Literal substring search over file names and contents.
@@ -271,7 +272,7 @@ class Repository:
         its path, line number and matched text. An empty result means the string is
         genuinely absent.
         """
-        found = search_project(query, self._root, max_results, self._ignore_patterns)
+        found = search_project(query, self._root, max_results, self._ignore_patterns, offset)
         if redact:
             for match in found.matches:
                 _mask(match, "line_content", self._redact_extra)
