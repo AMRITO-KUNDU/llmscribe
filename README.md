@@ -18,6 +18,7 @@
   <a href="https://github.com/AMRITO-KUNDU/llmscribe/blob/main/LICENSE"><img src="https://img.shields.io/github/license/AMRITO-KUNDU/llmscribe" alt="Apache-2.0 license"></a>
   <a href="https://registry.modelcontextprotocol.io/?q=llmscribe"><img src="https://img.shields.io/badge/Official%20MCP%20Registry-listed-blue" alt="Listed in the official MCP Registry"></a>
   <a href="https://github.com/AMRITO-KUNDU/llmscribe/stargazers"><img src="https://img.shields.io/github/stars/AMRITO-KUNDU/llmscribe?style=social" alt="GitHub stars"></a>
+  <a href="https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe"><img src="https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe/badges/score.svg" alt="LLMScribe MCP server quality score on Glama"></a>
 </p>
 
 **The filesystem layer for AI agents.**
@@ -27,6 +28,8 @@ An agent uses LLMScribe to read a project, search it, trace its dependencies and
 No AI, no embeddings, no ranking, no network access, no account. Apache-2.0.
 
 Works with any MCP client — Claude Code, Cursor, VS Code, Zed and the rest — plus `pip install` and a desktop app for Windows.
+
+Browse the tools and the quality score on [Glama](https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe), or try the server online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
 [Install](#install) · [Quick start](#quick-start) · [MCP setup](#mcp-server-setup) · [CLI](#cli-reference) · [Python API](#python-library-and-framework-adapters) · [FAQ](#faq) · [Website](https://llmscribe.vercel.app)
 
@@ -866,7 +869,7 @@ No. It runs entirely on your machine with no network access, account, hosted ser
 
 ### Can an agent modify my files through LLMScribe?
 
-Yes, through five explicit write tools: `write_file`, `edit_file`, `create_directory`, `move_file` and `delete_file`. Nothing is implicit. Every write is confined to the project root, refuses to follow symlinks, is atomic, and reports what changed. `edit_file` replaces an exact string, so it fails loudly rather than rewriting the wrong place.
+Yes, through seven explicit write tools: `write_file`, `edit_file`, `append_file`, `copy_file`, `move_file`, `create_directory` and `delete_file`. Nothing is implicit. Every write is confined to the project root, refuses to follow symlinks, is atomic, and reports what changed. `edit_file` replaces an exact string, so it fails loudly rather than rewriting the wrong place.
 
 ### How do I fit a large repository into a context window?
 
@@ -886,7 +889,7 @@ Yes. CI runs on Ubuntu, macOS and Windows and fails if the output differs betwee
 
 ### How is LLMScribe different from the filesystem MCP server?
 
-The filesystem server reads and writes. LLMScribe only reads, but adds a dependency graph, Git diff, `.gitignore` semantics, secret redaction and explicit truncation reporting. See the [comparison](#comparison).
+Both read and write. LLMScribe adds a dependency graph, Git diff, `.gitignore` semantics, secret redaction with your own patterns, line ranges, a depth limit, and a CI job that proves identical output on Linux, macOS and Windows. See the [comparison](#comparison).
 
 ### Can I use LLMScribe without MCP?
 
