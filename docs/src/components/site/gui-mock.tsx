@@ -118,7 +118,7 @@ export function GuiMock() {
             onClick={generate}
             className="flex h-11 w-full items-center justify-center rounded-md bg-primary text-sm font-medium text-primary-foreground transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.96]"
           >
-            {status === "scanning" ? "Scanning…" : "Generate"}
+            {status === "scanning" ? "Scanning…" : "Preview"}
           </button>
 
           <div className="grid grid-cols-2 gap-2">
@@ -146,7 +146,7 @@ export function GuiMock() {
           >
             {status === "idle" && "Ready"}
             {status === "scanning" && "Walking project…"}
-            {status === "done" && "Generated"}
+            {status === "done" && "Previewed"}
           </p>
         </aside>
 
@@ -160,7 +160,7 @@ export function GuiMock() {
           <div className="min-h-64 flex-1 overflow-auto p-4 sm:p-6">
             {status === "idle" ? (
               <p className="max-w-xs text-sm leading-relaxed text-muted">
-                Press Generate to preview a sample export from a demo project.
+                Press Preview to see what `project_overview` returns for a demo project.
               </p>
             ) : null}
             {status === "scanning" ? (

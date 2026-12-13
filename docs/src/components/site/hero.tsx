@@ -25,14 +25,14 @@ export function Hero() {
           </div>
 
           <h1 className="display mt-6 max-w-xl text-4xl text-fg sm:text-5xl lg:text-6xl">
-            Your agent keeps guessing which files matter.
+            The filesystem layer for AI agents.
           </h1>
 
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            An agent's only interface to your code is the shell — built for a human reading a
-            terminal, different on every OS, and text it has to re-parse. LLMScribe gives it one
-            interface instead: map, search, read, dependencies, diff and write, with the same JSON
-            everywhere.
+            Your agent keeps guessing which files matter. Its only interface to your code is the
+            shell — built for a human reading a terminal, different on every OS, and text it has to
+            re-parse. LLMScribe gives it one interface instead: map, search, read, dependencies,
+            diff and write, with the same JSON on Linux, macOS and Windows.
           </p>
 
           <div className="mt-8 flex max-w-md items-center gap-2 rounded-lg border border-border bg-surface p-1.5 pl-4">
@@ -61,9 +61,10 @@ export function Hero() {
           </div>
 
           <p className="mt-6 text-sm text-subtle">
-            Three ways to run: <code className="font-mono text-muted">llmscribe-mcp</code>,{" "}
-            <code className="font-mono text-muted">LLMScribe-GUI.exe</code>,{" "}
-            <code className="font-mono text-muted">llmscribe</code>
+            Four ways to run: <code className="font-mono text-muted">llmscribe-mcp</code>,{" "}
+            <code className="font-mono text-muted">llmscribe</code>,{" "}
+            <code className="font-mono text-muted">Repository()</code>,{" "}
+            <code className="font-mono text-muted">LLMScribe-GUI.exe</code>
           </p>
         </div>
 
@@ -71,7 +72,7 @@ export function Hero() {
           <GuiMock />
           <p className="mt-3 flex items-center gap-2 text-xs text-subtle">
             <ArrowDown className="size-3.5" />
-            Interactive demo — Generate, copy, or download a sample export.
+            A real `project_overview` response — preview it, copy it, or download it.
           </p>
         </div>
       </div>
