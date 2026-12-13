@@ -28,7 +28,7 @@ export function Output() {
 
           <Tabs value={activeTab} onValueChange={(v) => setActiveTab(v as "markdown" | "json")}>
             <TabsList>
-              <TabsTrigger value="markdown">Markdown Export</TabsTrigger>
+              <TabsTrigger value="markdown">Markdown</TabsTrigger>
               <TabsTrigger value="json">Structured JSON Envelope</TabsTrigger>
             </TabsList>
           </Tabs>

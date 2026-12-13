@@ -1,18 +1,18 @@
 const STEPS = [
   {
     n: "01",
-    title: "Point it at a folder",
-    body: "Pass a path on the command line, pick a folder in the desktop window, or type it into the terminal menu. That is the only input.",
+    title: "Point it at a project",
+    body: "One path, in the MCP server, the CLI or Repository() in Python. Everything the agent can reach is inside that directory, and nothing outside it is reachable at all.",
   },
   {
     n: "02",
-    title: "It walks, filters, and writes",
-    body: "LLMScribe builds a directory tree, skips junk and .gitignore matches, and concatenates every supported source file into one document.",
+    title: "The agent asks, the layer answers",
+    body: "Map, search, read with line ranges, the dependency graph, the git diff, and seven write operations. Every call returns the same envelope: data, metadata, and what was cut.",
   },
   {
     n: "03",
-    title: "Paste it into an AI chat",
-    body: "The .txt is ready for ChatGPT, Claude, Cursor, or anything else that can read a project as text. Copy, open, or save it wherever you like.",
+    title: "The same JSON on every OS",
+    body: "No shell to parse, no per-platform quirks. CI runs one fixture on Ubuntu, macOS and Windows and fails if the output differs by a byte.",
   },
 ];
 
@@ -22,7 +22,7 @@ export function HowItWorks() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <p className="font-mono text-xs tracking-widest text-primary uppercase">How it works</p>
         <h2 className="display mt-3 max-w-xl text-3xl sm:text-4xl">
-          One walk through the tree. One file out.
+          One interface, instead of a shell.
         </h2>
 
         <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
@@ -37,8 +37,7 @@ export function HowItWorks() {
 
         <blockquote className="mt-14 max-w-2xl">
           <p className="display text-2xl italic text-fg sm:text-3xl">
-            Made for people who just want to give their whole project to an AI without fighting with
-            copy-paste.
+            An agent should not have to know which operating system it is on to read a file.
           </p>
         </blockquote>
       </div>

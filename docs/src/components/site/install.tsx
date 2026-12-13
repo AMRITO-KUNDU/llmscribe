@@ -57,7 +57,7 @@ export function Install() {
 
         <dl className="mt-10 grid gap-6 sm:grid-cols-4">
           <Fact term="llmscribe-mcp" def="MCP server for Cursor, Claude, and other MCP clients." />
-          <Fact term="LLMScribe-GUI.exe" def="Standalone desktop app for local project exports." />
+          <Fact term="LLMScribe-GUI.exe" def="Standalone desktop app for browsing a project without a terminal." />
           <Fact term="llmscribe" def="CLI for map, overview, search, read, diff, and dependency checks." />
           <Fact term="pip install llmscribe[gui]" def="Optional GUI extras for desktop support." />
         </dl>

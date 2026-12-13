@@ -9,10 +9,11 @@ export function FinalCta() {
     <section className="border-t border-border">
       <div className="mx-auto max-w-6xl px-5 py-20 text-center sm:px-8 sm:py-24">
         <h2 className="display mx-auto max-w-2xl text-3xl sm:text-5xl">
-          Stop copying files one at a time.
+          Give your agent a filesystem, not a shell.
         </h2>
         <p className="mx-auto mt-4 max-w-lg text-muted">
-          Install LLMScribe, point it at a project, paste the result into the model you already use.
+          Install it, point it at a project, add one line to your MCP client. Fourteen tools, the
+          same JSON on Linux, macOS and Windows.
         </p>
         <div className="mx-auto mt-8 flex max-w-md items-center gap-2 rounded-lg border border-border bg-surface p-1.5 pl-4 text-left">
           <code className="min-w-0 flex-1 truncate font-mono text-sm text-primary">
