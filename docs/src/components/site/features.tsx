@@ -29,7 +29,7 @@ const FEATURES = [
   },
   {
     icon: ShieldCheck,
-    title: "Secrets Masked Before They Leave",
+    title: "Secrets are masked before they leave",
     body: "AWS, GitHub, Slack, Stripe, Google and OpenAI keys, JWTs, bearer headers, connection strings and private keys become [REDACTED:kind] before a model sees them. Add your own token shapes with redact_extra.",
   },
   {
