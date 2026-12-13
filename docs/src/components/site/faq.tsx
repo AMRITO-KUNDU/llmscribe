@@ -56,7 +56,7 @@ const ITEMS = [
     a: "Yes. Anything listed in the project's own .gitignore is ignored automatically, along with .git, node_modules, venv, __pycache__, dist, build, .idea, .vscode, .DS_Store, and Thumbs.db.",
   },
   {
-    q: "Can I export only the folder tree structure?",
+    q: "Can I get just the folder tree, without file contents?",
     a: "Yes. Pass --tree-only on the CLI, tick Tree only in the GUI, or call project_map() via MCP to get the directory layout without file contents.",
   },
 ];

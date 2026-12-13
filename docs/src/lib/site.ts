@@ -96,7 +96,7 @@ requires-python = ">=3.10"
 --- README.md ---
 # my-project
 
-A sample project exported with LLMScribe.`;
+A sample project, read with LLMScribe.`;
 
 export const SAMPLE_FULL = `${SAMPLE_TREE}
 

@@ -21,8 +21,8 @@ export function Output() {
               Clean Markdown for humans, structured JSON for agents.
             </h2>
             <p className="mt-3 max-w-xl text-muted">
-              Choose Markdown mode for pasting into chat prompts, or JSON mode for programmatic
-              agent parsing with metadata.
+              Markdown reads well in a terminal or a chat window. JSON is what an agent consumes:
+              the same data, with metadata and the fields that were truncated.
             </p>
           </div>
 
@@ -37,7 +37,7 @@ export function Output() {
         <div className="mt-8 overflow-hidden rounded-xl border border-border bg-surface">
           <div className="flex items-center justify-between border-b border-border px-5 py-3">
             <span className="font-mono text-xs text-muted">
-              {activeTab === "markdown" ? "project_overview.txt" : "project_overview (format=json)"}
+              {activeTab === "markdown" ? "project_overview" : "project_overview (format=json)"}
             </span>
             <CopyButton text={content} />
           </div>
