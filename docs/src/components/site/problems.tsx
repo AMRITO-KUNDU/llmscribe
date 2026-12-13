@@ -86,7 +86,7 @@ export function Problems() {
         </div>
 
         <h3 className="display mt-16 max-w-xl text-2xl sm:text-3xl">
-          What LLMScribe does about it
+          What changes once it has one
         </h3>
         <div className="mt-8 overflow-hidden rounded-xl border border-border">
           {ANSWERS.map((row, i) => (

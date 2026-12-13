@@ -8,7 +8,7 @@ export function Api() {
         <div className="grid gap-10 lg:grid-cols-2 lg:items-start">
           <div>
             <p className="font-mono text-xs tracking-widest text-primary uppercase">Python API</p>
-            <h2 className="display mt-3 text-3xl sm:text-4xl">Use it from your own code.</h2>
+            <h2 className="display mt-3 text-3xl sm:text-4xl">Import it. That is the whole setup.</h2>
             <p className="mt-4 text-muted">
               One object, one project root. The same code the CLI and the MCP server run, returning
               the same dataclasses &mdash; so a script and an agent see identical output.

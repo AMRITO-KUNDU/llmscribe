@@ -4,27 +4,27 @@ import { EXTENSIONS, IGNORED } from "@/lib/site";
 const FEATURES = [
   {
     icon: Bot,
-    title: "MCP Server for AI Agents",
+    title: "One server, fourteen tools",
     body: "Built-in Model Context Protocol server with 14 tools for reading and changing a project. Every tool carries MCP annotations, so a client can auto-approve reads and warn before a delete.",
   },
   {
     icon: GitBranch,
-    title: "Git Status & Diff",
+    title: "See the change before you ship it",
     body: "Inspect modified files and unified diffs via the project_diff tool, supporting staged, unstaged and specific commit comparisons.",
   },
   {
     icon: AppWindow,
-    title: "Four Interfaces",
+    title: "Four ways in, one answer out",
     body: "MCP server for agents, standalone Windows EXE for non-tech users, modern CustomTkinter GUI, and a CLI for terminal power users.",
   },
   {
     icon: FolderX,
-    title: "Smart Ignore Rules",
+    title: "It already knows what to skip",
     body: "Drops .git, node_modules, venv, build caches, IDE folders, OS junk, and anything listed in the project's own .gitignore.",
   },
   {
     icon: ShieldCheck,
-    title: "Predictable Size Guards",
+    title: "Nothing is cut without saying so",
     body: "Enforces 50-file batch caps, 400k character content limits, 200k diff character caps, and 20 closed, documented error codes.",
   },
   {
@@ -34,7 +34,7 @@ const FEATURES = [
   },
   {
     icon: FileCode2,
-    title: "Embeddable Python Core",
+    title: "A library, not just a server",
     body: "from llmscribe import Repository — one object for map, search, read, dependencies, diff and every write, returning the same dataclasses the CLI and MCP server use.",
   },
 ];
@@ -45,7 +45,7 @@ export function Features() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <p className="font-mono text-xs tracking-widest text-primary uppercase">Capabilities</p>
         <h2 className="display mt-3 max-w-xl text-3xl sm:text-4xl">
-          Built to give AI agents & developers predictable context.
+          Nothing here is inferred.
         </h2>
 
         <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">

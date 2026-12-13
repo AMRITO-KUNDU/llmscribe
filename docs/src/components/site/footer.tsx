@@ -12,8 +12,8 @@ export function FinalCta() {
           Give your agent a filesystem, not a shell.
         </h2>
         <p className="mx-auto mt-4 max-w-lg text-muted">
-          Install it, point it at a project, add one line to your MCP client. Fourteen tools, the
-          same JSON on Linux, macOS and Windows.
+          Fourteen tools. One dependency. Nothing leaves your machine. The same JSON on Linux, macOS
+          and Windows — because your agent should not have to care which one it is on.
         </p>
         <div className="mx-auto mt-8 flex max-w-md items-center gap-2 rounded-lg border border-border bg-surface p-1.5 pl-4 text-left">
           <code className="min-w-0 flex-1 truncate font-mono text-sm text-primary">

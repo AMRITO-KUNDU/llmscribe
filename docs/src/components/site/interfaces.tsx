@@ -35,7 +35,7 @@ export function Interfaces() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <p className="font-mono text-xs tracking-widest text-primary uppercase">Four interfaces</p>
         <h2 className="display mt-3 max-w-2xl text-3xl sm:text-4xl">
-          An MCP server for agents, a standalone EXE, a desktop GUI, and a CLI.
+          Four ways in. One answer out.
         </h2>
         <p className="mt-4 max-w-xl text-muted">
           Install once. Use whichever fits the situation — MCP server for AI agents, standalone EXE

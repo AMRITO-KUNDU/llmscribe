@@ -25,14 +25,14 @@ export function Hero() {
           </div>
 
           <h1 className="display mt-6 max-w-xl text-4xl text-fg sm:text-5xl lg:text-6xl">
-            The filesystem layer for AI agents.
+            The shell was built for your hands.
           </h1>
 
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            Your agent keeps guessing which files matter. Its only interface to your code is the
-            shell — built for a human reading a terminal, different on every OS, and text it has to
-            re-parse. LLMScribe gives it one interface instead: map, search, read, dependencies,
-            diff and write, with the same JSON on Linux, macOS and Windows.
+            Your agent doesn't have any. It types into a terminal designed for a person and
+            re-parses whatever comes back — and the answer changes on every operating system.
+            LLMScribe gives it a filesystem instead: map, search, read, dependencies, diff and
+            write. One JSON, Linux, macOS and Windows.
           </p>
 
           <div className="mt-8 flex max-w-md items-center gap-2 rounded-lg border border-border bg-surface p-1.5 pl-4">

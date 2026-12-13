@@ -18,7 +18,7 @@ export function Output() {
               Output formats
             </p>
             <h2 className="display mt-3 text-3xl sm:text-4xl">
-              Clean Markdown for humans, structured JSON for agents.
+              Readable by people. Consumable by machines.
             </h2>
             <p className="mt-3 max-w-xl text-muted">
               Markdown reads well in a terminal or a chat window. JSON is what an agent consumes:

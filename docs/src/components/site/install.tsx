@@ -16,7 +16,7 @@ export function Install() {
     <section id="install" className="scroll-mt-20 border-t border-border">
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <p className="font-mono text-xs tracking-widest text-primary uppercase">Install</p>
-        <h2 className="display mt-3 text-3xl sm:text-4xl">Available on PyPI or Standalone EXE.</h2>
+        <h2 className="display mt-3 text-3xl sm:text-4xl">One line to install. One to connect.</h2>
         <p className="mt-4 max-w-xl text-muted">
           Install from PyPI using Python {SITE.python}, or download the pre-compiled
           LLMScribe-GUI.exe from GitHub Releases.

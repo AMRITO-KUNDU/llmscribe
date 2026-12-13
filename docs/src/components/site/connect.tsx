@@ -15,7 +15,7 @@ export function Connect() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <p className="font-mono text-xs tracking-widest text-primary uppercase">Connect</p>
         <h2 className="display mt-3 max-w-2xl text-3xl sm:text-4xl">
-          Add LLMScribe to the app you already use.
+          One line, in the client you already have.
         </h2>
         <p className="mt-4 max-w-2xl text-muted">
           LLMScribe is a standard MCP server that runs locally over{" "}

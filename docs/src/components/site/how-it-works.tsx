@@ -22,7 +22,7 @@ export function HowItWorks() {
       <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-24">
         <p className="font-mono text-xs tracking-widest text-primary uppercase">How it works</p>
         <h2 className="display mt-3 max-w-xl text-3xl sm:text-4xl">
-          One interface, instead of a shell.
+          One interface. Every operating system.
         </h2>
 
         <ol className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-3">
