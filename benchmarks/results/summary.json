@@ -14,9 +14,9 @@
   "results": {
     "llmscribe": {
       "targeted": {
-        "bytes": 3832,
-        "tokens": 958,
-        "ms": 81.8,
+        "bytes": 2732,
+        "tokens": 683,
+        "ms": 465.6,
         "calls": 2,
         "all_ok": true
       },
@@ -28,8 +28,8 @@
             "format": "json",
             "path": "/tmp/benchfix"
           },
-          "bytes": 2858,
-          "ms": 79.2,
+          "bytes": 1971,
+          "ms": 462.2,
           "ok": true
         },
         {
@@ -41,23 +41,30 @@
             "format": "json",
             "path": "/tmp/benchfix"
           },
-          "bytes": 974,
-          "ms": 2.6,
+          "bytes": 761,
+          "ms": 3.4,
           "ok": true
         }
       ],
       "tools": 14,
       "locate": {
-        "bytes": 2858,
-        "tokens": 714,
-        "ms": 26.0,
+        "bytes": 1971,
+        "tokens": 493,
+        "ms": 23.3,
         "calls": 1,
+        "all_ok": true
+      },
+      "navigate": {
+        "bytes": 1263,
+        "tokens": 316,
+        "ms": 30.5,
+        "calls": 2,
         "all_ok": true
       },
       "full": {
         "bytes": 472634,
         "tokens": 118158,
-        "ms": 128.1,
+        "ms": 128.9,
         "calls": 1,
         "all_ok": true
       },
@@ -69,7 +76,7 @@
             "path": "/tmp/benchfix"
           },
           "bytes": 472634,
-          "ms": 128.1,
+          "ms": 128.9,
           "ok": true
         }
       ]
@@ -78,7 +85,7 @@
       "targeted": {
         "bytes": 216,
         "tokens": 54,
-        "ms": 30.3,
+        "ms": 29.8,
         "calls": 2,
         "all_ok": true
       },
@@ -90,7 +97,7 @@
             "pattern": "process_payment"
           },
           "bytes": 16,
-          "ms": 27.8,
+          "ms": 27.3,
           "ok": true
         },
         {
@@ -108,23 +115,31 @@
       "locate_search_only": {
         "bytes": 16,
         "tokens": 4,
-        "ms": 29.1,
+        "ms": 26.1,
         "calls": 1,
         "all_ok": true
-      }
+      },
+      "navigate": {
+        "bytes": 16,
+        "tokens": 4,
+        "ms": 32.3,
+        "calls": 1,
+        "all_ok": true
+      },
+      "navigate_note": "0 files named, 0 read"
     },
     "shell": {
       "targeted": {
         "bytes": 1043,
         "tokens": 261,
-        "ms": 5.6,
+        "ms": 12.3,
         "calls": 2,
         "all_ok": true
       },
       "calls": [
         {
           "bytes": 804,
-          "ms": 4.2,
+          "ms": 10.9,
           "ok": true,
           "tool": "grep -rn"
         },
@@ -139,8 +154,15 @@
       "locate": {
         "bytes": 804,
         "tokens": 201,
-        "ms": 2.2,
+        "ms": 2.1,
         "calls": 1,
+        "all_ok": true
+      },
+      "navigate": {
+        "bytes": 273,
+        "tokens": 68,
+        "ms": 4.1,
+        "calls": 2,
         "all_ok": true
       }
     },
@@ -149,7 +171,7 @@
       "full": {
         "bytes": 1560024,
         "tokens": 390006,
-        "ms": 614.3,
+        "ms": 882.9,
         "calls": 1,
         "all_ok": true
       }

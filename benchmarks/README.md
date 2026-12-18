@@ -51,14 +51,21 @@ yours. Token counts do not depend on the machine and will reproduce anywhere.
 
 ## Results
 
-| Tool | locate | targeted | full |
-| --- | ---: | ---: | ---: |
-| **LLMScribe** | 714 | 958 | **118,158** |
-| official filesystem server | 54 *(search only)* | **54** | n/a |
-| shell (`grep -rn`) | **201** | 261 | n/a |
-| gitingest | n/a | n/a | 390,006 |
-| repomix | n/a | n/a | ≥377,666 *(not measured)* |
-| serena | n/a | n/a | n/a *(not measurable)* |
+| Tool | navigate | locate | targeted | full |
+| --- | ---: | ---: | ---: | ---: |
+| **LLMScribe** | 316 | 493 | 683 | **118,158** |
+| official filesystem server | *cannot* | *cannot* | 54 | n/a |
+| shell (`grep -rn`) | **68** | **201** | **261** | n/a |
+| gitingest | n/a | n/a | n/a | 390,006 |
+| repomix | n/a | n/a | n/a | ≥377,666 *(not measured)* |
+| serena | n/a | n/a | n/a | n/a *(not measurable)* |
+
+"cannot" is not a slow result. The official server's `search_files` matches **file names in
+the top level of the directory you pass, and nothing else**. On this fixture it returns
+`No matches found` for `*.py`, for `pkg000`, and for any text inside a file, because the
+code lives in `src/pkg000/`. `*.md` finds the top-level README; that is the whole of its
+reach. So it cannot answer "where is this function defined" at any price, and its 54-token
+`targeted` figure is cheap because it is returning a list of paths it was already given.
 
 ## What this actually shows
 
@@ -68,7 +75,7 @@ around the same answer costs more than the answer. If your agent can run `grep` 
 else matters, use `grep`.
 
 **The official server's search is leaner than ours** — 54 tokens — because it returns file
-paths and nothing else. Line numbers, matching text and truncation metadata are the 900
+paths and nothing else, and only for names at the top level. Line numbers, matching text and truncation metadata are the 900
 tokens we spend. That is a real trade: fewer round trips for the agent, more tokens per
 call. Whether it is worth it depends on whether the agent would otherwise read each file to
 find the line.

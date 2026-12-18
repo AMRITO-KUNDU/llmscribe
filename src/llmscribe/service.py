@@ -201,13 +201,15 @@ def _execute_tool(
 
     if tool == "search":
         sr = search_source(source, query or "", MAX_SEARCH_RESULTS, offset or 0)
-        meta = {
-            "query": sr.query,
-            "file_count": sr.file_count,
-            "match_count": sr.match_count,
-            "truncated": sr.truncated,
-            "skipped_count": sr.skipped_count,
-        }
+        # `query` is already in the request and `file_count`/`match_count` are in the data.
+        # Only the facts a reader cannot derive belong here.
+        meta: dict[str, object] = {}
+        if sr.has_more:
+            meta["has_more"] = True
+        if sr.offset:
+            meta["offset"] = sr.offset
+        if sr.skipped_count:
+            meta["skipped_count"] = sr.skipped_count
         return ToolResponse(tool, logical, kind, sr.to_dict(), meta, _md_search(sr))
 
     if tool == "read":
@@ -216,21 +218,16 @@ def _execute_tool(
         )
         if not fr.ok:
             raise LLMScribeError(fr.error_code, fr.error_message)
-        meta = {
-            "character_count": fr.character_count,
-            "byte_size": fr.byte_size,
-            "line_count": fr.line_count,
-            "truncated": fr.truncated,
-            "encoding": fr.encoding,
-            "modified": fr.modified,
-        }
+        # Metadata carries only what the payload does not already say. It used to repeat
+        # byte_size, line_count, modified, truncated and the whole line range - eight keys
+        # that were identical to the ones in `data`, which is a quarter of the response
+        # spent saying everything twice.
+        meta: dict[str, object] = {"encoding": fr.encoding} if fr.encoding else {}
+        if fr.truncated:
+            meta["truncated"] = True
         if fr.replaced_bytes:
             meta["lossy"] = True
             meta["replaced_bytes"] = fr.replaced_bytes
-        if fr.line_start:
-            meta["line_start"] = fr.line_start
-            meta["line_end"] = fr.line_end
-            meta["returned_lines"] = fr.returned_lines
         if fr.line_start:
             header = (
                 f"--- {fr.file_path} (lines {fr.line_start}-{fr.line_end} "

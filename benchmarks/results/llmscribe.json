@@ -1,8 +1,8 @@
 {
   "targeted": {
-    "bytes": 3832,
-    "tokens": 958,
-    "ms": 81.8,
+    "bytes": 2732,
+    "tokens": 683,
+    "ms": 465.6,
     "calls": 2,
     "all_ok": true
   },
@@ -14,8 +14,8 @@
         "format": "json",
         "path": "/tmp/benchfix"
       },
-      "bytes": 2858,
-      "ms": 79.2,
+      "bytes": 1971,
+      "ms": 462.2,
       "ok": true
     },
     {
@@ -27,23 +27,30 @@
         "format": "json",
         "path": "/tmp/benchfix"
       },
-      "bytes": 974,
-      "ms": 2.6,
+      "bytes": 761,
+      "ms": 3.4,
       "ok": true
     }
   ],
   "tools": 14,
   "locate": {
-    "bytes": 2858,
-    "tokens": 714,
-    "ms": 26.0,
+    "bytes": 1971,
+    "tokens": 493,
+    "ms": 23.3,
     "calls": 1,
+    "all_ok": true
+  },
+  "navigate": {
+    "bytes": 1263,
+    "tokens": 316,
+    "ms": 30.5,
+    "calls": 2,
     "all_ok": true
   },
   "full": {
     "bytes": 472634,
     "tokens": 118158,
-    "ms": 128.1,
+    "ms": 128.9,
     "calls": 1,
     "all_ok": true
   },
@@ -55,7 +62,7 @@
         "path": "/tmp/benchfix"
       },
       "bytes": 472634,
-      "ms": 128.1,
+      "ms": 128.9,
       "ok": true
     }
   ]

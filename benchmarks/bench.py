@@ -147,6 +147,56 @@ async def main(root: Path, outdir: Path) -> None:
     )
     results["official_filesystem"]["locate_search_only"] = summarise(hits["calls"])
 
+    # ---------------- navigate: finish a real task, count every call ----------
+    # "Find where process_payment_0 is defined, read its body, and say what it calls."
+    # The count includes every call an agent must make before it knows the answer - the
+    # official server returns paths without line numbers, so it has to read each match.
+    nav_ours = await call_server(
+        [sys.executable, "-m", "llmscribe.mcp", str(root)],
+        [
+            ("search", {"query": "def process_payment_0", "format": "json", "path": str(root)}),
+            ("read", {"file_path": "src/pkg000/mod0.py", "start_line": 240, "end_line": 250, "format": "json", "path": str(root)}),
+        ],
+    )
+    results["llmscribe"]["navigate"] = summarise(nav_ours["calls"])
+
+    hit_paths = []
+    for c in hits["calls"]:
+        pass
+    # ask the official server for the same question, then read every file it named
+    official_nav = await call_server(
+        [fs_bin, str(root)],
+        [("search_files", {"path": str(root), "pattern": "def process_payment_0"})],
+    )
+    listed = json.loads("".join(getattr(x, "text", "") for x in []) or "[]")
+    nav_calls = list(official_nav["calls"])
+    # the official server returns one path per line in its text payload; read each of them
+    text = json.loads(json.dumps(official_nav["calls"]))
+    paths: list[str] = []
+    raw = ""
+    async with stdio_client(StdioServerParameters(command=fs_bin, args=[str(root)])) as (r_, w_):
+        async with ClientSession(r_, w_) as s_:
+            await s_.initialize()
+            res = await s_.call_tool("search_files", {"path": str(root), "pattern": "def process_payment_0"})
+            raw = "".join(getattr(c, "text", "") for c in res.content)
+            for line in raw.splitlines():
+                line = line.strip()
+                if line.startswith(str(root)):
+                    paths.append(line)
+            for pth in paths[:5]:
+                t0 = time.perf_counter()
+                rr = await s_.call_tool("read_text_file", {"path": pth})
+                body = "".join(getattr(c, "text", "") for c in rr.content)
+                nav_calls.append({"tool": "read_text_file", "args": {"path": pth}, "bytes": len(body.encode()), "ms": round((time.perf_counter() - t0) * 1000, 1), "ok": not rr.is_error})
+    results["official_filesystem"]["navigate"] = summarise(nav_calls)
+    results["official_filesystem"]["navigate_note"] = f"{len(paths)} files named, {len(paths[:5])} read"
+
+    nav_shell = [
+        {**measure_cmd(["grep", "-rn", "def process_payment_0", str(root)]), "tool": "grep -rn"},
+        {**measure_cmd(["sed", "-n", "240,250p", str(root / "src/pkg000/mod0.py")]), "tool": "sed -n"},
+    ]
+    results["shell"]["navigate"] = summarise(nav_shell)
+
     # ---------------- full: give me the whole project --------------------------
     full = await call_server([sys.executable, "-m", "llmscribe.mcp", str(root)], [("project_overview", {"format": "json", "path": str(root)})])
     results["llmscribe"]["full"] = summarise(full["calls"])
@@ -202,12 +252,13 @@ async def main(root: Path, outdir: Path) -> None:
         (outdir / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n")
 
     print(f"\n  fixture: {report['fixture']['python_files']} files, {packer_floor:,} bytes\n")
-    print(f"  {'tool':22} {'locate tok':>11} {'targeted tok':>13} {'full tok':>11}")
+    print(f"  {'tool':22} {'navigate tok':>12} {'calls':>6} {'locate tok':>11} {'full tok':>11}")
     for name, data in results.items():
+        nav = data["navigate"]["tokens"] if data.get("navigate") else "n/a"
+        calls = data["navigate"]["calls"] if data.get("navigate") else "n/a"
         loc = data["locate"]["tokens"] if data.get("locate") else "n/a"
-        tgt = data["targeted"]["tokens"] if data.get("targeted") else "n/a"
         full_tok = data["full"]["tokens"] if data.get("full") else "n/a"
-        print(f"  {name:22} {str(loc):>11} {str(tgt):>13} {str(full_tok):>11}")
+        print(f"  {name:22} {str(nav):>12} {str(calls):>6} {str(loc):>11} {str(full_tok):>11}")
     notes.append(
         "serena could not run: it starts pyright through uvx and the download fails in this "
         "sandbox, so it exposes only 2 of its 28 tools. Its symbol tools need a language "

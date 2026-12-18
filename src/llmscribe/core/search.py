@@ -23,13 +23,22 @@ class SearchMatch:
     matched_text: str = ""
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        """The match as JSON, without repeating itself.
+
+        ``matched_text`` is dropped when it is already inside ``line_content``, and
+        ``match_type`` when it is the default ``content``. Between them they were 30% of a
+        search response - a copy of text the reader already has, and a constant.
+        """
+        row: dict[str, Any] = {
             "file_path": self.file_path,
             "line_number": self.line_number,
             "line_content": self.line_content,
-            "match_type": self.match_type,
-            "matched_text": self.matched_text,
         }
+        if self.match_type != "content":
+            row["match_type"] = self.match_type
+        if self.matched_text and self.matched_text not in self.line_content:
+            row["matched_text"] = self.matched_text
+        return row
 
 
 @dataclass
