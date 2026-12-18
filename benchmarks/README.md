@@ -53,10 +53,12 @@ yours. Token counts do not depend on the machine and will reproduce anywhere.
 
 | Tool | locate | targeted | full |
 | --- | ---: | ---: | ---: |
-| **LLMScribe** | 714 | 958 | **118,401** |
-| official filesystem server | 54 *(search only)* | 54 | n/a |
+| **LLMScribe** | 714 | 958 | **118,158** |
+| official filesystem server | 54 *(search only)* | **54** | n/a |
 | shell (`grep -rn`) | **201** | 261 | n/a |
-| repomix | n/a | n/a | ≥374,804 *(not measured)* |
+| gitingest | n/a | n/a | 390,006 |
+| repomix | n/a | n/a | ≥377,666 *(not measured)* |
+| serena | n/a | n/a | n/a *(not measurable)* |
 
 ## What this actually shows
 
@@ -82,9 +84,14 @@ says what it cut, and never pretends to have given you everything.
 ## What is not measured here
 
 - **repomix.** Node aborts in this container with *"Fatal process OOM in Failed to reserve
-  virtual memory for CodeRange"* at 1.6 GB. The 374,804 figure is the repository's own byte
+  virtual memory for CodeRange"* at 1.6 GB. The 377,666 figure is the repository's own byte
   size, which is the floor for any whole-repo pack — arithmetic, not a measurement. Run it
   on a machine with more memory and the script will measure it properly.
+- **serena.** It starts pyright through `uvx` and the download fails in this sandbox, so it
+  comes up with 2 of its 28 tools and no search. Its symbol tools need a language server,
+  which also makes it a different kind of tool: it answers "where is this symbol used"
+  through an LSP, not "what does this text say" through a parser. Worth benchmarking
+  separately, on a machine where pyright installs.
 - **Task completion.** These measure what one call returns, not whether an agent solved the
   problem. A tool that returns 54 tokens and leaves the agent guessing has not obviously
   lost, and a fair measure of that needs a model in the loop.

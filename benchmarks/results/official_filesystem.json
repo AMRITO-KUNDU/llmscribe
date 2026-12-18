@@ -2,7 +2,7 @@
   "targeted": {
     "bytes": 216,
     "tokens": 54,
-    "ms": 33.6,
+    "ms": 30.3,
     "calls": 2,
     "all_ok": true
   },
@@ -14,7 +14,7 @@
         "pattern": "process_payment"
       },
       "bytes": 16,
-      "ms": 29.4,
+      "ms": 27.8,
       "ok": true
     },
     {
@@ -24,7 +24,7 @@
         "tail": 10
       },
       "bytes": 200,
-      "ms": 4.2,
+      "ms": 2.5,
       "ok": true
     }
   ],
@@ -32,7 +32,7 @@
   "locate_search_only": {
     "bytes": 16,
     "tokens": 4,
-    "ms": 28.2,
+    "ms": 29.1,
     "calls": 1,
     "all_ok": true
   }

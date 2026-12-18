@@ -8,7 +8,7 @@
   },
   "fixture": {
     "python_files": 300,
-    "bytes": 1499218
+    "bytes": 1510663
   },
   "tokens_per_byte": 0.25,
   "results": {
@@ -16,7 +16,7 @@
       "targeted": {
         "bytes": 3832,
         "tokens": 958,
-        "ms": 75.5,
+        "ms": 81.8,
         "calls": 2,
         "all_ok": true
       },
@@ -29,7 +29,7 @@
             "path": "/tmp/benchfix"
           },
           "bytes": 2858,
-          "ms": 72.8,
+          "ms": 79.2,
           "ok": true
         },
         {
@@ -42,7 +42,7 @@
             "path": "/tmp/benchfix"
           },
           "bytes": 974,
-          "ms": 2.7,
+          "ms": 2.6,
           "ok": true
         }
       ],
@@ -50,14 +50,14 @@
       "locate": {
         "bytes": 2858,
         "tokens": 714,
-        "ms": 24.9,
+        "ms": 26.0,
         "calls": 1,
         "all_ok": true
       },
       "full": {
-        "bytes": 473604,
-        "tokens": 118401,
-        "ms": 124.8,
+        "bytes": 472634,
+        "tokens": 118158,
+        "ms": 128.1,
         "calls": 1,
         "all_ok": true
       },
@@ -68,8 +68,8 @@
             "format": "json",
             "path": "/tmp/benchfix"
           },
-          "bytes": 473604,
-          "ms": 124.8,
+          "bytes": 472634,
+          "ms": 128.1,
           "ok": true
         }
       ]
@@ -78,7 +78,7 @@
       "targeted": {
         "bytes": 216,
         "tokens": 54,
-        "ms": 33.6,
+        "ms": 30.3,
         "calls": 2,
         "all_ok": true
       },
@@ -90,7 +90,7 @@
             "pattern": "process_payment"
           },
           "bytes": 16,
-          "ms": 29.4,
+          "ms": 27.8,
           "ok": true
         },
         {
@@ -100,7 +100,7 @@
             "tail": 10
           },
           "bytes": 200,
-          "ms": 4.2,
+          "ms": 2.5,
           "ok": true
         }
       ],
@@ -108,7 +108,7 @@
       "locate_search_only": {
         "bytes": 16,
         "tokens": 4,
-        "ms": 28.2,
+        "ms": 29.1,
         "calls": 1,
         "all_ok": true
       }
@@ -117,20 +117,20 @@
       "targeted": {
         "bytes": 1043,
         "tokens": 261,
-        "ms": 6.0,
+        "ms": 5.6,
         "calls": 2,
         "all_ok": true
       },
       "calls": [
         {
           "bytes": 804,
-          "ms": 4.5,
+          "ms": 4.2,
           "ok": true,
           "tool": "grep -rn"
         },
         {
           "bytes": 239,
-          "ms": 1.5,
+          "ms": 1.4,
           "ok": true,
           "tool": "sed -n"
         }
@@ -144,11 +144,21 @@
         "all_ok": true
       }
     },
+    "gitingest": {
+      "targeted": null,
+      "full": {
+        "bytes": 1560024,
+        "tokens": 390006,
+        "ms": 614.3,
+        "calls": 1,
+        "all_ok": true
+      }
+    },
     "repomix": {
       "targeted": null,
       "full": {
-        "bytes": 1499218,
-        "tokens": 374804,
+        "bytes": 1510663,
+        "tokens": 377666,
         "ms": null,
         "calls": 1,
         "all_ok": false,
@@ -157,6 +167,7 @@
     }
   },
   "notes": [
-    "repomix could not run in this container: Node aborts with 'Fatal process OOM in Failed to reserve virtual memory for CodeRange' at 1.6 GB. Its whole-repo output cannot be smaller than the repository itself, which is 1,499,218 bytes."
+    "repomix could not run in this container: Node aborts with 'Fatal process OOM in Failed to reserve virtual memory for CodeRange' at 1.6 GB. Its whole-repo output cannot be smaller than the repository itself, which is 1,510,663 bytes.",
+    "serena could not run: it starts pyright through uvx and the download fails in this sandbox, so it exposes only 2 of its 28 tools. Its symbol tools need a language server, which is also why it is not comparable to a static parser on a fixture."
   ]
 }

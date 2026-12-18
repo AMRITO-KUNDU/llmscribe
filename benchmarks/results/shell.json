@@ -2,20 +2,20 @@
   "targeted": {
     "bytes": 1043,
     "tokens": 261,
-    "ms": 6.0,
+    "ms": 5.6,
     "calls": 2,
     "all_ok": true
   },
   "calls": [
     {
       "bytes": 804,
-      "ms": 4.5,
+      "ms": 4.2,
       "ok": true,
       "tool": "grep -rn"
     },
     {
       "bytes": 239,
-      "ms": 1.5,
+      "ms": 1.4,
       "ok": true,
       "tool": "sed -n"
     }

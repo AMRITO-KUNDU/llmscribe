@@ -152,6 +152,31 @@ async def main(root: Path, outdir: Path) -> None:
     results["llmscribe"]["full"] = summarise(full["calls"])
     results["llmscribe"]["full_call"] = full["calls"]
 
+    # gitingest: the other pure "repository -> one digest" tool, and it runs here.
+    try:
+        import contextlib
+        import io
+
+        import gitingest
+
+        def _ingest() -> tuple[str, str, str]:
+            # gitingest calls asyncio.run internally, so it needs its own thread.
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                return gitingest.ingest(str(root), max_file_size=10 * 1024 * 1024)
+
+        t0 = time.perf_counter()
+        g_summary, g_tree, g_content = await asyncio.to_thread(_ingest)
+        g_ms = (time.perf_counter() - t0) * 1000
+        g_bytes = len(g_summary.encode()) + len(g_tree.encode()) + len(g_content.encode())
+        results["gitingest"] = {
+            "targeted": None,
+            "full": {"bytes": g_bytes, "tokens": round(g_bytes * TOKENS_PER_BYTE), "ms": round(g_ms, 1), "calls": 1, "all_ok": True},
+        }
+    except Exception as exc:  # noqa: BLE001 - a rival failing is data, not a crash
+        notes.append(f"gitingest could not run: {type(exc).__name__}: {exc}")
+        results["gitingest"] = {"targeted": None, "full": None}
+
     packer_floor = sum(f.stat().st_size for f in root.rglob("*") if f.is_file())
     repomix_bin = rivals / "node_modules/.bin/repomix"
     repomix = measure_cmd([str(repomix_bin), "--stdout", str(root)]) if repomix_bin.exists() else {"bytes": 0, "ms": 0, "ok": False}
@@ -183,6 +208,14 @@ async def main(root: Path, outdir: Path) -> None:
         tgt = data["targeted"]["tokens"] if data.get("targeted") else "n/a"
         full_tok = data["full"]["tokens"] if data.get("full") else "n/a"
         print(f"  {name:22} {str(loc):>11} {str(tgt):>13} {str(full_tok):>11}")
+    notes.append(
+        "serena could not run: it starts pyright through uvx and the download fails in this "
+        "sandbox, so it exposes only 2 of its 28 tools. Its symbol tools need a language "
+        "server, which is also why it is not comparable to a static parser on a fixture."
+    )
+    report["notes"] = notes
+    (outdir / "summary.json").write_text(json.dumps(report, indent=2) + "\n")
+
     for n in notes:
         print(f"\n  note: {n}")
 
