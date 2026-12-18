@@ -1,0 +1,31 @@
+{
+  "targeted": {
+    "bytes": 1043,
+    "tokens": 261,
+    "ms": 6.0,
+    "calls": 2,
+    "all_ok": true
+  },
+  "calls": [
+    {
+      "bytes": 804,
+      "ms": 4.5,
+      "ok": true,
+      "tool": "grep -rn"
+    },
+    {
+      "bytes": 239,
+      "ms": 1.5,
+      "ok": true,
+      "tool": "sed -n"
+    }
+  ],
+  "tools": 0,
+  "locate": {
+    "bytes": 804,
+    "tokens": 201,
+    "ms": 2.2,
+    "calls": 1,
+    "all_ok": true
+  }
+}

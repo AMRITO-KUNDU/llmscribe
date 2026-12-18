@@ -1,0 +1,162 @@
+{
+  "machine": {
+    "platform": "Linux-6.18.0-agentenv-nestedvirt-x86_64-with-glibc2.36",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "cpu_count": 1,
+    "node": "v20.20.2"
+  },
+  "fixture": {
+    "python_files": 300,
+    "bytes": 1499218
+  },
+  "tokens_per_byte": 0.25,
+  "results": {
+    "llmscribe": {
+      "targeted": {
+        "bytes": 3832,
+        "tokens": 958,
+        "ms": 75.5,
+        "calls": 2,
+        "all_ok": true
+      },
+      "calls": [
+        {
+          "tool": "search",
+          "args": {
+            "query": "process_payment",
+            "format": "json",
+            "path": "/tmp/benchfix"
+          },
+          "bytes": 2858,
+          "ms": 72.8,
+          "ok": true
+        },
+        {
+          "tool": "read",
+          "args": {
+            "file_path": "src/pkg000/mod0.py",
+            "start_line": 200,
+            "end_line": 210,
+            "format": "json",
+            "path": "/tmp/benchfix"
+          },
+          "bytes": 974,
+          "ms": 2.7,
+          "ok": true
+        }
+      ],
+      "tools": 14,
+      "locate": {
+        "bytes": 2858,
+        "tokens": 714,
+        "ms": 24.9,
+        "calls": 1,
+        "all_ok": true
+      },
+      "full": {
+        "bytes": 473604,
+        "tokens": 118401,
+        "ms": 124.8,
+        "calls": 1,
+        "all_ok": true
+      },
+      "full_call": [
+        {
+          "tool": "project_overview",
+          "args": {
+            "format": "json",
+            "path": "/tmp/benchfix"
+          },
+          "bytes": 473604,
+          "ms": 124.8,
+          "ok": true
+        }
+      ]
+    },
+    "official_filesystem": {
+      "targeted": {
+        "bytes": 216,
+        "tokens": 54,
+        "ms": 33.6,
+        "calls": 2,
+        "all_ok": true
+      },
+      "calls": [
+        {
+          "tool": "search_files",
+          "args": {
+            "path": "/tmp/benchfix",
+            "pattern": "process_payment"
+          },
+          "bytes": 16,
+          "ms": 29.4,
+          "ok": true
+        },
+        {
+          "tool": "read_text_file",
+          "args": {
+            "path": "/tmp/benchfix/src/pkg000/mod0.py",
+            "tail": 10
+          },
+          "bytes": 200,
+          "ms": 4.2,
+          "ok": true
+        }
+      ],
+      "tools": 14,
+      "locate_search_only": {
+        "bytes": 16,
+        "tokens": 4,
+        "ms": 28.2,
+        "calls": 1,
+        "all_ok": true
+      }
+    },
+    "shell": {
+      "targeted": {
+        "bytes": 1043,
+        "tokens": 261,
+        "ms": 6.0,
+        "calls": 2,
+        "all_ok": true
+      },
+      "calls": [
+        {
+          "bytes": 804,
+          "ms": 4.5,
+          "ok": true,
+          "tool": "grep -rn"
+        },
+        {
+          "bytes": 239,
+          "ms": 1.5,
+          "ok": true,
+          "tool": "sed -n"
+        }
+      ],
+      "tools": 0,
+      "locate": {
+        "bytes": 804,
+        "tokens": 201,
+        "ms": 2.2,
+        "calls": 1,
+        "all_ok": true
+      }
+    },
+    "repomix": {
+      "targeted": null,
+      "full": {
+        "bytes": 1499218,
+        "tokens": 374804,
+        "ms": null,
+        "calls": 1,
+        "all_ok": false,
+        "note": "not measured - see notes"
+      }
+    }
+  },
+  "notes": [
+    "repomix could not run in this container: Node aborts with 'Fatal process OOM in Failed to reserve virtual memory for CodeRange' at 1.6 GB. Its whole-repo output cannot be smaller than the repository itself, which is 1,499,218 bytes."
+  ]
+}

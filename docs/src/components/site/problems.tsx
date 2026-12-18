@@ -68,12 +68,13 @@ export function Problems() {
           Your agent does not have an intelligence problem.
         </h2>
         <p className="mt-5 max-w-2xl leading-relaxed text-muted">
-          It has a retrieval problem. On a 1.4-million-line codebase, one benchmark agent burned
-          6,000 seconds and produced nothing; the same model with structured code search finished the
-          same task in 89 seconds. Across another benchmark, Codex CLI never reached the file that
-          would have solved the task in <span className="text-fg">27–29% of runs</span> — and once it
-          had the right context, its score nearly doubled. The bottleneck is what goes into the
-          window, not how clever the model is.
+          It has a retrieval problem. Hand a model a whole project and you spend the window on
+          files it did not need; hand it nothing and it guesses. On our own 300-file test
+          repository, dumping everything costs{" "}
+          <span className="text-fg">118,401 tokens</span> through LLMScribe and at least{" "}
+          <span className="text-fg">374,804</span> through a packing tool — a 3.2× difference on
+          the case that matters most. The harness, the fixture and the raw JSON are in the
+          repository, so you can run it and disagree with us.
         </p>
 
         <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">

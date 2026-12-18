@@ -1,0 +1,62 @@
+{
+  "targeted": {
+    "bytes": 3832,
+    "tokens": 958,
+    "ms": 75.5,
+    "calls": 2,
+    "all_ok": true
+  },
+  "calls": [
+    {
+      "tool": "search",
+      "args": {
+        "query": "process_payment",
+        "format": "json",
+        "path": "/tmp/benchfix"
+      },
+      "bytes": 2858,
+      "ms": 72.8,
+      "ok": true
+    },
+    {
+      "tool": "read",
+      "args": {
+        "file_path": "src/pkg000/mod0.py",
+        "start_line": 200,
+        "end_line": 210,
+        "format": "json",
+        "path": "/tmp/benchfix"
+      },
+      "bytes": 974,
+      "ms": 2.7,
+      "ok": true
+    }
+  ],
+  "tools": 14,
+  "locate": {
+    "bytes": 2858,
+    "tokens": 714,
+    "ms": 24.9,
+    "calls": 1,
+    "all_ok": true
+  },
+  "full": {
+    "bytes": 473604,
+    "tokens": 118401,
+    "ms": 124.8,
+    "calls": 1,
+    "all_ok": true
+  },
+  "full_call": [
+    {
+      "tool": "project_overview",
+      "args": {
+        "format": "json",
+        "path": "/tmp/benchfix"
+      },
+      "bytes": 473604,
+      "ms": 124.8,
+      "ok": true
+    }
+  ]
+}

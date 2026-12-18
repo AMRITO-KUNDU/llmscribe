@@ -57,6 +57,7 @@ Browse the tools and the quality score on [Glama](https://glama.ai/mcp/servers/A
 - [Configuration](#configuration)
 - [Behavior reference](#behavior-reference)
 - [Comparison](#comparison)
+- [Benchmarks](#benchmarks)
 - [Use cases](#use-cases)
 - [FAQ](#faq)
 - [Architecture](#architecture)
@@ -603,6 +604,32 @@ chosen by relevance.
 
 Content is still capped at 400,000 characters by default, and any cut is reported through
 `truncated`, `truncation_note` and `omitted_files`, so truncation is never hidden.
+
+## Benchmarks
+
+What a call costs an agent, measured rather than asserted. Two scripts, no randomness:
+
+```bash
+python benchmarks/fixture.py /tmp/fixture
+python benchmarks/bench.py /tmp/fixture
+```
+
+On a 300-file, 1.5 MB test repository:
+
+| Tool | locate | targeted | full dump |
+| --- | ---: | ---: | ---: |
+| **LLMScribe** | 714 | 958 | **118,401** |
+| official filesystem server | 54 *(paths only)* | 54 | n/a |
+| shell (`grep -rn`) | **201** | 261 | n/a |
+| repomix | n/a | n/a | ≥374,804 *(not measured here)* |
+
+**Where we lose, plainly:** `grep -rn` finds a string for 201 tokens against our 714, and the
+official server's search returns paths for 54 because it returns nothing else. **Where we
+win:** handing over a whole project costs 118,401 tokens instead of 374,804, because
+`project_overview` caps content and says what it cut.
+
+Methodology, machine specs, the fixture and the raw JSON are in
+[`benchmarks/`](benchmarks/README.md). Run it and disagree with us.
 
 ## The tool definitions cost about 3,100 tokens
 
