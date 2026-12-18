@@ -23,11 +23,17 @@
 
 **The filesystem layer for AI agents.**
 
-An agent uses LLMScribe to read a project, search it, trace its dependencies and change it — with the same operations and the same JSON on Linux, macOS and Windows. An MCP server, a command line tool and a Python library, from one core.
+Your agent's only interface to your code is a shell — built for a human reading a terminal, different on every operating system, and text it has to re-parse. LLMScribe gives it one interface instead: map, search, read with line ranges, trace dependencies, see the diff, and change files. The same operations and the same JSON everywhere.
+
+<img src="docs/public/demo.gif" alt="LLMScribe in a terminal: the tree without .gitignore matches, two lines out of a file, secrets masked, and a dependency graph" width="100%">
+
+```bash
+pip install llmscribe
+```
 
 No AI, no embeddings, no ranking, no network access, no account. Apache-2.0.
 
-Works with any MCP client — Claude Code, Cursor, VS Code, Zed and the rest — plus `pip install` and a desktop app for Windows.
+An MCP server, a command line tool and a Python library from one core, plus a desktop app for Windows. Works with any MCP client — Claude Code, Cursor, VS Code, Zed and the rest.
 
 Browse the tools and the quality score on [Glama](https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe), or try the server online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
