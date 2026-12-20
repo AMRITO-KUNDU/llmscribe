@@ -52,10 +52,6 @@ adapters = [
     "pydantic-ai>=0.0.20",
     "smolagents>=1.0",
 ]
-gui = [
-    "customtkinter>=5.2.0",
-    "Pillow>=10.0.0",
-]
 dev = [
     "llmscribe[server]",  # tests cover the MCP surface too
     "pytest>=7.4",
@@ -71,7 +67,6 @@ Issues = "https://github.com/AMRITO-KUNDU/llmscribe/issues"
 
 [project.scripts]
 llmscribe = "llmscribe.cli.main:main"
-llmscribe-gui = "llmscribe.gui.app:main"
 llmscribe-mcp = "llmscribe.mcp_entry:main"
 
 [tool.setuptools.packages.find]

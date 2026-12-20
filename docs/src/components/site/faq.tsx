@@ -4,7 +4,6 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { SITE } from "@/lib/site";
 
 const ITEMS = [
   {
@@ -27,24 +26,6 @@ const ITEMS = [
     ),
   },
   {
-    q: "Can non-technical users run the GUI without installing Python?",
-    a: (
-      <>
-        Yes. Download LLMScribe-GUI.exe from the{" "}
-        <a
-          className="text-primary underline underline-offset-4 hover:no-underline"
-          href={SITE.releases}
-          target="_blank"
-          rel="noreferrer"
-        >
-          latest GitHub Release
-        </a>
-        . It is a self-contained ~29 MB binary that runs directly on Windows without requiring Python
-        or pip.
-      </>
-    ),
-  },
-  {
     q: "What tools are included in the MCP server?",
     a: "Fourteen tools: seven read, seven write. Read: project_map, project_overview, search, read, read_many (batch read, 50-file limit), project_dependencies, project_diff. Write: write_file, append_file, edit_file, create_directory, move_file, copy_file, delete_file. Run llmscribe-mcp --read-only to serve only the seven read tools.",
   },
@@ -58,7 +39,7 @@ const ITEMS = [
   },
   {
     q: "Can I get just the folder tree, without file contents?",
-    a: "Yes. Pass --tree-only on the CLI, tick Tree only in the GUI, or call project_map() via MCP to get the directory layout without file contents.",
+    a: "Yes. Pass --tree-only on the CLI, or call project_map() via MCP to get the directory layout without file contents.",
   },
 ];
 

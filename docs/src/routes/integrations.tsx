@@ -30,9 +30,9 @@ function IntegrationsRoute() {
       title="One layer, whatever is driving it."
       lede={
         <>
-          The same fourteen operations reach your agent through four surfaces: an MCP server, a
-          Python API, a CLI and a desktop app. Below are the code paths people actually use, copied
-          from the repository rather than invented for a landing page.
+          The same fourteen operations reach your agent three ways: an MCP server, a Python API
+          and a CLI. Below are the code paths people actually use, copied from the repository
+          rather than invented for a landing page.
         </>
       }
     >

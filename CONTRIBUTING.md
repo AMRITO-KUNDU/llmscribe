@@ -40,7 +40,7 @@ makes output change between runs. VISION.md explains why for each.
 
   This installs the `llmscribe` and `llmscribe-mcp` commands and picks up any code
   changes immediately, without reinstalling. The `dev` extra pulls in `[server]`, because
-  the MCP surface is part of the test suite; the GUI needs `[gui]` as well.
+  the MCP surface is part of the test suite.
 
 ## Understand the code first
 
@@ -50,7 +50,6 @@ lists the files to touch when adding a tool.
 ## Run
 
 - CLI: `llmscribe --help`
-- GUI: `llmscribe-gui`
 - MCP: `llmscribe-mcp`
 
 ## Checks
@@ -64,13 +63,13 @@ python -m build && python -m twine check dist/*
 ## Guidelines
 
 - Keep changes focused and small.
-- Prefer reusing `llmscribe/core/` logic (don't duplicate it in the GUI/CLI layers).
+- Prefer reusing `llmscribe/core/` logic (don't duplicate it in the CLI layer).
 - If you change behavior, update `README.md` and `CHANGELOG.md`.
 - The version lives only in `src/llmscribe/__init__.py`, and only maintainers bump it.
 - Implement operations against `RepositorySource` so every surface shares one code path,
   and add new limits to `llmscribe/core/limits.py`.
 - Source lives under `src/llmscribe/` (src-layout). Import it as `llmscribe.core`,
-  `llmscribe.cli`, `llmscribe.gui` — not with bare `core`/`cli`/etc.
+  `llmscribe.cli` — not with bare `core`/`cli`/etc.
 
 ## Good first issues
 
@@ -80,7 +79,7 @@ is a documentation bug worth fixing.
 
 ## Accessibility
 
-UI changes (website, GUI) must keep the guarantees listed in
+UI changes (website) must keep the guarantees listed in
 [ACCESSIBILITY.md](ACCESSIBILITY.md): visible focus, accessible names on interactive
 elements, decorative images hidden from assistive technology, and no meaning conveyed by
 colour alone. Test any new interactive component with the keyboard only before opening

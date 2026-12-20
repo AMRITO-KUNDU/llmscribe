@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="title desc">
   <title id="title">How LLMScribe sits beneath AI coding agents</title>
-  <desc id="desc">Coding agents and harnesses sit on top. They speak MCP, the CLI, the Python API or the desktop app. Every surface calls one core: map, search, read, dependencies, diff and write, wrapped in path guards, redaction, limits and atomic writes. The core reads and writes the local filesystem and Git. Nothing leaves the machine.</desc>
+  <desc id="desc">Coding agents and harnesses sit on top. They speak MCP, the CLI or the Python API. Every surface calls one core: map, search, read, dependencies, diff and write, wrapped in path guards, redaction, limits and atomic writes. The core reads and writes the local filesystem and Git. Nothing leaves the machine.</desc>
 
   <defs>
     <style>
@@ -61,28 +61,23 @@
   <!-- tier 2: surfaces -->
   <text class="tier" x="56" y="278">02 — THE SURFACES YOU CAN REACH IT THROUGH</text>
   <g>
-    <rect class="panel" x="56" y="292" width="262" height="52" rx="8" />
-    <text class="label" x="187" y="315" text-anchor="middle">MCP server</text>
-    <text class="micro" x="187" y="332" text-anchor="middle">llmscribe-mcp · stdio</text>
+    <rect class="panel" x="56" y="292" width="340" height="52" rx="8" />
+    <text class="label" x="226" y="315" text-anchor="middle">MCP server</text>
+    <text class="micro" x="226" y="332" text-anchor="middle">llmscribe-mcp · stdio</text>
 
-    <rect class="panel" x="330" y="292" width="262" height="52" rx="8" />
-    <text class="label" x="461" y="315" text-anchor="middle">CLI</text>
-    <text class="micro" x="461" y="332" text-anchor="middle">llmscribe · 14 commands</text>
+    <rect class="panel" x="420" y="292" width="340" height="52" rx="8" />
+    <text class="label" x="590" y="315" text-anchor="middle">CLI</text>
+    <text class="micro" x="590" y="332" text-anchor="middle">llmscribe · 14 commands</text>
 
-    <rect class="panel" x="604" y="292" width="262" height="52" rx="8" />
-    <text class="label" x="735" y="315" text-anchor="middle">Python API</text>
-    <text class="micro" x="735" y="332" text-anchor="middle">Repository() · tool_schemas()</text>
-
-    <rect class="panel" x="878" y="292" width="266" height="52" rx="8" />
-    <text class="label" x="1011" y="315" text-anchor="middle">Desktop app</text>
-    <text class="micro" x="1011" y="332" text-anchor="middle">LLMScribe-GUI.exe</text>
+    <rect class="panel" x="784" y="292" width="360" height="52" rx="8" />
+    <text class="label" x="964" y="315" text-anchor="middle">Python API</text>
+    <text class="micro" x="964" y="332" text-anchor="middle">Repository() · tool_schemas()</text>
   </g>
 
   <!-- wires: surfaces to core -->
-  <path class="wire" d="M 187 344 L 187 392" marker-end="url(#arrow)" />
-  <path class="wire" d="M 461 344 L 461 392" marker-end="url(#arrow)" />
-  <path class="wire" d="M 735 344 L 735 392" marker-end="url(#arrow)" />
-  <path class="wire" d="M 1011 344 L 1011 392" marker-end="url(#arrow)" />
+  <path class="wire" d="M 226 344 L 226 392" marker-end="url(#arrow)" />
+  <path class="wire" d="M 590 344 L 590 392" marker-end="url(#arrow)" />
+  <path class="wire" d="M 964 344 L 964 392" marker-end="url(#arrow)" />
 
   <!-- tier 3: the core -->
   <text class="tier" x="56" y="420">03 — ONE CORE, ONE ANSWER</text>

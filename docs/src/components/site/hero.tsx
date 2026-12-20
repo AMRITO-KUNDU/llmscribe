@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowDown, Github, Bot, Monitor, Download, ShieldCheck, Terminal } from "lucide-react";
+import { ArrowDown, Github, Bot, ShieldCheck, Terminal } from "lucide-react";
 import { CopyButton } from "@/components/site/copy-button";
-import { GuiMock } from "@/components/site/gui-mock";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
@@ -18,9 +17,6 @@ export function Hero() {
             </Badge>
             <Badge variant="outline" className="gap-1">
               <Bot className="size-3" /> MCP Server Built-in
-            </Badge>
-            <Badge variant="outline" className="gap-1">
-              <Monitor className="size-3" /> Standalone EXE
             </Badge>
             <Badge variant="outline">Apache 2.0</Badge>
           </div>
@@ -56,12 +52,6 @@ export function Hero() {
               </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
-              <a href={SITE.releases} target="_blank" rel="noreferrer">
-                <Download className="size-4" />
-                Download for Windows
-              </a>
-            </Button>
-            <Button size="lg" variant="outline" asChild>
               <a href={SITE.github} target="_blank" rel="noreferrer">
                 <Github className="size-4" />
                 View source
@@ -70,18 +60,25 @@ export function Hero() {
           </div>
 
           <p className="mt-6 text-sm text-subtle">
-            Four ways to run: <code className="font-mono text-muted">llmscribe-mcp</code>,{" "}
+            Three ways to run: <code className="font-mono text-muted">llmscribe-mcp</code>,{" "}
             <code className="font-mono text-muted">llmscribe</code>,{" "}
-            <code className="font-mono text-muted">Repository()</code>,{" "}
-            <code className="font-mono text-muted">LLMScribe-GUI.exe</code>
+            <code className="font-mono text-muted">Repository()</code>
           </p>
         </div>
 
         <div>
-          <GuiMock />
+          <div className="overflow-hidden rounded-xl border border-border bg-surface p-2 shadow-panel">
+            <img
+              src="/demo.gif"
+              alt="LLMScribe in a terminal: the project tree without .gitignore matches, two lines out of a file with a secret masked, and a dependency graph"
+              width={960}
+              height={540}
+              className="h-auto w-full rounded-lg"
+            />
+          </div>
           <p className="mt-3 flex items-center gap-2 text-xs text-subtle">
             <ArrowDown className="size-3.5" />
-            A real `project_overview` response — preview it, copy it, or download it.
+            A real session — the output is the tool's, not a mockup.
           </p>
         </div>
       </div>

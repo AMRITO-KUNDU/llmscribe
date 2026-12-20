@@ -18,7 +18,7 @@
 - License: Apache-2.0
 - Latest version: 4.0.0
 - Requires: Python 3.10+. One runtime dependency: pathspec. The MCP server needs the
-  `server` extra (mcp, pydantic); the desktop app needs the `gui` extra.
+  `server` extra (mcp, pydantic).
 
 ## What it is
 
@@ -28,7 +28,6 @@ A project extractor and structured code-access tool. It reads a local project di
 
 - `llmscribe` — scriptable CLI (all commands accept `--json`)
 - `llmscribe-mcp` — MCP server over stdio
-- `llmscribe-gui` — Tkinter desktop application
 - `from llmscribe import Repository` — the Python API; same results as the CLI
 
 ## Install

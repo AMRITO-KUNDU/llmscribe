@@ -15,7 +15,6 @@ body:
       label: Which surface?
       options:
         - Website (llmscribe.vercel.app)
-        - Desktop GUI (llmscribe-gui)
         - CLI (llmscribe)
         - MCP server (llmscribe-mcp)
         - Documentation

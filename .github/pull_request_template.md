@@ -9,7 +9,6 @@ Closes #
 - [ ] Core (`src/llmscribe/core/`)
 - [ ] MCP tools (`src/llmscribe/mcp/`)
 - [ ] CLI (`src/llmscribe/cli/`)
-- [ ] Desktop GUI (`src/llmscribe/gui/`)
 - [ ] Docs / website
 
 ## Checklist
@@ -18,7 +17,7 @@ Closes #
 - [ ] `ruff check .` is clean
 - [ ] Behaviour changes are reflected in `README.md`
 - [ ] Any new limit lives in `src/llmscribe/core/limits.py`
-- [ ] Core logic is reused rather than duplicated in the CLI/GUI layers
+- [ ] Core logic is reused rather than duplicated in the CLI layer
 - [ ] The version in `src/llmscribe/__init__.py` is unchanged (releases bump it, not PRs)
 
 ## Notes for reviewers

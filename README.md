@@ -43,7 +43,7 @@ pip install llmscribe
 
 No AI, no embeddings, no ranking, no network access, no account. Apache-2.0.
 
-An MCP server, a command line tool and a Python library from one core, plus a desktop app for Windows. Works with any MCP client — Claude Code, Cursor, VS Code, Zed and the rest.
+An MCP server, a command line tool and a Python library from one core. Works with any MCP client — Claude Code, Cursor, VS Code, Zed and the rest.
 
 Browse the tools and the quality score on [Glama](https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe), or try the server online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
 
@@ -92,7 +92,7 @@ LLMScribe replaces that with fourteen structured operations that behave the same
 7. **Write**: create, edit, move, delete and make directories.
 8. **Return everything as JSON**, with truncation always reported.
 
-<img src="https://raw.githubusercontent.com/AMRITO-KUNDU/llmscribe/main/docs/public/architecture.svg" alt="Where LLMScribe sits: coding agents on top, four surfaces beneath them, one core of fourteen operations, and the local filesystem at the bottom with no network access" width="100%">
+<img src="https://raw.githubusercontent.com/AMRITO-KUNDU/llmscribe/main/docs/public/architecture.svg" alt="Where LLMScribe sits: coding agents on top, three surfaces beneath them (MCP server, CLI, Python API), one core of fourteen operations, and the local filesystem at the bottom with no network access" width="100%">
 
 It reads **and** writes, so an agent can fix the bug it just found instead of switching to shell commands. Every write goes through the same path guards as a read: no absolute paths, no `..`, no symlinks, nothing outside the project. Writes are atomic, and an edit is an exact string replacement that fails loudly rather than changing the wrong place.
 
@@ -136,8 +136,6 @@ pip install 'llmscribe[adapters]'  # adds LangChain, LlamaIndex, PydanticAI and 
 ```
 
 The core package has a single dependency (`pathspec`). The MCP server and framework adapters are optional extras, so a library user never pays for a protocol server they do not run. If you run `llmscribe-mcp` without the `server` extra, it prints the install command and exits instead of raising an `ImportError`.
-
-A standalone Windows EXE is also available from the [Releases page](https://github.com/AMRITO-KUNDU/llmscribe/releases). The desktop GUI ships either as that EXE or as `pip install 'llmscribe[gui]'`, which provides the `llmscribe-gui` command.
 
 Git is only needed for the `diff` tool.
 
@@ -982,15 +980,15 @@ All interfaces share one core engine, so behavior is consistent everywhere.
                              ▼
                      LLMScribe Core
                              │
-       ┌─────────────────────┼─────────────────────┐
-       │                     │                     │
-       ▼                     ▼                     ▼
-      CLI                   MCP                   GUI
-       │                     │
-       └──────────────┬──────┘
-                      ▼
-              Structured Output
-                   / JSON
+        ┌────────────────┼────────────────┐
+        │                │                │
+        ▼                ▼                ▼
+       CLI              MCP           Python API
+        │                │                │
+        └────────────────┼────────────────┘
+                         ▼
+                 Structured Output
+                      / JSON
 ```
 
 **In scope:** repository extraction, literal search, structured project data, file retrieval, dependency information, Git information and multiple interfaces.

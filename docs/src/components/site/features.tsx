@@ -14,8 +14,8 @@ const FEATURES = [
   },
   {
     icon: AppWindow,
-    title: "Four ways in, one answer out",
-    body: "MCP server for agents, standalone Windows EXE for non-tech users, modern CustomTkinter GUI, and a CLI for terminal power users.",
+    title: "Three ways in, one answer out",
+    body: "An MCP server for agents, a CLI for terminal power users, and a Python API for your own programs. One core, so a script and an agent see identical output.",
   },
   {
     icon: FolderX,

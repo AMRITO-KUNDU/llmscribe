@@ -37,7 +37,6 @@ body:
         - Core (llmscribe.core)
         - CLI (llmscribe)
         - MCP server (llmscribe-mcp)
-        - Desktop GUI (llmscribe-gui)
         - Docs / website
     validations:
       required: true

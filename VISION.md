@@ -40,7 +40,7 @@ rely on it, and a human can audit it.
 - Context control that cuts but never chooses: depth limits, line ranges and hard caps that
   say what they dropped.
 - A local-first design: your code is read from disk and never uploaded.
-- One core with several surfaces: CLI, MCP server, desktop GUI, Python API.
+- One core with three surfaces: CLI, MCP server, Python API.
 - Doing a few things precisely, with explicit limits and stable error codes.
 - Documentation that makes the behaviour predictable.
 

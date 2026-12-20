@@ -1,4 +1,3 @@
-import { Download } from "lucide-react";
 import { CopyButton } from "@/components/site/copy-button";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
@@ -7,10 +6,6 @@ const SOURCE = `git clone https://github.com/AMRITO-KUNDU/llmscribe.git
 cd llmscribe
 pip install -e .`;
 
-const BUILD_EXE = `# Build standalone LLMScribe-GUI.exe:
-pip install pyinstaller
-python build_exe.py`;
-
 export function Install() {
   return (
     <section id="install" className="scroll-mt-20 border-t border-border">
@@ -18,17 +13,11 @@ export function Install() {
         <p className="font-mono text-xs tracking-widest text-primary uppercase">Install</p>
         <h2 className="display mt-3 text-3xl sm:text-4xl">One line to install. One to connect.</h2>
         <p className="mt-4 max-w-xl text-muted">
-          Install from PyPI using Python {SITE.python}, or download the pre-compiled
-          LLMScribe-GUI.exe from GitHub Releases.
+          Install from PyPI using Python {SITE.python}, or from source if you want to read the
+          code you are running.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <Button asChild>
-            <a href={SITE.releases} target="_blank" rel="noreferrer">
-              <Download className="size-4" />
-              Download LLMScribe-GUI.exe
-            </a>
-          </Button>
           <Button variant="outline" asChild>
             <a href={SITE.pypi} target="_blank" rel="noreferrer">
               View on PyPI
@@ -49,17 +38,16 @@ export function Install() {
         <div className="mt-6 grid gap-6 lg:grid-cols-2">
           <CodePanel title="From source" code={SOURCE} />
           <CodePanel
-            title="Build Standalone EXE"
-            code={BUILD_EXE}
-            note="Generates dist/LLMScribe-GUI.exe (PyInstaller executable for non-tech users)."
+            title="With the MCP server"
+            code={"pip install 'llmscribe[server]'\nllmscribe-mcp"}
+            note="Adds the MCP server and its pydantic dependency. The core install stays one dependency."
           />
         </div>
 
-        <dl className="mt-10 grid gap-6 sm:grid-cols-4">
+        <dl className="mt-10 grid gap-6 sm:grid-cols-3">
           <Fact term="llmscribe-mcp" def="MCP server for Cursor, Claude, and other MCP clients." />
-          <Fact term="LLMScribe-GUI.exe" def="Standalone desktop app for browsing a project without a terminal." />
           <Fact term="llmscribe" def="CLI for map, overview, search, read, diff, and dependency checks." />
-          <Fact term="pip install llmscribe[gui]" def="Optional GUI extras for desktop support." />
+          <Fact term="Repository()" def="The Python API — the same results as the CLI, as objects." />
         </dl>
       </div>
     </section>

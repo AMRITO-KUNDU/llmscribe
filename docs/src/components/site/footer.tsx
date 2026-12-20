@@ -1,4 +1,4 @@
-import { Download, Github } from "lucide-react";
+import { Github } from "lucide-react";
 import { CopyButton } from "@/components/site/copy-button";
 import { Wordmark } from "@/components/site/logo";
 import { Button } from "@/components/ui/button";
@@ -25,12 +25,6 @@ export function FinalCta() {
           <Button asChild>
             <a href={SITE.pypi} target="_blank" rel="noreferrer">
               Open on PyPI
-            </a>
-          </Button>
-          <Button variant="outline" asChild>
-            <a href={SITE.releases} target="_blank" rel="noreferrer">
-              <Download className="size-4" />
-              Download for Windows
             </a>
           </Button>
           <Button variant="outline" asChild>

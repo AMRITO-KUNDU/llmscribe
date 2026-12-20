@@ -50,6 +50,12 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Removed
 
+- **The desktop app.** `llmscribe[gui]`, the `llmscribe-gui` command, `LLMScribe-GUI.exe`,
+  `build_exe.py`, `src/llmscribe/gui/`, `core/writer.py` (which only it used) and the
+  `release-exe` workflow are gone, along with every mention in the README, the site,
+  `llms.txt`, `CONTRIBUTING.md`, `ACCESSIBILITY.md` and the issue templates. Three surfaces
+  remain: the MCP server, the CLI and the Python API.
+
 - **The `grep`, `find`, `sed` and `tee` CLI aliases.** Each promised syntax this CLI does
   not have: `grep` has no `-r`, `-i` or regex, `find` has no `-name` or `-type`, `sed` has
   no `s///`, and `tee` does not duplicate to stdout. Someone typing `llmscribe grep -r foo`

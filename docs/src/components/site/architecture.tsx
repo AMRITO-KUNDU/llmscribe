@@ -15,7 +15,7 @@ export function Architecture() {
         <figure className="mt-10 overflow-hidden rounded-xl border border-border bg-surface p-2 sm:p-3">
           <img
             src="/architecture.svg"
-            alt="Diagram: coding agents on top; MCP server, CLI, Python API and desktop app beneath them; all four call one core of fourteen operations; the core reads and writes the local filesystem and Git, with no network access."
+            alt="Diagram: coding agents on top; an MCP server, the CLI and the Python API beneath them; all three call one core of fourteen operations; the core reads and writes the local filesystem and Git, with no network access."
             width={1200}
             height={780}
             className="h-auto w-full rounded-lg"

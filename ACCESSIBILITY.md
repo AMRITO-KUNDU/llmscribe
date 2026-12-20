@@ -33,7 +33,6 @@ These are targets, not certified results. Nothing here has been formally audited
 | Website | Mobile browsers, narrow viewports | Supported, untested at 400% reflow |
 | CLI | Any POSIX terminal, Windows Terminal | Supported — plain text output |
 | MCP server | Any MCP client over stdio | Supported — text or JSON output |
-| Desktop GUI | Windows (primary), macOS, Linux | **Partial** — see limitations |
 
 ## What the project does today
 
@@ -61,11 +60,6 @@ These are targets, not certified results. Nothing here has been formally audited
 
 ## Known limitations
 
-- **The desktop GUI is the weakest surface.** It is built on Tkinter and CustomTkinter,
-  which expose a limited accessibility tree on most platforms. Screen-reader support for
-  its custom-drawn widgets is **not verified** and has not been tested with a screen
-  reader. Keyboard navigation works for standard controls but has not been audited end
-  to end.
 - **No formal audit has been run.** Nothing here has been tested against WCAG 2.2 AA as a
   whole, or with NVDA, JAWS, VoiceOver or TalkBack.
 - **The website has not been tested at 200% zoom or 400% reflow** on small viewports.
@@ -76,7 +70,7 @@ Where a limitation is listed above, treat it as unverified rather than working.
 
 ## Contributor requirements
 
-For any change that touches the website or the GUI:
+For any change that touches the website:
 
 - **Keyboard test:** operate the changed component with the keyboard only, before opening
   the pull request.
