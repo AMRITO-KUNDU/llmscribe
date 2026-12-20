@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { Github, Menu, X } from "lucide-react";
 import { Wordmark } from "@/components/site/logo";
 import { Button } from "@/components/ui/button";
@@ -35,20 +36,31 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:px-8">
-        <a href="#top" className="shrink-0 text-fg" aria-label="LLMScribe home">
+        <Link to="/" className="shrink-0 text-fg" aria-label="LLMScribe home">
           <Wordmark />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-          {NAV.map((item) => (
-            <a
-              key={item.href}
-              href={item.href}
-              className="text-sm text-muted transition-colors hover:text-fg"
-            >
-              {item.label}
-            </a>
-          ))}
+          {NAV.map((item) =>
+            item.to ? (
+              <Link
+                key={item.label}
+                to={item.to}
+                className="text-sm text-muted transition-colors hover:text-fg"
+                activeProps={{ className: "text-sm text-fg transition-colors" }}
+              >
+                {item.label}
+              </Link>
+            ) : (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-sm text-muted transition-colors hover:text-fg"
+              >
+                {item.label}
+              </a>
+            ),
+          )}
         </nav>
 
         <div className="hidden items-center gap-2 md:flex">
@@ -59,7 +71,7 @@ export function Header() {
             </a>
           </Button>
           <Button size="sm" asChild>
-            <a href="#install">Install</a>
+            <a href="/#install">Install</a>
           </Button>
         </div>
 
@@ -79,16 +91,27 @@ export function Header() {
       {open ? (
         <div id="mobile-nav" className="border-t border-border bg-bg px-5 py-4 md:hidden">
           <nav className="flex flex-col gap-1" aria-label="Mobile">
-            {NAV.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                onClick={() => setOpen(false)}
-                className="flex min-h-11 items-center rounded-md px-2 text-base text-fg"
-              >
-                {item.label}
-              </a>
-            ))}
+            {NAV.map((item) =>
+              item.to ? (
+                <Link
+                  key={item.label}
+                  to={item.to}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-11 items-center rounded-md px-2 text-base text-fg"
+                >
+                  {item.label}
+                </Link>
+              ) : (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-11 items-center rounded-md px-2 text-base text-fg"
+                >
+                  {item.label}
+                </a>
+              ),
+            )}
             <a
               href={SITE.github}
               target="_blank"
@@ -98,7 +121,7 @@ export function Header() {
               GitHub
             </a>
             <Button className="mt-2 w-full" asChild>
-              <a href="#install" onClick={() => setOpen(false)}>
+              <a href="/#install" onClick={() => setOpen(false)}>
                 Install
               </a>
             </Button>

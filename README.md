@@ -21,9 +21,20 @@
   <a href="https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe"><img src="https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe/badges/score.svg" alt="LLMScribe MCP server quality score on Glama"></a>
 </p>
 
-**The filesystem layer for AI agents.**
+**Repository infrastructure for AI coding agents.**
 
-Your agent's only interface to your code is a shell — built for a human reading a terminal, different on every operating system, and text it has to re-parse. LLMScribe gives it one interface instead: map, search, read with line ranges, trace dependencies, see the diff, and change files. The same operations and the same JSON everywhere.
+Every harness writes its own `ls`, `grep` and `read`, and then gets path traversal, encodings,
+truncation and Windows wrong in its own way. LLMScribe is one safe, deterministic interface
+instead: map, search, read with line ranges, trace dependencies, see the diff, and change files —
+the same operations and the same JSON on Linux, macOS and Windows.
+
+<p align="center">
+  <a href="https://llmscribe.vercel.app/#demo"><b>▶ Watch the 62-second demo</b></a> ·
+  <a href="https://llmscribe.vercel.app/playground">Try the playground</a> ·
+  <a href="https://llmscribe.vercel.app/compare">Why not build it yourself</a> ·
+  <a href="https://llmscribe.vercel.app/integrations">Integrations</a> ·
+  <a href="https://llmscribe.vercel.app/writing">Writing</a>
+</p>
 
 <img src="docs/public/demo.gif" alt="LLMScribe in a terminal: the tree without .gitignore matches, two lines out of a file, secrets masked, and a dependency graph" width="100%">
 
@@ -81,6 +92,8 @@ LLMScribe replaces that with fourteen structured operations that behave the same
 6. **Overview** a whole small project in one call.
 7. **Write**: create, edit, move, delete and make directories.
 8. **Return everything as JSON**, with truncation always reported.
+
+<img src="https://raw.githubusercontent.com/AMRITO-KUNDU/llmscribe/main/docs/public/architecture.svg" alt="Where LLMScribe sits: coding agents on top, four surfaces beneath them, one core of fourteen operations, and the local filesystem at the bottom with no network access" width="100%">
 
 It reads **and** writes, so an agent can fix the bug it just found instead of switching to shell commands. Every write goes through the same path guards as a read: no absolute paths, no `..`, no symlinks, nothing outside the project. Writes are atomic, and an edit is an exact string replacement that fails loudly rather than changing the wrong place.
 
@@ -491,13 +504,13 @@ llmscribe search "auth" --json           # machine-readable output
 llmscribe -V                             # print the version
 ```
 
-**Paths are flexible.** Every command takes an optional directory, so `--path` is never required:
+**Pointing it at a project.** Every command takes `--path`, and defaults to the current
+directory:
 
 ```bash
-llmscribe .                       # map the current directory
-llmscribe ./src                   # map a specific directory
-llmscribe map ./src               # the same, spelled out
-llmscribe search "auth" ./src     # search inside a directory
+llmscribe map                     # the current directory
+llmscribe map --path ./src        # a specific directory
+llmscribe search "auth" --path .  # search inside a directory
 ```
 
 **Aliases** for verbs you already type:

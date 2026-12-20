@@ -1,6 +1,6 @@
 # LLMScribe
 
-> LLMScribe is the filesystem layer for AI agents. Instead of driving the OS through `ls`, `find`, `grep` and `cat` — human-facing, OS-specific and unstructured — an agent gets one interface to a project: map, search, read, dependencies, diff, and writes. The same JSON on Linux, macOS and Windows. No AI, no embeddings, no hidden ranking. Apache-2.0, runs entirely on your machine.
+> LLMScribe is repository infrastructure for AI coding agents — a safe, deterministic interface between an agent and a codebase. Instead of driving the OS through `ls`, `find`, `grep` and `cat` — human-facing, OS-specific and unstructured — an agent gets one interface to a project: map, search, read, dependencies, diff, and writes. The same JSON on Linux, macOS and Windows. No AI, no embeddings, no hidden ranking. Apache-2.0, runs entirely on your machine.
 
 - Install: `pip install llmscribe` (core, one dependency: pathspec). The MCP server is
   `pip install 'llmscribe[server]'`; framework adapters are `pip install 'llmscribe[adapters]'`.
@@ -8,6 +8,11 @@
   `Repository(".").handlers()` for a name -> callable map. Every JSON envelope carries
   `schema_version`.
 - Website: https://llmscribe.vercel.app
+- Demo (62s, real CLI output): https://llmscribe.vercel.app/#demo
+- Playground (recorded responses for all 14 tools): https://llmscribe.vercel.app/playground
+- Compare against building it yourself: https://llmscribe.vercel.app/compare
+- Integrations: https://llmscribe.vercel.app/integrations
+- Writing: https://llmscribe.vercel.app/writing
 - GitHub: https://github.com/AMRITO-KUNDU/llmscribe
 - PyPI: https://pypi.org/project/llmscribe/
 - Official MCP Registry name: io.github.AMRITO-KUNDU/llmscribe

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 780" width="1200" height="780" role="img" aria-labelledby="title desc">
+  <title id="title">How LLMScribe sits beneath AI coding agents</title>
+  <desc id="desc">Coding agents and harnesses sit on top. They speak MCP, the CLI, the Python API or the desktop app. Every surface calls one core: map, search, read, dependencies, diff and write, wrapped in path guards, redaction, limits and atomic writes. The core reads and writes the local filesystem and Git. Nothing leaves the machine.</desc>
+
+  <defs>
+    <style>
+      .bg { fill: #0b0c0b; }
+      .panel { fill: #141614; stroke: #262824; }
+      .panel-soft { fill: #1a1c1a; stroke: #262824; }
+      .accent-panel { fill: #141614; stroke: #b8c4a8; }
+      .label { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 13px; fill: #eceae4; }
+      .label-dim { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 12px; fill: #9a9a90; }
+      .micro { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; fill: #6f6f68; letter-spacing: 0.12em; }
+      .tier { font-family: "IBM Plex Mono", ui-monospace, monospace; font-size: 10.5px; fill: #b8c4a8; letter-spacing: 0.16em; }
+      .display { font-family: "Instrument Serif", "Iowan Old Style", serif; font-size: 26px; fill: #eceae4; }
+      .wire { stroke: #3a3d37; stroke-width: 1.5; fill: none; }
+      .wire-accent { stroke: #b8c4a8; stroke-width: 1.5; fill: none; stroke-dasharray: 4 4; }
+    </style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#3a3d37" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#b8c4a8" />
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="1200" height="780" />
+
+  <!-- header -->
+  <text class="display" x="56" y="64">Where LLMScribe sits</text>
+  <text class="label-dim" x="56" y="92">One layer between the agent and the filesystem. Same operations, same JSON, every OS.</text>
+
+  <!-- tier 1: agents -->
+  <text class="tier" x="56" y="146">01 — CODING AGENTS AND HARNESSES</text>
+  <g>
+    <rect class="panel" x="56" y="160" width="150" height="46" rx="8" />
+    <text class="label" x="131" y="189" text-anchor="middle">Claude Code</text>
+    <rect class="panel" x="218" y="160" width="120" height="46" rx="8" />
+    <text class="label" x="278" y="189" text-anchor="middle">Cursor</text>
+    <rect class="panel" x="350" y="160" width="130" height="46" rx="8" />
+    <text class="label" x="415" y="189" text-anchor="middle">Codex CLI</text>
+    <rect class="panel" x="492" y="160" width="150" height="46" rx="8" />
+    <text class="label" x="567" y="189" text-anchor="middle">VS Code</text>
+    <rect class="panel" x="654" y="160" width="110" height="46" rx="8" />
+    <text class="label" x="709" y="189" text-anchor="middle">Zed</text>
+    <rect class="panel-soft" x="776" y="160" width="200" height="46" rx="8" stroke-dasharray="4 4" />
+    <text class="label-dim" x="876" y="189" text-anchor="middle">your own harness</text>
+    <rect class="panel" x="988" y="160" width="156" height="46" rx="8" />
+    <text class="label" x="1066" y="189" text-anchor="middle">CI and scripts</text>
+  </g>
+
+  <!-- wires: agents to surfaces -->
+  <path class="wire" d="M 131 206 L 131 250" marker-end="url(#arrow)" />
+  <path class="wire" d="M 278 206 L 278 250" marker-end="url(#arrow)" />
+  <path class="wire" d="M 415 206 L 415 250" marker-end="url(#arrow)" />
+  <path class="wire" d="M 567 206 L 567 250" marker-end="url(#arrow)" />
+  <path class="wire" d="M 709 206 L 709 250" marker-end="url(#arrow)" />
+  <path class="wire" d="M 876 206 L 876 250" marker-end="url(#arrow)" />
+  <path class="wire" d="M 1066 206 L 1066 250" marker-end="url(#arrow)" />
+
+  <!-- tier 2: surfaces -->
+  <text class="tier" x="56" y="278">02 — THE SURFACES YOU CAN REACH IT THROUGH</text>
+  <g>
+    <rect class="panel" x="56" y="292" width="262" height="52" rx="8" />
+    <text class="label" x="187" y="315" text-anchor="middle">MCP server</text>
+    <text class="micro" x="187" y="332" text-anchor="middle">llmscribe-mcp · stdio</text>
+
+    <rect class="panel" x="330" y="292" width="262" height="52" rx="8" />
+    <text class="label" x="461" y="315" text-anchor="middle">CLI</text>
+    <text class="micro" x="461" y="332" text-anchor="middle">llmscribe · 14 commands</text>
+
+    <rect class="panel" x="604" y="292" width="262" height="52" rx="8" />
+    <text class="label" x="735" y="315" text-anchor="middle">Python API</text>
+    <text class="micro" x="735" y="332" text-anchor="middle">Repository() · tool_schemas()</text>
+
+    <rect class="panel" x="878" y="292" width="266" height="52" rx="8" />
+    <text class="label" x="1011" y="315" text-anchor="middle">Desktop app</text>
+    <text class="micro" x="1011" y="332" text-anchor="middle">LLMScribe-GUI.exe</text>
+  </g>
+
+  <!-- wires: surfaces to core -->
+  <path class="wire" d="M 187 344 L 187 392" marker-end="url(#arrow)" />
+  <path class="wire" d="M 461 344 L 461 392" marker-end="url(#arrow)" />
+  <path class="wire" d="M 735 344 L 735 392" marker-end="url(#arrow)" />
+  <path class="wire" d="M 1011 344 L 1011 392" marker-end="url(#arrow)" />
+
+  <!-- tier 3: the core -->
+  <text class="tier" x="56" y="420">03 — ONE CORE, ONE ANSWER</text>
+  <rect class="accent-panel" x="56" y="434" width="1088" height="196" rx="12" />
+
+  <g>
+    <rect class="panel" x="80" y="458" width="150" height="44" rx="7" />
+    <text class="label" x="155" y="485" text-anchor="middle">map</text>
+    <rect class="panel" x="242" y="458" width="150" height="44" rx="7" />
+    <text class="label" x="317" y="485" text-anchor="middle">search</text>
+    <rect class="panel" x="404" y="458" width="150" height="44" rx="7" />
+    <text class="label" x="479" y="485" text-anchor="middle">read</text>
+    <rect class="panel" x="566" y="458" width="170" height="44" rx="7" />
+    <text class="label" x="651" y="485" text-anchor="middle">dependencies</text>
+    <rect class="panel" x="748" y="458" width="150" height="44" rx="7" />
+    <text class="label" x="823" y="485" text-anchor="middle">diff</text>
+    <rect class="panel" x="910" y="458" width="210" height="44" rx="7" />
+    <text class="label" x="1015" y="485" text-anchor="middle">write</text>
+  </g>
+
+  <text class="micro" x="80" y="524">SEVEN READ OPERATIONS</text>
+  <text class="micro" x="80" y="540">project_map · project_overview · search · read · read_many · project_dependencies · project_diff</text>
+  <text class="micro" x="80" y="566">SEVEN WRITE OPERATIONS</text>
+  <text class="micro" x="80" y="582">write_file · edit_file · append_file · copy_file · move_file · create_directory · delete_file</text>
+
+  <line x1="80" y1="598" x2="1120" y2="598" stroke="#262824" stroke-width="1" />
+
+  <text class="tier" x="80" y="618">APPLIED TO EVERY CALL</text>
+  <text class="micro" x="80" y="634">path guards · secret redaction · explicit limits · atomic writes · 20 stable error codes</text>
+
+  <!-- wires: core to filesystem -->
+  <path class="wire-accent" d="M 600 630 L 600 676" marker-end="url(#arrow-accent)" />
+
+  <!-- tier 4: filesystem -->
+  <text class="tier" x="56" y="704">04 — YOUR MACHINE, AND NOTHING ELSE</text>
+  <rect class="panel" x="56" y="718" width="700" height="44" rx="8" />
+  <text class="label-dim" x="76" y="746">your project directory · .gitignore · git · the file's own encoding</text>
+
+  <rect class="panel-soft" x="776" y="718" width="368" height="44" rx="8" />
+  <text class="label-dim" x="796" y="746">no network · no account · no telemetry</text>
+</svg>

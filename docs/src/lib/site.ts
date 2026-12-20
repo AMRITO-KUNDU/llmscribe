@@ -1,9 +1,9 @@
 export const SITE = {
   name: "LLMScribe",
   version: "4.0.0",
-  tagline: "The filesystem layer for AI agents.",
+  tagline: "Repository infrastructure for AI coding agents.",
   description:
-    "Read, search, trace and change a codebase through one interface, with identical output on Linux, macOS and Windows. Runs entirely on your machine.",
+    "A safe, deterministic interface for AI coding agents to work with a codebase: map, search, read, diff and write, with identical output on every OS.",
   author: "Amrito Kundu",
   github: "https://github.com/AMRITO-KUNDU/llmscribe",
   pypi: "https://pypi.org/project/llmscribe/",
@@ -17,15 +17,16 @@ export const SITE = {
   install: "pip install llmscribe",
 } as const;
 
-export const NAV = [
-  { href: "#mcp", label: "For AI Agents" },
-  { href: "#connect", label: "Connect" },
-  { href: "#interfaces", label: "4 Interfaces" },
-  { href: "#tools", label: "MCP Tools" },
-  { href: "#output", label: "Output & JSON" },
-  { href: "#install", label: "Install" },
-  { href: "#faq", label: "FAQ" },
-] as const;
+export type NavItem = { label: string; to?: string; href?: string };
+
+export const NAV: NavItem[] = [
+  { label: "Playground", to: "/playground" },
+  { label: "Integrations", to: "/integrations" },
+  { label: "Compare", to: "/compare" },
+  { label: "Writing", to: "/writing" },
+  { label: "Tools", href: "/#tools" },
+  { label: "Install", href: "/#install" },
+];
 
 export const EXTENSIONS = [
   ".py",

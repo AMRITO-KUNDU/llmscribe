@@ -18,6 +18,18 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   MD5 digests, base64, emails, version numbers. Both rates are asserted, so a rule that
   grows broad enough to eat a commit hash fails the build. Currently 0 false negatives and
   0 false positives.
+- **The site now carries the argument, not just the feature list.** Five new pages:
+  `/playground`, `/compare`, `/integrations`, `/writing` and two essays under it, plus an
+  architecture section on the home page.
+- **`docs/public/demo.mp4`** — a 62-second demonstration, rendered frame by frame from real
+  CLI output by `scripts/build_demo_assets.py`. The same script writes
+  `docs/src/lib/playground-data.ts`, so the playground and the video cannot drift from the
+  product: re-run it and both are regenerated from a live run.
+- **`docs/public/architecture.svg`** — where the layer sits: agents, four surfaces, one core
+  of fourteen operations, the local filesystem, no network. Plain SVG, no build step.
+- **The playground is recorded, not simulated.** All fourteen tools, both output formats,
+  captured from the installed CLI against a fixture project and replayed in the browser.
+  The page says so, and the fixture is in the script that builds it.
 
 ### Changed
 
@@ -83,6 +95,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   are replaced by what the project does instead — `--depth`, `--lines` and reported
   character caps — and by why the two flags were cut. `ARCHITECTURE.md` listed a
   `core/compress.py` that does not exist; it now lists `tree_builder.py`.
+- **The README's CLI path section described four commands that do not exist.**
+  `llmscribe .`, `llmscribe map ./src` and friends were documented under "paths are
+  flexible" and none of them parse — every command takes `--path`. Corrected.
 - **The site's tool counts match the server.** The FAQ said "all 7 project tools" and
   listed the tools without saying which half was which; the CLI was described as having
   7 commands where it has fourteen. Both now say seven read tools and seven write tools.

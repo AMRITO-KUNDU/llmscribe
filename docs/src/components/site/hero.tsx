@@ -1,4 +1,5 @@
-import { ArrowDown, Github, Bot, Monitor, Download, ShieldCheck } from "lucide-react";
+import { Link } from "@tanstack/react-router";
+import { ArrowDown, Github, Bot, Monitor, Download, ShieldCheck, Terminal } from "lucide-react";
 import { CopyButton } from "@/components/site/copy-button";
 import { GuiMock } from "@/components/site/gui-mock";
 import { Badge } from "@/components/ui/badge";
@@ -25,14 +26,16 @@ export function Hero() {
           </div>
 
           <h1 className="display mt-6 max-w-xl text-4xl text-fg sm:text-5xl lg:text-6xl">
-            The shell was built for your hands.
+            Stop rebuilding repository infrastructure for every agent.
           </h1>
 
           <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
-            Your agent doesn't have any. It types into a terminal designed for a person and
-            re-parses whatever comes back — and the answer changes on every operating system.
-            LLMScribe gives it a filesystem instead: map, search, read, dependencies, diff and
-            write. One JSON, Linux, macOS and Windows.
+            Every harness writes its own <code className="font-mono text-fg/90">ls</code>,{" "}
+            <code className="font-mono text-fg/90">grep</code> and{" "}
+            <code className="font-mono text-fg/90">read</code> — then gets path traversal,
+            encodings, truncation and Windows wrong in its own way. LLMScribe is one safe,
+            deterministic interface instead: map, search, read, dependencies, diff and write. One
+            JSON, one error model, Linux, macOS and Windows.
           </p>
 
           <div className="mt-8 flex max-w-md items-center gap-2 rounded-lg border border-border bg-surface p-1.5 pl-4">
@@ -45,6 +48,12 @@ export function Hero() {
           <div className="mt-5 flex flex-wrap items-center gap-3">
             <Button size="lg" asChild>
               <a href="#install">Get started</a>
+            </Button>
+            <Button size="lg" variant="outline" asChild>
+              <Link to="/playground" className="gap-2">
+                <Terminal className="size-4" />
+                Try the playground
+              </Link>
             </Button>
             <Button size="lg" variant="outline" asChild>
               <a href={SITE.releases} target="_blank" rel="noreferrer">
