@@ -69,7 +69,7 @@ reach. So it cannot answer "where is this function defined" at any price, and it
 
 ## What this actually shows
 
-**The shell wins at `locate`, and it is not close.** 201 tokens against our 714. `grep -rn`
+**The shell wins at `locate`, and it is not close.** 201 tokens against our 493. `grep -rn`
 is one of the best tools ever written for finding a string in a tree, and a JSON envelope
 around the same answer costs more than the answer. If your agent can run `grep` and nothing
 else matters, use `grep`.
@@ -80,10 +80,10 @@ tokens we spend. That is a real trade: fewer round trips for the agent, more tok
 call. Whether it is worth it depends on whether the agent would otherwise read each file to
 find the line.
 
-**Our one clear win is `full`.** Handing a model the whole project costs 118,401 tokens
-through `project_overview` and at least 374,804 through a packer, because a packer's output
-cannot be smaller than the repository it packs. That is a **3.2×** difference on the case
-that matters most — the one where somebody has decided to dump everything.
+**Our one clear win is `full`.** Handing a model the whole project costs 118,158 tokens
+through `project_overview`, against 390,006 measured from gitingest — 3.3×. Any packer also
+has a floor it cannot go below: the fixture's own 1,510,663 bytes, which is 377,666 tokens
+at bytes / 4. So even the unmeasured repomix case is bounded at 3.2× and above.
 
 The reason is not compression or clever ranking. It is that `project_overview` caps content,
 says what it cut, and never pretends to have given you everything.
@@ -104,10 +104,25 @@ says what it cut, and never pretends to have given you everything.
   lost, and a fair measure of that needs a model in the loop.
 - **The official server's `full` case.** It has no bulk read; an agent would loop over files.
 
-## A note on the claim on the website
+## Where the two external figures come from
 
-The site says a benchmark agent burned *6,000 seconds* and that the same model finished in
-*89 seconds* with structured code search, and that Codex CLI missed the file in *27–29% of
-runs*. **Those figures are not from this harness and this repository does not contain their
-source.** They are precise, which implies measurement, and they should either be cited or
-removed — see the note in `README.md`.
+The main README opens with two numbers that this harness did not produce. They are cited,
+and they are other people's benchmarks of other tools — not LLMScribe:
+
+- **6,000 seconds and 89 seconds, scoring 0.90.** Sourcegraph's CodeScaleBench: an agent
+  tracing Kubernetes' Dynamic Resource Allocation system through 1.4 million lines of Go
+  explored for 6,000 seconds and produced nothing, while the same model with index-backed
+  keyword search, semantic search and find-references finished in 89 seconds at 0.90.
+  Reported in ["Why coding agents fail in large
+  codebases"](https://sourcegraph.com/blog/why-coding-agents-fail-large-codebases)
+  (8 May 2026), drawn from 1,281 scored runs across 40+ repositories and 9 languages. Note
+  what won: semantic search and symbol indexes. This repository does neither, so the run
+  says nothing about what LLMScribe would score on the same task.
+- **27–29% of runs.** [Agent Retrieval Bench](https://arxiv.org/abs/2607.24882)
+  (arXiv:2607.24882), §8.7: over 287 logged code2test, comment2context and trace2code
+  samples, Codex CLI never touched any gold file in 27.2% (GPT-5.4) and 29.3% (GPT-5.5) of
+  them. The paper states its own limit plainly: retrieval is measured as an upstream
+  failure surface, not as a cause of patch failure.
+
+Neither figure is a claim about this tool. If you want a number that is about this tool,
+use the table above and re-run it.

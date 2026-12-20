@@ -21,7 +21,8 @@ const ITEMS = [
         >
           Connect section
         </a>{" "}
-        above. Your agent then gains access to all 7 project tools.
+        above. Your agent then gains access to all fourteen tools — seven that read the
+        project and seven that change it.
       </>
     ),
   },
@@ -45,7 +46,7 @@ const ITEMS = [
   },
   {
     q: "What tools are included in the MCP server?",
-    a: "14 tools. Read: project_map, project_overview, search, read, read_many (batch read, 50-file limit), project_dependencies, project_diff. Write: write_file, append_file, edit_file, create_directory, move_file, copy_file, delete_file.",
+    a: "Fourteen tools: seven read, seven write. Read: project_map, project_overview, search, read, read_many (batch read, 50-file limit), project_dependencies, project_diff. Write: write_file, append_file, edit_file, create_directory, move_file, copy_file, delete_file. Run llmscribe-mcp --read-only to serve only the seven read tools.",
   },
   {
     q: "Does it support both Markdown and JSON output formats?",

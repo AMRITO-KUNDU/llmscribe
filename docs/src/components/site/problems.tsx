@@ -70,11 +70,10 @@ export function Problems() {
         <p className="mt-5 max-w-2xl leading-relaxed text-muted">
           It has a retrieval problem. Hand a model a whole project and you spend the window on
           files it did not need; hand it nothing and it guesses. On our own 300-file test
-          repository, dumping everything costs{" "}
-          <span className="text-fg">118,401 tokens</span> through LLMScribe and at least{" "}
-          <span className="text-fg">374,804</span> through a packing tool — a 3.2× difference on
-          the case that matters most. The harness, the fixture and the raw JSON are in the
-          repository, so you can run it and disagree with us.
+          repository, dumping everything costs <span className="text-fg">118,158 tokens</span>{" "}
+          through LLMScribe and <span className="text-fg">390,006</span> through gitingest — a 3.3×
+          difference on the case that matters most. The harness, the fixture and the raw JSON
+          are in the repository, so you can run it and disagree with us.
         </p>
 
         <div className="mt-12 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-3">

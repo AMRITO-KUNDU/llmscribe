@@ -51,7 +51,7 @@ core/
 ├── search.py       finds text in file names and file contents
 ├── dependencies.py works out what a file imports and who imports it
 ├── diff.py         asks git for changes
-├── compress.py     turns a Python file into just its signatures
+├── tree_builder.py builds the tree, and applies .gitignore rules
 ├── redact.py       masks API keys and passwords
 ├── limits.py       every size limit, in one place
 └── errors.py       one error type, with a stable code

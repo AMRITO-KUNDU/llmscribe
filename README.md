@@ -84,7 +84,19 @@ LLMScribe replaces that with fourteen structured operations that behave the same
 
 It reads **and** writes, so an agent can fix the bug it just found instead of switching to shell commands. Every write goes through the same path guards as a read: no absolute paths, no `..`, no symlinks, nothing outside the project. Writes are atomic, and an edit is an exact string replacement that fails loudly rather than changing the wrong place.
 
-**Why this matters in practice.** On a 1.4-million-line codebase, one benchmark agent burned 6,000 seconds and produced nothing — no analysis, no output. The same model, given structured code search instead of free-form file reading, finished the same task in **89 seconds** and scored 0.90. Across another benchmark, Codex CLI completed its whole turn sequence without ever reaching the file that would have solved the task in **27–29% of runs**. The bottleneck is not the model. It is what goes into the context window.
+**Why this matters in practice.** Retrieval, not reasoning, is where agents fail on large
+codebases, and that is measured by other people, on other tools. Sourcegraph's
+CodeScaleBench reports one run: an agent tracing Kubernetes' Dynamic Resource Allocation
+system through 1.4 million lines of Go explored for 6,000 seconds and produced nothing;
+the same model, given index-backed keyword and semantic search plus find-references,
+finished in 89 seconds and scored 0.90 ([why coding agents fail in large
+codebases](https://sourcegraph.com/blog/why-coding-agents-fail-large-codebases), from
+1,281 scored runs). The [Agent Retrieval Bench](https://arxiv.org/abs/2607.24882) reports
+that logged Codex CLI runs never touched the file that would have answered the task in
+27–29% of 287 samples. Neither result is LLMScribe's, and the first one in particular was
+won with semantic search and symbol indexes, which this project deliberately does not do —
+our own numbers are [below](#benchmarks). What they show is the thing this project is
+built on: what goes into the context window matters more than how big it is.
 
 ## Features
 
@@ -614,33 +626,38 @@ python benchmarks/fixture.py /tmp/fixture
 python benchmarks/bench.py /tmp/fixture
 ```
 
-On a 300-file, 1.5 MB test repository:
+On a 300-file, 1.5 MB test repository (1,510,663 bytes), tokens counted as bytes / 4:
 
-| Tool | locate | targeted | full dump |
-| --- | ---: | ---: | ---: |
-| **LLMScribe** | 714 | 958 | **118,401** |
-| official filesystem server | 54 *(paths only)* | 54 | n/a |
-| shell (`grep -rn`) | **201** | 261 | n/a |
-| repomix | n/a | n/a | ≥374,804 *(not measured here)* |
+| Tool | navigate | locate | targeted | full dump |
+| --- | ---: | ---: | ---: | ---: |
+| **LLMScribe** | 316 | 493 | 683 | **118,158** |
+| official filesystem server | *cannot* | *cannot* | 54 | n/a |
+| shell (`grep -rn`) | **68** | **201** | **261** | n/a |
+| gitingest | n/a | n/a | n/a | 390,006 |
+| repomix | n/a | n/a | n/a | ≥377,666 *(byte floor, not measured)* |
 
-**Where we lose, plainly:** `grep -rn` finds a string for 201 tokens against our 714, and the
-official server's search returns paths for 54 because it returns nothing else. **Where we
-win:** handing over a whole project costs 118,401 tokens instead of 374,804, because
-`project_overview` caps content and says what it cut.
+**Where we lose, plainly:** `grep -rn` finds a string for 201 tokens against our 493, and
+the official server's `targeted` call costs 54 because it returns a list of paths and
+nothing else — its search matches file names at the top level of the directory you pass,
+so it cannot answer "where is this function defined" at any price. **Where we win:**
+handing over a whole project costs 118,158 tokens instead of 390,006 from gitingest
+(3.3×), and no packer can return less than the repository's own 1,510,663 bytes —
+377,666 tokens — because `project_overview` caps content and says what it cut, while a
+packer does not.
 
 Methodology, machine specs, the fixture and the raw JSON are in
 [`benchmarks/`](benchmarks/README.md). Run it and disagree with us.
 
-## The tool definitions cost about 3,100 tokens
+## The tool definitions cost about 3,000 tokens
 
 A client pays for your tool schemas on every request, whether it uses them or not.
-LLMScribe's fourteen definitions total roughly **3,114 tokens** in OpenAI format, and
-a little less in Anthropic and MCP shape. A 14-tool filesystem server was measured at
-~7,000 tokens in a recent independent survey, so this is roughly half.
+LLMScribe's fourteen definitions are 11,862 characters of compact JSON in OpenAI format —
+about **2,965 tokens** at bytes / 4 — and 11,456 characters (2,864 tokens) in Anthropic
+shape. Measure it yourself: `llmscribe schema --format openai | jq -c . | wc -c` prints
+11,863, the last byte being the newline.
 
-That follows from keeping the surface small and the descriptions specific — and from
-putting the path constraint in a `pattern` rather than a paragraph. If you pay per token,
-measure your own.
+That number stays small because the surface is fourteen tools and the path constraint is
+a `pattern` rather than a paragraph. If you pay per token, measure your own.
 
 ## Secret redaction
 

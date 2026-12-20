@@ -12,7 +12,8 @@ const MCP_CONFIG = `{
   }
 }`;
 
-const CLI = `llmscribe map
+const CLI = `# read
+llmscribe map
 llmscribe map --depth 2
 llmscribe overview
 llmscribe search "authentication"
@@ -20,6 +21,15 @@ llmscribe read src/auth/service.py
 llmscribe read-many src/auth/service.py src/api/login.py
 llmscribe dependencies src/auth/service.py
 llmscribe diff
+
+# write
+llmscribe write src/new.py --content 'def f(): ...'
+llmscribe edit src/main.py --old 'retries = 3' --new 'retries = 5'
+llmscribe mkdir src/generated
+llmscribe cp src/main.py src/main.py.bak
+llmscribe mv src/old.py src/new.py
+llmscribe append CHANGELOG.md --content '- Fixed the thing'
+llmscribe rm src/dead.py
 
 # JSON output for scripts/AI agents
 llmscribe search "auth" --json
@@ -103,7 +113,7 @@ export function Interfaces() {
           <TabsContent value="cli">
             <InterfaceCard
               title="llmscribe"
-              blurb="Modern command-line interface with 7 core commands matching MCP capabilities."
+              blurb="Modern command-line interface: fourteen project commands, one per MCP tool, plus version and schema."
               command={CLI}
               extra="All commands support --json for machine-readable output"
             />

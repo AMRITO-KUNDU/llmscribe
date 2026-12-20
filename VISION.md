@@ -37,7 +37,8 @@ rely on it, and a human can audit it.
 - Writing: create, edit, move, delete and make directories, with the same path checks
   the read side uses.
 - Masking secrets in everything it returns, by default.
-- Syntactic compression: reducing a Python file to signatures and docstrings.
+- Context control that cuts but never chooses: depth limits, line ranges and hard caps that
+  say what they dropped.
 - A local-first design: your code is read from disk and never uploaded.
 - One core with several surfaces: CLI, MCP server, desktop GUI, Python API.
 - Doing a few things precisely, with explicit limits and stable error codes.
@@ -95,30 +96,46 @@ fixed replacement, so the output stays repeatable and ordinary code is not mangl
 something is masked the result says so, in `metadata.redacted`. Silence would be
 indistinguishable from "no secrets here".
 
-## Compression is syntax, not judgement
+## Two flags we cut, and why judgement was the problem
 
-`--compress` rewrites a Python file through the standard library parser, keeping
-signatures and docstrings and dropping bodies. It is allowed precisely because it makes
-no decision: the transform is fixed, the output is repeatable, and a file that will not
-parse is returned untouched rather than approximated.
+Version 4.0.0 removed `--compress` and `--max-tokens`. Both were in scope once, both
+shipped, and both are gone. They are worth writing down because each broke the project's
+own rules in a different way, and the reasons still decide what is in scope.
 
-Anything that selects *which* content matters — summarising, ranking, embedding — stays
-out of scope, however much context it would save.
+**`--compress`** (removed in 4.0.0) rewrote a Python file through the standard library
+parser, keeping signatures and docstrings and dropping bodies. It looked repeatable — the
+transform was fixed and a file that would not parse came back untouched — but the output
+was not the file. An agent that edits what it is given writes a signature back over a
+body, and the result is valid Python with the function gone. A transform that is
+repeatable and still loses the thing being edited is not a saving.
 
-## Budgets are spent in a fixed order
+**`--max-tokens`** (removed in 4.0.0) looked like a budget and behaved like a choice. It
+spent a budget in alphabetical path order, so a tight budget bought `.github/`,
+`CHANGELOG.md` and `README.md` and never reached `src/`. Measured before it was cut: 60
+tokens across three files kept one, and it was `aaa.py`.
 
-`--max-tokens` fills a context budget by taking files in **path order** until the budget
-is gone. That is the only acceptable rule: the moment files are chosen by relevance,
-likelihood or "importance", the tool is ranking, and ranking is what this project exists
-to avoid.
+What replaced them is narrower and honest. `--depth` bounds the tree, `--lines` reads
+part of one file, and `project_overview` caps content at 400,000 characters and lists the
+files it dropped. Every one of these is a limit the caller sets, not a judgement the tool
+makes. Anything that selects *which* content matters — summarising, ranking, embedding,
+compressing — stays out of scope, however much context it would save.
 
-The consequence is that a budget may cut off a file that mattered. That is a known and
-accepted cost — a predictable wrong answer beats an unpredictable right one, because the
-caller can always raise the budget or read a specific file.
+## Limits are limits, not selections
 
-Token counts are estimated at four characters each. An exact count needs a
-model-specific vocabulary, and adding one would make the same file cost different
-amounts depending on which model you meant.
+The rule that killed `--max-tokens` governs anything that might replace it: a limit may
+cut, but it may not choose. Depth, line ranges and character caps all behave that way —
+they are stated up front, they apply to everything, and the result says when one was hit
+(`truncated`, `truncation_note`, `omitted_files`).
+
+The moment files are chosen by relevance, likelihood or "importance", the tool is
+ranking, and ranking is what this project exists to avoid. A predictable cut beats an
+unpredictable selection, because the caller can always raise the limit or read a specific
+file.
+
+No surface estimates token counts. A count needs a model-specific vocabulary, and adding
+one would make the same file cost different amounts depending on which model you meant.
+The benchmark harness divides bytes by four only so that tools can be compared with each
+other, and it says so where the numbers are published.
 
 ## How a proposal is judged
 

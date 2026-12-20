@@ -61,6 +61,37 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
   because five were asked for, and `tool_schemas()` plus `handlers()` is the general answer
   for a sixth.
 
+### Documentation
+
+- **The benchmark figures now have one source.** `benchmarks/results/*.json` is it. The
+  README, `benchmarks/README.md` and the site had drifted into three sets of numbers for
+  the same run — 714/958/118,401 in one place and 493/683/118,158 in another, with
+  `374,804` and `377,666` both quoted as the packing-tool figure. All three now quote the
+  measured run, and the repomix case is labelled as the byte floor it is rather than a
+  measurement.
+- **The two external figures are cited.** The 6,000-second and 89-second run is
+  Sourcegraph's CodeScaleBench, and the 27–29% figure is Agent Retrieval Bench
+  (arXiv:2607.24882). Both are now linked with their sample sizes, and the README says
+  plainly that neither is LLMScribe's own result and that the CodeScaleBench run was won
+  with the semantic search and symbol indexes this project does not build.
+- **The tool-definition size is reproducible.** 2,965 tokens in OpenAI format is
+  11,862 characters of compact JSON at bytes / 4, and
+  `llmscribe schema --format openai | jq -c . | wc -c` prints 11,863 including the
+  newline. The unsourced "~7,000 tokens for a 14-tool server" comparison is gone.
+- **`VISION.md` no longer describes `--compress` or `--max-tokens` as features.** Both
+  sections were written when the flags existed and survived their removal in 4.0.0. They
+  are replaced by what the project does instead — `--depth`, `--lines` and reported
+  character caps — and by why the two flags were cut. `ARCHITECTURE.md` listed a
+  `core/compress.py` that does not exist; it now lists `tree_builder.py`.
+- **The site's tool counts match the server.** The FAQ said "all 7 project tools" and
+  listed the tools without saying which half was which; the CLI was described as having
+  7 commands where it has fourteen. Both now say seven read tools and seven write tools.
+- `tests/test_doc_consistency.py` fails the build if any of this drifts again: every
+  figure quoted in the docs is checked against `benchmarks/results`, every tool named in
+  `schema.py` must appear on every surface, every `core/<module>.py` named in
+  `ARCHITECTURE.md` must exist, and `--compress`/`--max-tokens` may only be mentioned
+  alongside the fact that they were removed.
+
 ## [4.0.0] — 2026-12-05
 
 **Three flags are gone.** `read --binary`, `--max-tokens` and `--compress` have been
