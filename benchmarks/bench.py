@@ -160,18 +160,13 @@ async def main(root: Path, outdir: Path) -> None:
     )
     results["llmscribe"]["navigate"] = summarise(nav_ours["calls"])
 
-    hit_paths = []
-    for c in hits["calls"]:
-        pass
     # ask the official server for the same question, then read every file it named
     official_nav = await call_server(
         [fs_bin, str(root)],
         [("search_files", {"path": str(root), "pattern": "def process_payment_0"})],
     )
-    listed = json.loads("".join(getattr(x, "text", "") for x in []) or "[]")
     nav_calls = list(official_nav["calls"])
     # the official server returns one path per line in its text payload; read each of them
-    text = json.loads(json.dumps(official_nav["calls"]))
     paths: list[str] = []
     raw = ""
     async with stdio_client(StdioServerParameters(command=fs_bin, args=[str(root)])) as (r_, w_):
