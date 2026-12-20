@@ -9,7 +9,7 @@ import appCss from "../styles.css?url";
 const APP_NAME = SITE.name;
 const DESCRIPTION = SITE.description;
 const SITE_URL = "https://llmscribe.vercel.app";
-const OG_IMAGE = `${SITE_URL}/og.png?v=3`;
+const OG_IMAGE = `${SITE_URL}/og.png?v=4`;
 const TAGLINE = `${APP_NAME} — ${SITE.tagline}`;
 
 const structuredData = {
