@@ -2,7 +2,6 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Api } from "@/components/site/api";
 import { Architecture } from "@/components/site/architecture";
 import { Connect } from "@/components/site/connect";
-import { Demo } from "@/components/site/demo";
 import { Faq } from "@/components/site/faq";
 import { Features } from "@/components/site/features";
 import { FinalCta, Footer } from "@/components/site/footer";
@@ -28,7 +27,6 @@ function Home() {
       <Header />
       <main id="main">
         <Hero />
-        <Demo />
         <Problems />
         <Architecture />
         <HowItWorks />

@@ -29,7 +29,6 @@ instead: map, search, read with line ranges, trace dependencies, see the diff, a
 the same operations and the same JSON on Linux, macOS and Windows.
 
 <p align="center">
-  <a href="https://llmscribe.vercel.app/#demo"><b>▶ Watch the 62-second demo</b></a> ·
   <a href="https://llmscribe.vercel.app/playground">Try the playground</a> ·
   <a href="https://llmscribe.vercel.app/compare">Why not build it yourself</a> ·
   <a href="https://llmscribe.vercel.app/integrations">Integrations</a> ·

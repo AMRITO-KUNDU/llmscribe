@@ -21,10 +21,9 @@ project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 - **The site now carries the argument, not just the feature list.** Five new pages:
   `/playground`, `/compare`, `/integrations`, `/writing` and two essays under it, plus an
   architecture section on the home page.
-- **`docs/public/demo.mp4`** — a 62-second demonstration, rendered frame by frame from real
-  CLI output by `scripts/build_demo_assets.py`. The same script writes
-  `docs/src/lib/playground-data.ts`, so the playground and the video cannot drift from the
-  product: re-run it and both are regenerated from a live run.
+- **`scripts/build_demo_assets.py`** writes `docs/src/lib/playground-data.ts`, so the
+  playground cannot drift from the product: re-run it and every recorded response is
+  regenerated from a live run.
 - **`docs/public/architecture.svg`** — where the layer sits: agents, four surfaces, one core
   of fourteen operations, the local filesystem, no network. Plain SVG, no build step.
 - **The playground is recorded, not simulated.** All fourteen tools, both output formats,

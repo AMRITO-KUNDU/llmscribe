@@ -8,7 +8,6 @@
   `Repository(".").handlers()` for a name -> callable map. Every JSON envelope carries
   `schema_version`.
 - Website: https://llmscribe.vercel.app
-- Demo (62s, real CLI output): https://llmscribe.vercel.app/#demo
 - Playground (recorded responses for all 14 tools): https://llmscribe.vercel.app/playground
 - Compare against building it yourself: https://llmscribe.vercel.app/compare
 - Integrations: https://llmscribe.vercel.app/integrations
