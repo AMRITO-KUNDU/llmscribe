@@ -2,6 +2,8 @@ import { CopyButton } from "@/components/site/copy-button";
 import { Button } from "@/components/ui/button";
 import { SITE } from "@/lib/site";
 
+const UVX = `uvx --from 'llmscribe[server]' llmscribe-mcp`;
+
 const SOURCE = `git clone https://github.com/AMRITO-KUNDU/llmscribe.git
 cd llmscribe
 pip install -e .`;
@@ -33,6 +35,16 @@ export function Install() {
           <pre className="overflow-x-auto p-5 font-mono text-lg text-primary sm:text-xl">
             {SITE.install}
           </pre>
+        </div>
+
+        <div className="mt-4 overflow-hidden rounded-xl border border-border bg-surface">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border px-5 py-3">
+            <span className="font-mono text-xs text-muted">
+              No install, if you have uv
+            </span>
+            <CopyButton text={UVX} />
+          </div>
+          <pre className="overflow-x-auto p-5 font-mono text-sm text-fg/90 sm:text-base">{UVX}</pre>
         </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-2">

@@ -41,11 +41,19 @@ the same operations and the same JSON on Linux, macOS and Windows.
 pip install llmscribe
 ```
 
+Or run the MCP server without installing anything, if you have [uv](https://docs.astral.sh/uv/):
+
+```bash
+uvx --from 'llmscribe[server]' llmscribe-mcp
+```
+
 No AI, no embeddings, no ranking, no network access, no account. Apache-2.0.
 
 An MCP server, a command line tool and a Python library from one core. Works with any MCP client — Claude Code, Cursor, VS Code, Zed and the rest.
 
-Browse the tools and the quality score on [Glama](https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe), or try the server online with [MCP Inspector](https://glama.ai/mcp/inspector) before installing anything.
+### Try it before installing
+
+The server is listed on [Glama](https://glama.ai/mcp/servers/AMRITO-KUNDU/llmscribe), where you can browse all fourteen tools, read each one's description and see the quality score. Or open it in [MCP Inspector](https://glama.ai/mcp/inspector) and call a tool before you install anything.
 
 [Install](#install) · [Quick start](#quick-start) · [MCP setup](#mcp-server-setup) · [CLI](#cli-reference) · [Python API](#python-library-and-framework-adapters) · [FAQ](#faq) · [Website](https://llmscribe.vercel.app)
 
